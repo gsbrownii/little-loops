@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Home tile: Story Maker. Three big action cards (jump, say, walk) on a film strip, with a
+       sparkly star: "make your own movie". Original art for Little Loops. Transparent background
+       (the tile colour shows through). -->
+  <g stroke="#2B2D42" stroke-linecap="round" stroke-linejoin="round">
+    <!-- film strip -->
+    <rect x="8" y="58" width="184" height="96" rx="12" fill="#2B2D42" stroke-width="5"/>
+    <g fill="#FFFFFF" stroke="none">
+      <rect x="18" y="64" width="12" height="9" rx="2"/><rect x="44" y="64" width="12" height="9" rx="2"/>
+      <rect x="70" y="64" width="12" height="9" rx="2"/><rect x="96" y="64" width="12" height="9" rx="2"/>
+      <rect x="122" y="64" width="12" height="9" rx="2"/><rect x="148" y="64" width="12" height="9" rx="2"/>
+      <rect x="174" y="64" width="10" height="9" rx="2"/>
+      <rect x="18" y="139" width="12" height="9" rx="2"/><rect x="44" y="139" width="12" height="9" rx="2"/>
+      <rect x="70" y="139" width="12" height="9" rx="2"/><rect x="96" y="139" width="12" height="9" rx="2"/>
+      <rect x="122" y="139" width="12" height="9" rx="2"/><rect x="148" y="139" width="12" height="9" rx="2"/>
+      <rect x="174" y="139" width="10" height="9" rx="2"/>
+    </g>
+    <!-- card 1: jump (a ball hopping up) -->
+    <g transform="translate(20 79) rotate(-6 26 26)">
+      <rect x="0" y="0" width="52" height="54" rx="10" fill="#7FE0B5" stroke-width="4.5"/>
+      <path d="M8 46 H44" fill="none" stroke-width="4"/>
+      <path d="M12 44 Q26 4 40 44" fill="none" stroke-width="3.5" stroke-dasharray="1 7"/>
+      <circle cx="26" cy="17" r="7" fill="#FFFFFF" stroke-width="3.5"/>
+    </g>
+    <!-- card 2: say (a speech bubble with a heart) -->
+    <g transform="translate(74 76)">
+      <rect x="0" y="0" width="52" height="58" rx="10" fill="#FFB3C7" stroke-width="4.5"/>
+      <path d="M10 12 H42 A4 4 0 0 1 46 16 V34 A4 4 0 0 1 42 38 H25 L17 46 L18 38 H10 A4 4 0 0 1 6 34 V16 A4 4 0 0 1 10 12 Z" fill="#FFFFFF" stroke-width="3.5"/>
+      <path d="M26 33 C18 28 16 23 19 19.5 C21.5 17 25 18 26 21 C27 18 30.5 17 33 19.5 C36 23 34 28 26 33 Z" fill="#FF6B6B" stroke-width="2.5"/>
+    </g>
+    <!-- card 3: walk (two footprints) -->
+    <g transform="translate(128 79) rotate(6 26 26)">
+      <rect x="0" y="0" width="52" height="54" rx="10" fill="#7FD8F6" stroke-width="4.5"/>
+      <g fill="#2B2D42" stroke="none">
+        <ellipse cx="18" cy="36" rx="5.5" ry="8"/><circle cx="14.5" cy="25" r="2.2"/><circle cx="18.5" cy="24" r="2.2"/><circle cx="22.3" cy="25.5" r="2.2"/>
+        <ellipse cx="34" cy="24" rx="5.5" ry="8"/><circle cx="30.5" cy="13" r="2.2"/><circle cx="34.5" cy="12" r="2.2"/><circle cx="38.3" cy="13.5" r="2.2"/>
+      </g>
+    </g>
+    <!-- the play arrow under the strip -->
+    <circle cx="100" cy="176" r="19" fill="#3DDC97" stroke-width="5"/>
+    <path d="M94 166 L110 176 L94 186 Z" fill="#FFFFFF" stroke-width="4"/>
+    <!-- sparkly star and loop arrow on top -->
+    <polygon points="100,6 106.5,20.5 122,22 110.3,32.4 113.6,47.6 100,39.8 86.4,47.6 89.7,32.4 78,22 93.5,20.5" fill="#FFD166" stroke-width="4.5"/>
+    <path d="M34 44 A14 14 0 1 1 52 52" fill="none" stroke="#9B5DE5" stroke-width="6"/>
+    <path d="M47 58 L53 52 L46 46" fill="none" stroke="#9B5DE5" stroke-width="6"/>
+    <path d="M160 18 V32 M153 25 H167" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+    <path d="M176 40 V48 M172 44 H180" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  </g>
+</svg>

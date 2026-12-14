@@ -1,0 +1,486 @@
+{
+  "$schema": "../../schemas/story.schema.json",
+  "schema": "story/1",
+  "stories": [
+    {
+      "id": "kite-day",
+      "title": "The Stuck Kite",
+      "say": "A story about a kite in a tree!",
+      "scenes": [
+        {
+          "background": "meadow",
+          "characters": [
+            { "id": "lulu", "animal": "bunny", "x": 200, "y": 562, "size": 0.55 }
+          ],
+          "props": [
+            { "id": "kite", "prop": "kite", "x": 320, "y": 330, "size": 0.8, "hidden": true }
+          ],
+          "narration": ["Lulu the bunny had a bright new kite.", "One windy day, she took it to the meadow."],
+          "timeline": [
+            { "action": "wave", "who": "lulu" },
+            { "action": "appear", "who": "kite" },
+            { "action": "say", "who": "lulu", "text": "Look how high my kite can fly!" },
+            { "action": "move-to", "who": "kite", "x": 380, "y": 290, "duration": 2 },
+            { "action": "jump", "who": "lulu", "times": 2, "with": "previous" }
+          ]
+        },
+        {
+          "background": "meadow",
+          "characters": [
+            { "id": "lulu", "animal": "bunny", "x": 250, "y": 562, "size": 0.55 }
+          ],
+          "props": [
+            { "id": "kite", "prop": "kite", "x": 380, "y": 290, "size": 0.8 }
+          ],
+          "narration": ["Whoosh! A big gust of wind blew.", "The kite flew into the tall tree!"],
+          "timeline": [
+            { "action": "move-to", "who": "kite", "x": 545, "y": 320, "duration": 1.2 },
+            { "action": "move-to", "who": "lulu", "x": 400, "duration": 1.2, "with": "previous" },
+            { "action": "say", "who": "lulu", "text": "Oh no! My kite is stuck up there." },
+            { "action": "jump", "who": "lulu", "times": 3 },
+            { "action": "say", "who": "lulu", "text": "I cannot reach it!" }
+          ]
+        },
+        {
+          "background": "meadow",
+          "characters": [
+            { "id": "bo", "animal": "bear", "accessory": "bow-tie", "x": 170, "y": 562 },
+            { "id": "lulu", "animal": "bunny", "x": 330, "y": 562, "size": 0.55, "facing": "left" }
+          ],
+          "props": [
+            { "id": "kite", "prop": "kite", "x": 545, "y": 320, "size": 0.8 }
+          ],
+          "narration": ["Then Bo the bear came by."],
+          "timeline": [
+            { "action": "enter", "who": "bo", "from": "left" },
+            { "action": "say", "who": "bo", "text": "Hop on my shoulders, Lulu!" },
+            { "action": "move-to", "who": "bo", "x": 470 },
+            { "action": "move-to", "who": "lulu", "x": 470, "y": 395, "duration": 1 },
+            { "action": "say", "who": "lulu", "text": "I can reach it now!" },
+            { "action": "move-to", "who": "kite", "x": 528, "y": 330, "duration": 1 },
+            { "action": "say", "who": "lulu", "text": "I got it! Thank you, Bo!" }
+          ]
+        },
+        {
+          "background": "meadow",
+          "characters": [
+            { "id": "lulu", "animal": "bunny", "x": 220, "y": 562, "size": 0.55 },
+            { "id": "bo", "animal": "bear", "accessory": "bow-tie", "x": 400, "y": 562, "facing": "left" }
+          ],
+          "props": [
+            { "id": "kite", "prop": "kite", "x": 300, "y": 300, "size": 0.8 }
+          ],
+          "narration": ["Lulu and Bo flew the kite together.", "Friends help each other!"],
+          "timeline": [
+            { "action": "move-to", "who": "kite", "x": 330, "y": 250, "duration": 1.5 },
+            { "action": "jump", "who": "lulu", "times": 2, "with": "previous" },
+            { "action": "wave", "who": "bo", "with": "previous" },
+            { "action": "say", "who": "bo", "text": "Flying kites is more fun with a friend!" },
+            { "action": "move-to", "who": "kite", "x": 290, "y": 280, "duration": 1.5 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beach-disc",
+      "title": "The Flying Disc",
+      "say": "A story about a flying disc at the beach!",
+      "scenes": [
+        {
+          "background": "beach",
+          "characters": [
+            { "id": "max", "animal": "dog", "accessory": "sunglasses", "x": 170, "y": 565 },
+            { "id": "pip", "animal": "penguin", "x": 400, "y": 565, "facing": "left" }
+          ],
+          "props": [
+            { "id": "disc", "prop": "disc", "x": 250, "y": 568 }
+          ],
+          "narration": ["Max the dog and Pip the penguin went to the beach.", "They played catch with a red flying disc."],
+          "timeline": [
+            { "action": "move-to", "who": "disc", "x": 290, "y": 450, "duration": 0.7 },
+            { "action": "move-to", "who": "disc", "x": 330, "y": 568, "duration": 0.7 },
+            { "action": "jump", "who": "pip", "with": "previous" },
+            { "action": "move-to", "who": "disc", "x": 290, "y": 450, "duration": 0.7 },
+            { "action": "move-to", "who": "disc", "x": 250, "y": 568, "duration": 0.7 },
+            { "action": "jump", "who": "max", "with": "previous" },
+            { "action": "say", "who": "pip", "text": "This is so much fun!" }
+          ]
+        },
+        {
+          "background": "beach",
+          "characters": [
+            { "id": "max", "animal": "dog", "accessory": "sunglasses", "x": 170, "y": 565 },
+            { "id": "pip", "animal": "penguin", "x": 400, "y": 565, "facing": "left" }
+          ],
+          "props": [
+            { "id": "disc", "prop": "disc", "x": 250, "y": 568 }
+          ],
+          "narration": ["Max threw the disc really, really far."],
+          "timeline": [
+            { "action": "jump", "who": "max" },
+            { "action": "move-to", "who": "disc", "x": 320, "y": 330, "duration": 0.9 },
+            { "action": "move-to", "who": "disc", "x": 330, "y": 425, "duration": 0.7 },
+            { "action": "say", "who": "max", "text": "Oops! The disc went into the sea." },
+            { "action": "jump", "who": "disc", "times": 2 },
+            { "action": "say", "who": "max", "text": "Oh no! I cannot swim that far." }
+          ]
+        },
+        {
+          "background": "beach",
+          "characters": [
+            { "id": "max", "animal": "dog", "accessory": "sunglasses", "x": 170, "y": 565 },
+            { "id": "pip", "animal": "penguin", "x": 400, "y": 565, "facing": "left" }
+          ],
+          "props": [
+            { "id": "disc", "prop": "disc", "x": 330, "y": 425 }
+          ],
+          "narration": ["Pip had a great idea."],
+          "timeline": [
+            { "action": "say", "who": "pip", "text": "I love to swim! I will get it." },
+            { "action": "move-to", "who": "pip", "x": 340, "y": 470, "duration": 1.2 },
+            { "action": "move-to", "who": "pip", "x": 290, "y": 565, "duration": 1.5 },
+            { "action": "move-to", "who": "disc", "x": 235, "y": 568, "duration": 1.5, "with": "previous" },
+            { "action": "jump", "who": "max", "times": 2 }
+          ]
+        },
+        {
+          "background": "beach",
+          "characters": [
+            { "id": "max", "animal": "dog", "accessory": "sunglasses", "x": 170, "y": 565 },
+            { "id": "pip", "animal": "penguin", "x": 340, "y": 565, "facing": "left" }
+          ],
+          "props": [
+            { "id": "disc", "prop": "disc", "x": 255, "y": 568 }
+          ],
+          "narration": ["Pip brought the disc back to Max."],
+          "timeline": [
+            { "action": "say", "who": "max", "text": "Thank you, Pip! You swim so fast!" },
+            { "action": "jump", "who": "pip", "times": 2, "with": "previous" },
+            { "action": "wave", "who": "max" },
+            { "action": "move-to", "who": "disc", "x": 290, "y": 450, "duration": 0.7 },
+            { "action": "move-to", "who": "disc", "x": 255, "y": 568, "duration": 0.7 },
+            { "action": "say", "who": "pip", "text": "Let's play catch again!" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moon-party",
+      "title": "Birthday on the Moon",
+      "say": "A story about a birthday on the moon!",
+      "scenes": [
+        {
+          "background": "space",
+          "characters": [
+            { "id": "dot", "animal": "dinosaur", "accessory": "party-hat", "x": 300, "y": 565, "size": 0.65 }
+          ],
+          "narration": ["Today is Dot's birthday!", "Dot the dinosaur lives on the moon."],
+          "timeline": [
+            { "action": "wave", "who": "dot" },
+            { "action": "say", "who": "dot", "text": "I wish a friend could come to my party." },
+            { "action": "move-to", "who": "dot", "x": 200 }
+          ]
+        },
+        {
+          "background": "space",
+          "characters": [
+            { "id": "dot", "animal": "dinosaur", "accessory": "party-hat", "x": 200, "y": 565, "size": 0.65 },
+            { "id": "kit", "animal": "cat", "accessory": "balloon", "x": 400, "y": 565, "facing": "left" }
+          ],
+          "props": [
+            { "id": "gift", "prop": "present", "x": 490, "y": 568, "size": 0.8, "hidden": true }
+          ],
+          "narration": ["Then a little rocket landed with a bump!"],
+          "timeline": [
+            { "action": "enter", "who": "kit", "from": "right" },
+            { "action": "say", "who": "kit", "text": "Happy birthday, Dot! I came to your party!" },
+            { "action": "appear", "who": "gift" },
+            { "action": "say", "who": "kit", "text": "I brought you a present!" },
+            { "action": "jump", "who": "dot", "times": 3 }
+          ]
+        },
+        {
+          "background": "space",
+          "characters": [
+            { "id": "dot", "animal": "dinosaur", "accessory": "party-hat", "x": 180, "y": 565, "size": 0.65 },
+            { "id": "kit", "animal": "cat", "accessory": "balloon", "x": 410, "y": 565, "facing": "left" }
+          ],
+          "props": [
+            { "id": "gift", "prop": "present", "x": 510, "y": 568, "size": 0.8 },
+            { "id": "cake", "prop": "cake", "x": 300, "y": 570, "size": 0.9, "hidden": true }
+          ],
+          "narration": ["But wait! There was no birthday cake."],
+          "timeline": [
+            { "action": "say", "who": "dot", "text": "Oh no! A party needs a cake." },
+            { "action": "say", "who": "kit", "text": "We can make one together!" },
+            { "action": "move-to", "who": "dot", "x": 215, "duration": 1 },
+            { "action": "move-to", "who": "kit", "x": 385, "duration": 1, "with": "previous" },
+            { "action": "appear", "who": "cake" },
+            { "action": "jump", "who": "dot", "times": 2 },
+            { "action": "jump", "who": "kit", "times": 2, "with": "previous" }
+          ]
+        },
+        {
+          "background": "space",
+          "characters": [
+            { "id": "dot", "animal": "dinosaur", "accessory": "party-hat", "x": 200, "y": 565, "size": 0.65 },
+            { "id": "kit", "animal": "cat", "accessory": "balloon", "x": 400, "y": 565, "facing": "left" }
+          ],
+          "props": [
+            { "id": "cake", "prop": "cake", "x": 300, "y": 570, "size": 0.9 },
+            { "id": "gift", "prop": "present", "x": 510, "y": 568, "size": 0.8 }
+          ],
+          "narration": ["They sang a happy song under the stars."],
+          "timeline": [
+            { "action": "say", "who": "kit", "text": "Make a wish, Dot!" },
+            { "action": "wave", "who": "dot" },
+            { "action": "say", "who": "dot", "text": "My wish came true. You are here!" },
+            { "action": "jump", "who": "dot", "times": 2 },
+            { "action": "wave", "who": "kit", "with": "previous" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sea-present",
+      "title": "The Heavy Box",
+      "say": "A story about a box under the sea!",
+      "scenes": [
+        {
+          "background": "underwater",
+          "characters": [
+            { "id": "pip", "animal": "penguin", "x": 230, "y": 565 }
+          ],
+          "props": [
+            { "id": "box", "prop": "present", "x": 430, "y": 568 }
+          ],
+          "narration": ["Pip the penguin loves to swim under the sea.", "One day, Pip found a big box!"],
+          "timeline": [
+            { "action": "wave", "who": "pip" },
+            { "action": "move-to", "who": "pip", "x": 320, "duration": 1 },
+            { "action": "say", "who": "pip", "text": "What is in this box?" },
+            { "action": "jump", "who": "pip", "times": 2 }
+          ]
+        },
+        {
+          "background": "underwater",
+          "characters": [
+            { "id": "pip", "animal": "penguin", "x": 320, "y": 565 },
+            { "id": "dot", "animal": "dinosaur", "x": 505, "y": 565, "size": 0.62, "facing": "left" }
+          ],
+          "props": [
+            { "id": "box", "prop": "present", "x": 430, "y": 568 }
+          ],
+          "narration": ["Pip tried to push the box, but it was too heavy."],
+          "timeline": [
+            { "action": "move-to", "who": "pip", "x": 335, "duration": 0.5 },
+            { "action": "say", "who": "pip", "text": "It will not move! I need help." },
+            { "action": "enter", "who": "dot", "from": "right" },
+            { "action": "say", "who": "dot", "text": "I am big and strong. I can help!" }
+          ]
+        },
+        {
+          "background": "underwater",
+          "characters": [
+            { "id": "pip", "animal": "penguin", "x": 335, "y": 565 },
+            { "id": "dot", "animal": "dinosaur", "x": 505, "y": 565, "size": 0.62, "facing": "left" }
+          ],
+          "props": [
+            { "id": "box", "prop": "present", "x": 430, "y": 568 }
+          ],
+          "narration": ["Pip and Dot pushed the box together."],
+          "timeline": [
+            { "action": "move-to", "who": "pip", "x": 180, "duration": 2 },
+            { "action": "move-to", "who": "box", "x": 275, "duration": 2, "with": "previous" },
+            { "action": "move-to", "who": "dot", "x": 355, "duration": 2, "with": "previous" },
+            { "action": "say", "who": "pip", "text": "We did it! Let's open it!" }
+          ]
+        },
+        {
+          "background": "underwater",
+          "characters": [
+            { "id": "pip", "animal": "penguin", "x": 170, "y": 565 },
+            { "id": "dot", "animal": "dinosaur", "x": 400, "y": 565, "size": 0.62, "facing": "left" }
+          ],
+          "props": [
+            { "id": "box", "prop": "present", "x": 285, "y": 568 },
+            { "id": "ball", "prop": "ball", "x": 285, "y": 568, "hidden": true }
+          ],
+          "narration": ["Inside was a bouncy ball for everyone to share!"],
+          "timeline": [
+            { "action": "disappear", "who": "box" },
+            { "action": "appear", "who": "ball" },
+            { "action": "jump", "who": "ball", "times": 3 },
+            { "action": "jump", "who": "pip", "times": 3, "with": "previous" },
+            { "action": "say", "who": "dot", "text": "Sharing is the best!" },
+            { "action": "wave", "who": "pip" },
+            { "action": "wave", "who": "dot", "with": "previous" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snow-sled",
+      "title": "The Stuck Sled",
+      "say": "A story about a sled in the snow!",
+      "scenes": [
+        {
+          "background": "snowy",
+          "characters": [
+            { "id": "bo", "animal": "bear", "x": 170, "y": 565 },
+            { "id": "kit", "animal": "cat", "x": 460, "y": 565, "facing": "left" }
+          ],
+          "props": [
+            { "id": "sled", "prop": "sled", "x": 320, "y": 568 }
+          ],
+          "narration": ["It snowed all night long!", "Bo the bear had a brand new sled."],
+          "timeline": [
+            { "action": "jump", "who": "bo", "times": 2 },
+            { "action": "say", "who": "bo", "text": "Let's go sledding, Kit!" },
+            { "action": "enter", "who": "kit", "from": "right" },
+            { "action": "say", "who": "kit", "text": "Yay! I love the snow!" }
+          ]
+        },
+        {
+          "background": "snowy",
+          "characters": [
+            { "id": "bo", "animal": "bear", "x": 170, "y": 565 },
+            { "id": "kit", "animal": "cat", "x": 460, "y": 565, "facing": "left" }
+          ],
+          "props": [
+            { "id": "sled", "prop": "sled", "x": 320, "y": 568 }
+          ],
+          "narration": ["But the sled was stuck in the deep snow."],
+          "timeline": [
+            { "action": "move-to", "who": "bo", "x": 200, "duration": 0.6 },
+            { "action": "jump", "who": "bo" },
+            { "action": "say", "who": "bo", "text": "It will not move at all!" },
+            { "action": "say", "who": "kit", "text": "Let's push it together!" },
+            { "action": "move-to", "who": "kit", "x": 430, "duration": 0.8 }
+          ]
+        },
+        {
+          "background": "snowy",
+          "characters": [
+            { "id": "bo", "animal": "bear", "x": 150, "y": 565 },
+            { "id": "kit", "animal": "cat", "x": 240, "y": 565 }
+          ],
+          "props": [
+            { "id": "sled", "prop": "sled", "x": 340, "y": 568 }
+          ],
+          "narration": ["One, two, three, push!"],
+          "timeline": [
+            { "action": "jump", "who": "bo" },
+            { "action": "jump", "who": "kit", "with": "previous" },
+            { "action": "move-to", "who": "sled", "x": 450, "duration": 1.4 },
+            { "action": "move-to", "who": "bo", "x": 260, "duration": 1.4, "with": "previous" },
+            { "action": "move-to", "who": "kit", "x": 350, "duration": 1.4, "with": "previous" },
+            { "action": "say", "who": "kit", "text": "It moved! Hooray!" }
+          ]
+        },
+        {
+          "background": "snowy",
+          "characters": [
+            { "id": "bo", "animal": "bear", "x": 150, "y": 565 },
+            { "id": "kit", "animal": "cat", "x": 280, "y": 522 }
+          ],
+          "props": [
+            { "id": "sled", "prop": "sled", "x": 280, "y": 568 }
+          ],
+          "narration": ["Wheee! Down the hill they went!"],
+          "timeline": [
+            { "action": "move-to", "who": "sled", "x": 440, "duration": 2 },
+            { "action": "move-to", "who": "kit", "x": 440, "duration": 2, "with": "previous" },
+            { "action": "move-to", "who": "bo", "x": 300, "duration": 2, "with": "previous" },
+            { "action": "say", "who": "kit", "text": "This is the best snow day ever!" },
+            { "action": "wave", "who": "bo" },
+            { "action": "jump", "who": "kit", "with": "previous" },
+            { "action": "say", "who": "bo", "text": "Sledding is more fun with a friend!" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rainy-farm",
+      "title": "The Rainy Day",
+      "say": "A story about a rainy day on the farm!",
+      "scenes": [
+        {
+          "background": "farm",
+          "characters": [
+            { "id": "max", "animal": "dog", "x": 230, "y": 565 },
+            { "id": "lulu", "animal": "bunny", "x": 410, "y": 565, "size": 0.55, "facing": "left" }
+          ],
+          "props": [
+            { "id": "basket", "prop": "basket", "x": 320, "y": 568, "size": 0.9 }
+          ],
+          "narration": ["Max and Lulu picked apples on the farm.", "Soon the basket was full!"],
+          "timeline": [
+            { "action": "jump", "who": "lulu", "times": 2 },
+            { "action": "jump", "who": "max", "times": 2, "with": "previous" },
+            { "action": "say", "who": "lulu", "text": "Yum! Apples are my favorite." }
+          ]
+        },
+        {
+          "background": "farm",
+          "characters": [
+            { "id": "max", "animal": "dog", "x": 230, "y": 565 },
+            { "id": "lulu", "animal": "bunny", "x": 410, "y": 565, "size": 0.55, "facing": "left" }
+          ],
+          "props": [
+            { "id": "basket", "prop": "basket", "x": 320, "y": 568, "size": 0.9 },
+            { "id": "cloud", "prop": "rain-cloud", "x": 420, "y": 300, "size": 1.2, "hidden": true }
+          ],
+          "narration": ["Then a big gray cloud came."],
+          "timeline": [
+            { "action": "appear", "who": "cloud" },
+            { "action": "move-to", "who": "cloud", "x": 320, "y": 310, "duration": 1.5 },
+            { "action": "say", "who": "lulu", "text": "Oh no! Drip, drop! It is raining!" },
+            { "action": "say", "who": "max", "text": "I have an umbrella. Come close, Lulu!" }
+          ]
+        },
+        {
+          "background": "farm",
+          "characters": [
+            { "id": "max", "animal": "dog", "x": 230, "y": 565 },
+            { "id": "lulu", "animal": "bunny", "x": 410, "y": 565, "size": 0.55, "facing": "left" }
+          ],
+          "props": [
+            { "id": "basket", "prop": "basket", "x": 320, "y": 568, "size": 0.9, "behind": true },
+            { "id": "cloud", "prop": "rain-cloud", "x": 320, "y": 285, "size": 1.2 },
+            { "id": "umbrella", "prop": "umbrella", "x": 320, "y": 540, "hidden": true }
+          ],
+          "narration": ["Max and Lulu shared the big umbrella."],
+          "timeline": [
+            { "action": "appear", "who": "umbrella" },
+            { "action": "move-to", "who": "max", "x": 270, "duration": 1 },
+            { "action": "move-to", "who": "lulu", "x": 375, "duration": 1, "with": "previous" },
+            { "action": "say", "who": "lulu", "text": "Now we are nice and dry!" }
+          ]
+        },
+        {
+          "background": "farm",
+          "characters": [
+            { "id": "max", "animal": "dog", "x": 270, "y": 565 },
+            { "id": "lulu", "animal": "bunny", "x": 375, "y": 565, "size": 0.55, "facing": "left" }
+          ],
+          "props": [
+            { "id": "basket", "prop": "basket", "x": 320, "y": 568, "size": 0.9, "behind": true },
+            { "id": "cloud", "prop": "rain-cloud", "x": 320, "y": 285, "size": 1.2 },
+            { "id": "umbrella", "prop": "umbrella", "x": 320, "y": 540 }
+          ],
+          "narration": ["Soon the rain cloud floated away."],
+          "timeline": [
+            { "action": "move-to", "who": "cloud", "x": 460, "y": 230, "duration": 1.5 },
+            { "action": "disappear", "who": "cloud" },
+            { "action": "disappear", "who": "umbrella", "with": "previous" },
+            { "action": "jump", "who": "max", "times": 2 },
+            { "action": "jump", "who": "lulu", "times": 2, "with": "previous" },
+            { "action": "say", "who": "lulu", "text": "Thank you for sharing, Max!" },
+            { "action": "say", "who": "max", "text": "That is what friends do!" }
+          ]
+        }
+      ]
+    }
+  ]
+}

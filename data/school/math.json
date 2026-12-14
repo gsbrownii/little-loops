@@ -1,0 +1,130 @@
+{
+  "schema": "school-skills/1",
+  "subject": "math",
+  "skills": [
+    {
+      "id": "count-5", "band": "seed", "name": "Count to 5", "standards": ["K.CC.B.4", "K.CC.B.5"],
+      "say": "Let's count! Tap each one as you count.", "gen": "count",
+      "objects": ["apple", "fish", "flower", "balloon", "cupcake", "ladybug"],
+      "steps": [
+        { "range": [1, 3], "choices": 2, "layout": "rows" },
+        { "range": [1, 5], "choices": 3, "layout": "rows" },
+        { "range": [2, 5], "choices": 3, "layout": "scatter" }
+      ]
+    },
+    {
+      "id": "count-10", "band": "seed", "name": "Count to 10", "standards": ["K.CC.B.5"],
+      "say": "Let's count some more! Tap each one.", "gen": "count",
+      "objects": ["apple", "fish", "flower", "balloon", "cupcake", "moon", "cloud", "ladybug"],
+      "steps": [
+        { "range": [4, 7], "choices": 3, "layout": "frame" },
+        { "range": [5, 10], "choices": 3, "layout": "frame" },
+        { "range": [5, 10], "choices": 4, "layout": "scatter" }
+      ]
+    },
+    {
+      "id": "more-fewer", "band": "seed", "name": "More or fewer", "standards": ["K.CC.C.6"],
+      "say": "Let's look at two groups!", "gen": "more",
+      "objects": ["apple", "fish", "flower", "balloon", "cupcake", "ladybug"],
+      "steps": [
+        { "range": [1, 6], "choices": 2, "ask": ["more"], "minDiff": 3 },
+        { "range": [1, 8], "choices": 2, "ask": ["more", "fewer"], "minDiff": 2 },
+        { "range": [2, 10], "choices": 2, "ask": ["more", "fewer"], "minDiff": 1 }
+      ]
+    },
+    {
+      "id": "shapes", "band": "seed", "name": "Name the shape", "standards": ["K.G.A.2"],
+      "say": "Let's find shapes!", "gen": "shapes",
+      "steps": [
+        { "shapes": ["circle", "square", "triangle"], "choices": 2 },
+        { "shapes": ["circle", "square", "triangle", "rectangle"], "choices": 3 },
+        { "shapes": ["circle", "square", "triangle", "rectangle", "hexagon"], "choices": 3, "turn": true }
+      ]
+    },
+    {
+      "id": "add-5", "band": "seed", "name": "Add within 5", "standards": ["K.OA.A.1", "K.OA.A.5"],
+      "say": "Let's put two groups together!", "gen": "add",
+      "objects": ["apple", "fish", "flower", "balloon", "cupcake", "ladybug"],
+      "steps": [
+        { "range": [2, 3], "choices": 2 },
+        { "range": [2, 4], "choices": 3 },
+        { "range": [2, 5], "choices": 3 }
+      ]
+    },
+    {
+      "id": "patterns", "band": "seed", "name": "Picture patterns",
+      "say": "Let's find the pattern!", "gen": "pattern",
+      "objects": ["apple", "fish", "flower", "balloon", "moon", "ladybug"],
+      "steps": [
+        { "units": ["AB"], "choices": 2 },
+        { "units": ["AB", "AAB", "ABB"], "choices": 3 },
+        { "units": ["AB", "AAB", "ABB", "ABC"], "choices": 3 }
+      ]
+    },
+    {
+      "id": "next-number", "band": "sprout", "name": "Count on", "standards": ["K.CC.A.2", "1.NBT.A.1"],
+      "say": "Let's count on!", "gen": "sequence",
+      "steps": [
+        { "range": [1, 10], "choices": 3, "ask": ["next"] },
+        { "range": [1, 20], "choices": 3, "ask": ["next", "before"] },
+        { "range": [0, 20], "choices": 4, "ask": ["next", "before", "missing"] }
+      ]
+    },
+    {
+      "id": "add-10", "band": "sprout", "name": "Add within 10", "standards": ["K.OA.A.2", "1.OA.C.6"],
+      "say": "Let's add!", "gen": "add",
+      "objects": ["apple", "fish", "flower", "balloon", "cupcake", "moon", "cloud", "ladybug"],
+      "steps": [
+        { "range": [4, 6], "choices": 3 },
+        { "range": [5, 8], "choices": 3 },
+        { "range": [6, 10], "choices": 4 }
+      ]
+    },
+    {
+      "id": "sub-10", "band": "sprout", "name": "Take away within 10", "standards": ["K.OA.A.2", "1.OA.C.6"],
+      "say": "Some go away! Let's take away.", "gen": "sub",
+      "objects": ["apple", "fish", "flower", "balloon", "cupcake", "moon", "cloud", "ladybug"],
+      "steps": [
+        { "range": [2, 5], "choices": 3 },
+        { "range": [3, 8], "choices": 3 },
+        { "range": [4, 10], "choices": 4, "zero": true }
+      ]
+    },
+    {
+      "id": "make-10", "band": "sprout", "name": "Make ten", "standards": ["K.OA.A.4", "1.OA.C.6"],
+      "say": "Let's fill the ten-frame!", "gen": "maketen",
+      "steps": [
+        { "range": [5, 9], "choices": 3 },
+        { "range": [1, 9], "choices": 3 },
+        { "range": [1, 9], "choices": 4 }
+      ]
+    },
+    {
+      "id": "compare-numbers", "band": "sprout", "name": "Bigger or smaller", "standards": ["K.CC.C.7", "1.NBT.B.3"],
+      "say": "Let's compare numbers!", "gen": "compare",
+      "steps": [
+        { "range": [1, 10], "choices": 2, "ask": ["bigger"], "spread": 5 },
+        { "range": [1, 20], "choices": 2, "ask": ["bigger", "smaller"], "spread": 6 },
+        { "range": [1, 20], "choices": 3, "ask": ["biggest", "smallest"], "spread": 8 }
+      ]
+    },
+    {
+      "id": "number-line", "band": "sprout", "name": "Number line", "standards": ["1.NBT.A.1"],
+      "say": "Let's find numbers on the line!", "gen": "numberline",
+      "steps": [
+        { "to": 10, "range": [1, 9], "choices": 3, "gap": 3, "mid": true },
+        { "to": 10, "range": [1, 9], "choices": 3, "gap": 3 },
+        { "to": 20, "range": [1, 19], "choices": 3, "gap": 5, "mid": true }
+      ]
+    },
+    {
+      "id": "tens-ones", "band": "sprout", "name": "Tens and ones", "standards": ["K.NBT.A.1", "1.NBT.B.2"],
+      "say": "Let's count tens and ones!", "gen": "tens",
+      "steps": [
+        { "range": [10, 14], "choices": 3 },
+        { "range": [10, 19], "choices": 3 },
+        { "range": [10, 20], "choices": 4 }
+      ]
+    }
+  ]
+}

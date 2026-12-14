@@ -15,8 +15,17 @@
     "precache:check": "node tools/precache.mjs --check",
     "test": "node tools/smoke-test.mjs",
     "validate:machine": "node tools/validate-machine.mjs",
+    "validate:chess": "node tools/validate-chess.mjs",
     "voice": "node tools/voice.mjs",
-    "voice:check": "node tools/voice-lines.mjs --check"
+    "voice:check": "node tools/voice-lines.mjs --check",
+    "test:checkers": "node tools/test-checkers.mjs",
+    "test:chess": "node tools/test-chess.mjs",
+    "validate:puzzles": "node tools/validate-puzzles.mjs",
+    "test:puzzles": "node tools/test-puzzles.mjs",
+    "validate:school": "node tools/validate-school.mjs",
+    "test:school": "node tools/test-school.mjs",
+    "test:story": "node tools/test-story.mjs",
+    "test:maker": "node tools/test-maker.mjs"
   },
   "engines": {
     "node": ">=22"

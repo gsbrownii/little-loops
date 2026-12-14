@@ -59,6 +59,7 @@ function refresh() {
   return load();
 }
 
+/** Write the blob. Returns false when storage refused it (full, blocked): memory-only from then on. */
 function save() {
   try {
     window.localStorage.setItem(APP.storageKey, JSON.stringify(data));
@@ -66,6 +67,7 @@ function save() {
   } catch {
     persistent = false;
   }
+  return persistent;
 }
 
 function walk(path, create) {
@@ -97,11 +99,12 @@ export const storage = {
     if (!node || !own(node, last)) return fallback;
     return node[last];
   },
+  /** Returns true when the value reached localStorage, false when only memory holds it. */
   set(path, value) {
     refresh();
     const [node, last] = walk(path, true);
     node[last] = value;
-    save();
+    return save();
   },
   remove(path) {
     refresh();
@@ -128,7 +131,7 @@ export const storage = {
   scope(prefix) {
     return {
       get: (p, fallback) => storage.get(`${prefix}.${p}`, fallback),
-      set: (p, v) => storage.set(`${prefix}.${p}`, v),
+      set: (p, v) => storage.set(`${prefix}.${p}`, v), // true = saved, false = memory only
       remove: (p) => storage.remove(`${prefix}.${p}`),
       all: () => storage.get(prefix, {}),
     };

@@ -1,0 +1,459 @@
+/* Puzzle Box — styles. Class prefix "pz-". Sizes set by the screens (layout()):
+   --bs board side, --ps tray piece / palette button side, --pc palette columns, --n grid size. */
+
+.mod-puzzles { overflow: hidden; }
+
+/* ================= Kind picker (#/puzzles) ================= */
+
+.pz-kinds {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(12px, 2.6vmin, 24px);
+  padding: 4px var(--gutter) calc(var(--gutter) + 8px);
+}
+@media (orientation: landscape) {
+  .pz-kinds { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.pz-kind {
+  --kind-c: #B58CF5;
+  position: relative;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border-radius: 30px;
+  background: var(--kind-c);
+  box-shadow: 0 8px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 5px var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  overflow: hidden;
+  color: var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.pz-kind[data-kind="sudoku"] { --kind-c: #4CC9F0; }
+.pz-kind[data-kind="sliding"] { --kind-c: #FFD166; }
+.pz-kind[data-kind="maze"] { --kind-c: #3DDC97; }
+.pz-kind:active, .pz-kind.is-chosen {
+  transform: translateY(5px) scale(0.985);
+  box-shadow: 0 3px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 5px var(--ink);
+}
+.pz-kind.is-locked { filter: saturate(0.45) brightness(1.02); }
+.pz-kind.is-locked .pz-kind-art { opacity: 0.7; }
+.pz-kind-art { flex: 1 1 0; min-height: 0; width: 100%; display: grid; place-items: center; pointer-events: none; }
+.pz-kind-art svg { height: 100%; width: auto; max-width: 100%; display: block; }
+.pz-kind-label {
+  font-weight: 900;
+  font-size: clamp(15px, 3vmin, 28px);
+  line-height: 1.15;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2px 14px;
+  border-radius: 999px;
+  max-width: 100%;
+  pointer-events: none;
+}
+.pz-lock, .pz-saved {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 4px var(--ink);
+  pointer-events: none;
+}
+.pz-saved { width: 40px; height: 40px; padding: 9px 7px 9px 11px; color: var(--green-d); box-shadow: inset 0 0 0 3px var(--ink); }
+
+/* ================= Tier picker (#/puzzles/<kind>) ================= */
+
+.pz-tiers {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2.6vmin, 24px);
+  padding: 4px var(--gutter) calc(var(--gutter) + 8px);
+}
+@media (orientation: landscape) {
+  .pz-tiers { grid-template-rows: minmax(0, 1fr); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.pz-tier {
+  --tier-c: #7FE0B5;
+  position: relative;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border-radius: 28px;
+  background: var(--tier-c);
+  box-shadow: 0 7px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 5px var(--ink);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 3vmin, 24px);
+  padding: 10px 16px;
+  overflow: hidden;
+  color: var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.pz-tier[data-index="1"] { --tier-c: #4CC9F0; }
+.pz-tier[data-index="2"] { --tier-c: #B58CF5; }
+.pz-tier:active, .pz-tier.is-chosen {
+  transform: translateY(5px) scale(0.985);
+  box-shadow: 0 2px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 5px var(--ink);
+}
+.pz-tier.is-last { animation: pulse 1.6s ease-in-out infinite; }
+.pz-tier-art { flex: 0 1 auto; height: 100%; max-height: 160px; aspect-ratio: 1; display: grid; place-items: center; pointer-events: none; }
+.pz-tier-art svg { width: 100%; height: 100%; display: block; }
+.pz-tier-info { flex: 0 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; pointer-events: none; }
+.pz-tier-stars { display: flex; gap: 3px; }
+.pz-star { width: clamp(22px, 5vmin, 44px); height: clamp(22px, 5vmin, 44px); }
+.pz-star svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.pz-tier-name {
+  font-weight: 900;
+  font-size: clamp(16px, 3.4vmin, 30px);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2px 12px;
+  border-radius: 999px;
+}
+.pz-tier-ages { font-weight: 700; font-size: clamp(11px, 1.9vmin, 16px); opacity: 0.85; white-space: nowrap; }
+.pz-count {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 10px 2px 6px;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 3px var(--ink);
+  font-weight: 900;
+  font-size: 16px;
+  pointer-events: none;
+}
+.pz-count .icon { width: 22px; height: 22px; color: var(--green-d); }
+@media (orientation: landscape) {
+  .pz-tier { flex-direction: column; justify-content: center; padding: 14px 10px; }
+  .pz-tier-art { flex: 1 1 0; height: auto; min-height: 0; width: 100%; max-height: none; aspect-ratio: auto; }
+  .pz-tier-art svg { width: auto; max-width: 100%; }
+  .pz-tier-info { align-items: center; }
+}
+
+/* ================= Picture picker (#/puzzles/jigsaw/<tier>) ================= */
+
+.pz-pics {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(10px, 2.4vmin, 20px);
+  padding: 4px var(--gutter) calc(var(--gutter) + 8px);
+}
+@media (orientation: portrait) and (min-width: 600px) {
+  .pz-pics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (orientation: landscape) {
+  .pz-pics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pz-pics[data-count="1"], .pz-pics[data-count="2"], .pz-pics[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.pz-pic {
+  position: relative;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border-radius: 22px;
+  background: var(--paper);
+  box-shadow: 0 6px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 4px var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  overflow: hidden;
+  transition: transform 0.1s ease;
+}
+.pz-pic:active, .pz-pic.is-chosen { transform: translateY(4px) scale(0.98); }
+.pz-pic.is-mine { background: #FFE3EE; box-shadow: 0 6px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 5px var(--pink-d); }
+.pz-pic-svg { width: 100%; height: 100%; display: block; border-radius: 12px; pointer-events: none; }
+.pz-pic-mine, .pz-pic-done {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 3px var(--ink);
+  pointer-events: none;
+}
+.pz-pic-mine { left: 8px; top: 8px; color: var(--pink-d); }
+.pz-pic-done { right: 8px; bottom: 8px; color: var(--green-d); }
+.pz-pic .pz-saved { top: 8px; right: 8px; }
+
+/* ================= Play screens ================= */
+
+.pz-play {
+  --bs: 300px;
+  --ps: 80px;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+}
+.pz-play.is-side { flex-direction: row; }
+.pz-board {
+  flex: 0 0 auto;
+  width: var(--bs);
+  height: var(--bs);
+  padding: 5px;
+  border-radius: 16px;
+  background: var(--ink);
+  box-shadow: 0 6px 0 rgba(43, 45, 66, 0.22);
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.pz-panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 4 x 4 boards held to 64 px cells (Super jigsaw, Big sudoku): a thinner frame, so at 640 x 360
+   (--bs 262 px) each cell is (262 - 2 x 3) / 4 = 64 px. */
+.pz-jigsaw .pz-board[data-cols="4"], .pz-jigsaw .pz-board[data-rows="4"], .pz-sudoku[data-size="4"] .pz-board-grid { padding: 3px; }
+
+/* ---- jigsaw board ---- */
+.pz-board-svg { display: block; width: 100%; height: 100%; border-radius: 11px; overflow: hidden; }
+.pz-board-bg { fill: #FFF8EC; }
+.pz-ghost { opacity: 0.3; }
+.pz-slot { fill: rgba(255, 255, 255, 0.25); stroke: #9A9CB5; stroke-width: 3; stroke-dasharray: 10 8; vector-effect: non-scaling-stroke; }
+.pz-board-svg.is-choosing .pz-slot:not(.is-filled) { fill: rgba(255, 209, 102, 0.28); }
+.pz-slot.is-over { fill: rgba(61, 220, 151, 0.38); stroke: var(--green-d); stroke-dasharray: none; }
+.pz-slot.is-hint { fill: rgba(255, 209, 102, 0.45); stroke: #E0A92E; stroke-width: 6; stroke-dasharray: none; animation: pz-glow 1.1s ease-in-out infinite; }
+.pz-hint-ghost { opacity: 0.6; pointer-events: none; }
+.pz-edge { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.pz-board-svg.is-done .pz-piece-on .pz-edge { stroke-opacity: 0.18; transition: stroke-opacity 0.6s; }
+.pz-snap { transform-box: fill-box; transform-origin: center; animation: pz-snap 0.28s ease-out; }
+@keyframes pz-snap { 0% { transform: scale(1.1); } 100% { transform: scale(1); } }
+@keyframes pz-glow { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: 0.35; } }
+
+/* ---- jigsaw tray ---- */
+.pz-tray {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 100%;
+  max-height: 100%;
+}
+.pz-tpiece {
+  width: var(--ps);
+  height: var(--ps);
+  flex: 0 0 auto;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 2px rgba(43, 45, 66, 0.12);
+  transition: transform 0.1s ease, background 0.15s;
+}
+.pz-tpiece-svg { width: 100%; height: 100%; display: block; overflow: visible; pointer-events: none; filter: drop-shadow(0 3px 0 rgba(43, 45, 66, 0.25)); }
+.pz-tpiece.is-selected { background: #FFE8A8; box-shadow: inset 0 0 0 4px var(--yellow-d); transform: translateY(-4px) scale(1.04); }
+.pz-tpiece.is-hinted { background: #FFF1C9; box-shadow: inset 0 0 0 4px #E0A92E; }
+.pz-back { animation: pz-back 0.35s ease-out; }
+@keyframes pz-back { 0% { transform: scale(0.85); } 100% { transform: scale(1); } }
+.pz-ghost-wrap { display: grid; place-items: center; overflow: visible; }
+.pz-ghost-svg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: block; overflow: visible; filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.25)); }
+
+/* ---- picture sudoku ---- */
+.pz-board-grid { padding: 5px; }
+.pz-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--n), minmax(0, 1fr));
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.pz-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  box-shadow: inset -1px -1px 0 rgba(43, 45, 66, 0.35);
+  cursor: pointer;
+}
+.pz-cell.b-r { box-shadow: inset -4px -1px 0 var(--ink); }
+.pz-cell.b-b { box-shadow: inset -1px -4px 0 var(--ink); }
+.pz-cell.b-r.b-b { box-shadow: inset -4px -4px 0 var(--ink); }
+.pz-cell.is-given { background: #FFF1D6; }
+.pz-cell.is-zone { background: #EAF7FF; }
+.pz-cell.is-given.is-zone { background: #E2EEF5; }
+.pz-cell.is-hint { background: #FFE8A8; animation: pz-cellglow 1.1s ease-in-out infinite; }
+@keyframes pz-cellglow { 0%, 100% { background: #FFE8A8; } 50% { background: #FFD166; } }
+.pz-sym { width: 78%; height: 78%; display: block; pointer-events: none; }
+.pz-sym svg { width: 100%; height: 100%; display: block; }
+.pz-sym-wrong { position: absolute; inset: 11%; width: auto; height: auto; opacity: 0.55; animation: pz-out 0.65s ease-in forwards; }
+@keyframes pz-out { 0%, 50% { transform: scale(1); opacity: 0.6; } 100% { transform: translateY(-30%) scale(0.4); opacity: 0; } }
+.pz-clash { animation: pz-clash 1s ease-in-out; }
+@keyframes pz-clash { 0%, 100% { background: inherit; } 25%, 75% { background: #FFD1DC; } 50% { background: #FFF1D6; } }
+/* Reduced motion (base.css cuts every animation to 0.01 ms): the clash and the wrong picture
+   are still shown, as plain states for as long as their class / element lives (1 s / 0.65 s). */
+@media (prefers-reduced-motion: reduce) {
+  .pz-grid .pz-cell.pz-clash { animation: none; background: #FFD1DC; }
+  .pz-sym-wrong { animation: none; opacity: 0.55; }
+}
+.pz-boop .pz-sym { animation: pop-in 0.3s ease-out; }
+.pz-play.is-done .pz-cell { background: #E8FFF3; }
+
+.pz-palette {
+  display: grid;
+  grid-template-columns: repeat(var(--pc, 3), var(--ps));
+  gap: 12px;
+  justify-content: center;
+  align-content: center;
+}
+.pz-swatch {
+  width: var(--ps);
+  height: var(--ps);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 5px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 4px var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 12%;
+  transition: transform 0.1s ease;
+}
+.pz-swatch svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+.pz-swatch.is-selected { background: #FFE8A8; box-shadow: 0 2px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 6px var(--yellow-d); transform: translateY(3px) scale(1.06); }
+.pz-swatch.is-hinted { animation: pulse 0.9s ease-in-out infinite; box-shadow: 0 5px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 6px var(--green); }
+
+/* ---- sliding tiles (--pv = the goal picture's side) ---- */
+.pz-board-slide { padding: 5px; }
+.pz-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #5C5F7A;
+  touch-action: none;
+}
+.pz-tile, .pz-slide-gap {
+  position: absolute;
+  left: calc(var(--c, 0) * 100% / var(--n));
+  top: calc(var(--r, 0) * 100% / var(--n));
+  width: calc(100% / var(--n));
+  height: calc(100% / var(--n));
+  padding: 2px;
+}
+.pz-tile { cursor: pointer; transition: left 0.16s ease-out, top 0.16s ease-out; }
+.pz-tile-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background-color: #FFF8EC;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 2px rgba(43, 45, 66, 0.55), inset 0 -4px 0 rgba(43, 45, 66, 0.18);
+  pointer-events: none;
+}
+.pz-tile-num {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 0 0 2px var(--ink);
+  font-weight: 900;
+  font-size: 14px;
+  line-height: 22px;
+  text-align: center;
+  color: var(--ink);
+  pointer-events: none;
+}
+.pz-slide-gap { pointer-events: none; }
+.pz-slide-gap.is-hint { background: rgba(255, 209, 102, 0.55); border-radius: 10px; animation: pz-gapglow 1.1s ease-in-out infinite; }
+@keyframes pz-gapglow { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.pz-tile.is-hint .pz-tile-img { box-shadow: inset 0 0 0 5px #FFD166, 0 0 0 3px #E0A92E; animation: pulse 0.9s ease-in-out infinite; }
+.pz-play.is-done .pz-tile { padding: 0; transition: padding 0.4s; }
+.pz-play.is-done .pz-tile-img { border-radius: 0; box-shadow: none; }
+.pz-play.is-done .pz-tile-num { display: none; }
+.pz-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.pz-preview {
+  width: var(--pv, 120px);
+  height: var(--pv, 120px);
+  display: block;
+  border-radius: 14px;
+  background: #FFF8EC;
+  box-shadow: 0 5px 0 rgba(43, 45, 66, 0.22), 0 0 0 4px var(--ink);
+}
+.pz-moves {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 16px 0 10px;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 3px var(--ink);
+  font-weight: 900;
+  font-size: 22px;
+}
+.pz-moves .icon { width: 26px; height: 26px; color: var(--green-d); }
+
+/* ---- mazes ---- */
+.pz-board-maze { padding: 6px; background: var(--paper); box-shadow: 0 6px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 4px var(--ink); }
+.pz-maze-svg { display: block; width: 100%; height: 100%; overflow: visible; touch-action: none; }
+.pz-maze-floor { fill: #E8FFF3; }
+.pz-maze-home { fill: #FFE3EE; }
+.pz-maze-walls { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+.pz-maze-trail { fill: none; stroke: #FF8FC8; stroke-opacity: 0.7; stroke-linecap: round; stroke-linejoin: round; }
+.pz-maze-hint { fill: #FFD166; animation: pz-hintcell 1.1s ease-in-out infinite; }
+@keyframes pz-hintcell { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.35; } }
+.pz-maze-walker { transition: transform 0.12s linear; }
+.pz-maze-body { transform-box: fill-box; transform-origin: center; }
+.pz-maze-svg.is-dragging .pz-maze-body { filter: drop-shadow(0 0.6px 0.6px rgba(0, 0, 0, 0.35)); }
+.pz-maze-treat { transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-in-out infinite; }
+.pz-maze-treat.is-eaten { animation: pz-eaten 0.45s ease-in forwards; }
+@keyframes pz-eaten { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.2); opacity: 0; } }
+.pz-goal { width: var(--pv, 200px); height: auto; max-height: 100%; display: block; }
+
+/* ---- win card (in the panel, beside / under the finished board) ---- */
+.pz-win { display: flex; align-items: center; justify-content: center; animation: pz-win-in 0.35s cubic-bezier(0.3, 1.4, 0.5, 1); }
+@keyframes pz-win-in { 0% { transform: translateY(30px) scale(0.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.pz-win-btns { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: clamp(14px, 3vmin, 26px); }
+.pz-win-btn { width: clamp(64px, 11vmin, 88px); height: clamp(64px, 11vmin, 88px); }
+.pz-win-yellow { background: var(--yellow); }
+.pz-win-next {
+  width: clamp(84px, 15vmin, 124px);
+  height: clamp(84px, 15vmin, 124px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 7px 0 var(--green-d), inset 0 0 0 5px var(--ink);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+.pz-win-next .icon { width: 60%; height: 60%; }
+.pz-win-next:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--green-d), inset 0 0 0 5px var(--ink); animation: none; }

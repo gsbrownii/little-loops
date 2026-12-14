@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Home tile: Games. A tilted checkerboard corner with a red king and a black checker,
+       and a chess pawn waiting beside it (chess is coming next).
+       Original art for Little Loops. Transparent background (the tile colour shows through). -->
+  <ellipse cx="100" cy="190" rx="86" ry="6" fill="#2B2D42" opacity="0.18"/>
+  <g stroke="#2B2D42" stroke-linecap="round" stroke-linejoin="round">
+    <!-- board -->
+    <g transform="rotate(-8 80 110)">
+      <rect x="14" y="40" width="132" height="132" rx="14" fill="#2B2D42" stroke-width="6"/>
+      <g stroke="none">
+        <rect x="20" y="46" width="40" height="40" fill="#FFF3D6"/>
+        <rect x="60" y="46" width="40" height="40" fill="#3A86C8"/>
+        <rect x="100" y="46" width="40" height="40" fill="#FFF3D6"/>
+        <rect x="20" y="86" width="40" height="40" fill="#3A86C8"/>
+        <rect x="60" y="86" width="40" height="40" fill="#FFF3D6"/>
+        <rect x="100" y="86" width="40" height="40" fill="#3A86C8"/>
+        <rect x="20" y="126" width="40" height="40" fill="#FFF3D6"/>
+        <rect x="60" y="126" width="40" height="40" fill="#3A86C8"/>
+        <rect x="100" y="126" width="40" height="40" fill="#FFF3D6"/>
+      </g>
+      <!-- black checker -->
+      <circle cx="80" cy="69" r="16" fill="#2B2D42" stroke="#F4F1E8" stroke-width="4"/>
+      <circle cx="80" cy="66" r="10" fill="none" stroke="#4A4E69" stroke-width="3.5"/>
+      <!-- red king -->
+      <circle cx="40" cy="109" r="16" fill="#E63946" stroke-width="4"/>
+      <circle cx="40" cy="106" r="10" fill="none" stroke="#B3202D" stroke-width="3.5"/>
+      <path d="M31 111 L29 100 L35 105 L40 97 L45 105 L51 100 L49 111 Z" fill="#FFD166" stroke-width="2.5"/>
+      <!-- red checker -->
+      <circle cx="80" cy="149" r="16" fill="#E63946" stroke-width="4"/>
+      <circle cx="80" cy="146" r="10" fill="none" stroke="#B3202D" stroke-width="3.5"/>
+    </g>
+    <!-- chess pawn -->
+    <circle cx="164" cy="92" r="15" fill="#F4F1E8" stroke-width="5"/>
+    <path d="M152 110 H176 L171 120 Q172 142 183 154 L188 162 V176 H140 V162 L145 154 Q156 142 157 120 Z" fill="#F4F1E8" stroke-width="5"/>
+    <path d="M159 86 Q161 81 166 80" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+  </g>
+</svg>

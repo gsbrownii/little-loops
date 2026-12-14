@@ -5,19 +5,42 @@ Everything is served relative to `index.html`, so it runs from any GitHub Pages 
 (e.g. `https://user.github.io/little-loops/`). **Never use root-absolute URLs (`/foo`)** —
 always relative paths (`data/x.json`, `./sw.js`) or `assetURL()` from `js/core/data.js`.
 
-## Design rules (non-negotiable — ages 4–7; Loop Machine's `big`/`super` tiers stretch to 12 and may require reading)
+## Design rules (non-negotiable — ages 4–7; Loop Machine's `big`/`super` tiers, Games, Puzzle Box, Story Movie and later Learning stretch to 4–12: their older tiers may require reading, the youngest tiers stay picture-and-voice only; watching a Story Movie never needs reading)
 
 1. **No reading required.** Every screen calls `ctx.instruct(text)` on arrival, which speaks
    the instruction and registers it with the always-visible replay (speaker) button. Any
    prompt the child must understand is spoken. Text on screen is only a bonus for grown-ups.
 2. **Tap and drag only. No typing.** Every interactive element is **≥ 64×64 CSS px**
    (`--tap` in `css/base.css`). This includes palette swatches, cards, slots, close buttons.
+   **Exception, game boards (owner decision 2026-12-12):** the squares of an 8×8 board may be
+   smaller than 64 px on phones (about 42 px at 360×640, 32 px at 640×360). They are plain
+   `<div>`s, not buttons; the smoke test audits them against its own named minimum
+   (`BOARD_TAP_MIN`, 30 px, in `tools/smoke-test.mjs`) instead of 64 px. The board also
+   has tap help (`js/modules/games/checkers/tap.js`, tested in `tools/test-checkers.mjs`): a tap
+   on a real square (a piece, or a glowing landing square) is that square first; only taps in
+   gutters or on empty spots snap, to the nearest landing square of the piece the child already
+   lifted, within about 0.6 square. Tap help must **never** select or move a piece the child did
+   not touch. Every real button around the board stays ≥ 64 px.
+   The same exception covers **puzzle grids** only where truly needed: the Puzzle Box Super picture
+   sudoku (6×6, ages 10–12) has cells of about 42 px at 640×360 (`.pz-cell`, audited at
+   `BOARD_TAP_MIN`); the Super sliding tiles (4×4) are about 63 px there (`.pz-tile`, same audit);
+   every maze (4×4, 6×6, 8×8) has cells of about 60 / 41 / 31 px there, which works because
+   the animal is **dragged along the corridors with snapping** (it never needs aiming; the maze is
+   one `<svg>`, not a grid of buttons). Every jigsaw board and the 3×3 / 4×4 sudoku and 2×2 / 3×3
+   sliding grids keep cells ≥ 64 px (the 4×4 jigsaw and sudoku boards get a 3 px frame instead of
+   5 px for it: (262 − 6) / 4 = 64 px at 640×360; the smoke test audits them at 64 px).
 3. **Original, bright, simple SVG art.** No copyrighted characters, no emoji as art (they
    render differently per platform), no external images or fonts.
 4. **No failure screens.** Mistakes get a gentle `sound.play('tryAgain')` + kind spoken
-   encouragement. After **2 misses** on the same task, show a hint (Loop Machine: or as soon
+   encouragement (walking into a wall — Robot Puzzles, Puzzle Box mazes — plays `bump` instead,
+   the sound of the collision itself). After **2 misses** on the same task, show a hint (Loop Machine: or as soon
    as only two answers remain). Never show "wrong",
    "fail", red X, game-over, or lose progress.
+   **Games against a robot (owner decision 2026-12-12):** the easy robots for young kids never
+   finish a win: when every move they have would win, they offer a friendly do-over instead.
+   Harder robots may win; that ends with a kind "Good game! Play again?" card, no gloating dance,
+   and Undo still takes moves back. A two-player game ends with "Red wins! Great game!" style
+   lines. Never call it game over.
 5. **Celebrate success** with `ctx.celebrate()` (animation + sound) and a spoken
    `ctx.praise()`.
 6. **Parent gate** (`ctx.parentGate()`, press & hold 3 s) before printing or settings.
@@ -43,18 +66,46 @@ js/core/                shared services (no module-specific code)
   celebrate.js  screen.js  settings.js  pwa.js  tapguard.js
 js/modules/<id>/        one folder per activity: <id>.js (entry), <id>.css, helpers
   robot/logic.js        PURE rules for Robot Puzzles (shared with tools/validate-levels.mjs)
-  coloring/scene.js     PURE SVG renderer for Coloring (shared with tools/)
+  coloring/scene.js     PURE SVG renderer for Coloring (shared with tools/), plus the posable multi-character
+                        renderer Story Movie uses (renderCharacter, renderStage)
+  story/                PURE timeline.js (story/1 program + runner), motion.js (poses), cast.js (colors,
+                        props, the child's painting), rules.js (the story/1 validator rules, validateStories)
+                        (shared with tools/test-story.mjs, tools/validate-story.mjs, Story Maker);
+                        stage.js (the DOM renderer); story.js (entry: picker + player), story.css
+  maker/                Story Maker (home tile id "builder"): PURE lines.js (say-line menu; shared with
+                        tools/validate-maker.mjs, tools/voice-lines.mjs), model.js (movie, cards, repeat,
+                        limits), convert.js (story/1 and back, step src -> card), save.js (ctx.store saves,
+                        repair) (all shared with tools/test-maker.mjs); ui.js (spoken lines, card art,
+                        thumbnails), wizard.js, editor.js (screens), maker.js (entry), maker.css;
+                        js/modules/builder/builder.js is a one-line entry that re-exports maker.js
   machine/tokens.js     PURE token rules for Loop Machine (shared with tools/validate-machine.mjs)
+  games/checkers/       PURE checkers rules.js, robot.js, flow.js, tap.js (shared with tools/test-checkers.mjs)
+  games/chess/          PURE chess rules.js, robot.js, flow.js, content.js (shared with tools/test-chess.mjs,
+                        tools/validate-chess.mjs); board.js, game.js, lesson.js, puzzle.js (screens)
+  puzzles/              PURE content.js, cuts.js, sudoku.js, sliding.js, maze.js, rng.js, lines.js (shared with
+                        tools/test-puzzles.mjs, tools/validate-puzzles.mjs); picker.js, jigsaw-play.js,
+                        sudoku-play.js, sliding-play.js, maze-play.js (screens)
+  school/               PURE numbers.js, rng.js, lines.js, generators.js, content.js, engine.js, progress.js,
+                        pictures.js, art.js (shared with tools/test-school.mjs, tools/validate-school.mjs,
+                        tools/voice-lines.mjs); school.js (entry), pickers.js, practice.js, scene.js,
+                        jar.js (screens)
 data/app.json           module registry (home tiles)
 data/robot/levels.json  Robot Puzzles levels
 data/coloring/*.json    Coloring line-art parts (animals, accessories, backgrounds)
 data/machine/rounds.json  Loop Machine puzzle bank (tiers + rounds)
-data/stories/           (future, empty) Story Movie content
+data/games/chess.json   Chess piece lessons and checkmate puzzles
+data/puzzles/puzzles.json  Puzzle Box tier settings + curated jigsaw pictures
+data/school/            Loop School: index.json (jar, bands, subjects), pictures.json, math.json
+data/stories/           Story Movie: stories.json (story/1), colors.json (default colors, story-colors/1),
+                        props.json (the story props: coloring-parts/1, kind "prop")
+data/maker/lines.json   Story Maker: the say-line menu, scene openers, movie line (maker-lines/1)
 schemas/*.schema.json   JSON Schemas for every content file (for AI-generated content)
 art/                    UI art: robot.svg (mascot), tiles/*.svg (home tiles)
 icons/                  app icons (svg + png)
 tools/                  Node scripts: serve, cdp (headless Chrome driver), validate*, precache,
-                        make-icons, render-coloring, smoke-test
+                        make-icons, render-coloring, smoke-test, test-checkers, test-chess, test-puzzles, test-school,
+                        test-story (fixtures/coloring-scene-reference.mjs: frozen Coloring renderer it compares against),
+                        test-maker
 docs/                   this file, CONTENT-FORMAT.md
 ```
 
@@ -105,9 +156,18 @@ remounting is cheap.
 | `ctx.navigate('#/robot/4', {replace})` | change route |
 | `ctx.loadJSON('data/robot/levels.json')` | cached fetch relative to index.html |
 | `ctx.asset('art/robot.svg')` | absolute URL for an app-relative path |
-| `ctx.store.get(key, fallback)` / `.set(key, value)` | localStorage scoped to the module (`<id>.<key>`) |
+| `ctx.store.get(key, fallback)` / `.set(key, value)` | localStorage scoped to the module (`<id>.<key>`); `set` returns `false` when the browser refused the write (storage full or blocked: memory only from then on, and grown-up settings say "not saving") |
 | `ctx.onCleanup(fn)` | run fn on unmount (timers, listeners, animations) |
 | `ctx.isActive()` | false once unmounted — check after every `await` |
+
+**Cross-module reads (read only).** A module's own progress goes through `ctx.store` only. The one
+sanctioned exception: Puzzle Box's "My painting" reads the Coloring module's saved picture
+(`coloring.picture`, else `coloring.previous`) through `storage.scope('coloring')` from
+`js/core/storage.js` (`js/modules/puzzles/save.js readPainting`). It never writes another module's keys,
+and it snapshots what it read into its own save. The second: Story Movie dresses a character in the
+child's colors when the same saved painting (`coloring.picture` when it has color, else
+`coloring.previous`) shows that character's animal (`js/modules/story/cast.js readPainting`, given
+`storage.scope('coloring')`); read only, nothing is saved. Any new cross-module read must be listed here.
 
 Modules may import core helpers directly, e.g.
 `import { h, icon, flash, wait } from '../../core/dom.js'` and
@@ -126,13 +186,16 @@ its cleanups run at once. Tests wait for `!document.body.dataset.tapGuard` befor
 
 ### `core/drag.js` notes
 
-`draggable(el, { onTap, onStart, onMove({x,y,over}), onDrop({x,y,over}), onCancel, ghost })`
+`draggable(el, { onTap, onStart, onMove({x,y,over}), onDrop({x,y,over}), onCancel, ghost, scroller })`
 returns an `off()` function. It uses pointer events + pointer capture, sets
 `touch-action: none` on the element, creates a floating ghost, and reports the element
 under the finger (`over`) via `document.elementFromPoint`. Use `onTap` for taps on
 draggable elements — **do not** also add `click` listeners to them. Don't re-render
 (remove) the element being dragged until `onDrop`/`onCancel` fires — removing it cancels
-the drag. Only one drag at a time app-wide.
+the drag. Only one drag at a time app-wide. `scroller: () => box` is for draggables that sit in
+a box scrolling up and down (Story Maker's strip): while the box can scroll, a press that first
+moves mostly up or down scrolls the box (no tap, no drop) and only a sideways first move drags;
+without `touch-action` the browser could not scroll it from a finger on a card.
 
 ### Speech notes
 
@@ -340,6 +403,10 @@ rendered only through `js/modules/coloring/scene.js`. See that file's header and
   "items": [ { "id": "cat", "name": "Cat", "say": "A cat!", "anchors": { "head": {"x":150,"y":52,"scale":1}, "eyes": {...}, "neck": {...}, "hand": {...} },
                "shapes": [ { "type": "ellipse", "kind": "region", "cx": 150, "cy": 200, "rx": 80, "ry": 70 } ] } ] }
 ```
+Animals also carry an optional `arm` rig (`{ "shapes": ["arm-right", "arm-right-line-1", ...],
+"pivot": { "x": 192, "y": 214 } }`) that Story Movie waves; Coloring ignores it, and the renderer's
+Coloring output is unchanged by it (`npm run test:story` compares every Coloring render with a
+frozen copy of the pre-Story-Movie renderer).
 Accessories: `{ "id": "party-hat", "name": "Party hat", "say": "A party hat!", "anchor": "head", "shapes": [...] }`.
 Backgrounds: `{ "id": "meadow", "name": "Meadow", "say": "A sunny meadow!", "shapes": [...] }`.
 `placement` puts the 300×300 animal box into the 600×600 scene. The shipped animals.json uses
@@ -504,7 +571,728 @@ cupcake moon cloud ladybug`). Render with `tokenSVG()` / speak with `tokenName()
 (tokens shrink/wrap to fit up to 9 items), answers in a 2×2 grid below. No page scroll at
 360×640 and up. Long `set` and `order` content must still fit (smaller font, wrapping chips).
 
-## Future modules (Story Movie, Builder)
+## Module spec: Games (`js/modules/games/`)
+
+One home tile, **Games** (ages 4–12), that opens a game picker, so new board games never use up
+home tiles. It ships **Checkers** and **Chess**. The rules and robots are code; the chess
+lessons and puzzles are content (`data/games/chess.json`, below).
+
+**Routes** (`games.js`; anything else redirects with `replace: true` to the nearest picker or list):
+
+| route | screen |
+|---|---|
+| `#/games` | game picker: Checkers, Chess. "Pick a game to play!" Back → home |
+| `#/games/checkers` | opponent picker: four robot cards (robot size and 1–4 stars; name and ages in small text for grown-ups) and a wide **Play a friend** card. A small play badge marks a game in progress. "Pick a robot, or play with a friend!" Back → `#/games` |
+| `#/games/checkers/<mode>` | the game; `<mode>` = a robot level id (`sleepy`, `playful`, `clever`, `brainy`) or `friend`. Back → `#/games/checkers` |
+| `#/games/chess` | the same opponent picker for chess (chess robots, play badge), with **Play a friend**, **Lessons** and **Puzzles** cards in the bottom row. "Pick a robot, or play with a friend! Or learn the pieces and try puzzles!" Back → `#/games` |
+| `#/games/chess/<mode>` | a chess game; `<mode>` = a chess robot level id or `friend`. Back → `#/games/chess` |
+| `#/games/chess/lesson` | the piece lessons: one card per lesson (piece picture; gold / silver star when done; the first unfinished one has a yellow ring). Nothing is locked. "Pick a piece to learn!" Back → `#/games/chess` |
+| `#/games/chess/lesson/<n>` | lesson n (1-based). Back → `#/games/chess/lesson` |
+| `#/games/chess/puzzle` | the puzzles: numbered cards with a gold / silver star when solved. Nothing is locked. "Pick a puzzle!" Back → `#/games/chess` |
+| `#/games/chess/puzzle/<n>` | puzzle n (1-based). Back → `#/games/chess/puzzle` |
+
+A lesson / puzzle number that does not exist (or is not a number) redirects to its list; extra
+segments (`#/games/chess/sleepy/2`) redirect to `#/games/chess`.
+
+**Files**
+
+| file | role |
+|---|---|
+| `checkers/rules.js` | PURE American checkers rules: 8×8, forced captures, multi-jumps (any sequence, no piece jumped twice), crowning ends the move, no flying kings; win by no pieces / no moves; tie after 80 quiet plies (no capture, no man move) or the third repetition. Red (the child, against a robot) starts at the bottom and moves first (house convention). Square `sq = row*8 + col`, row 0 = bottom, names `a1`–`h8`. Moves are named `'c3-e5-g7'`. |
+| `checkers/robot.js` | PURE robot: `LEVELS`, `chooseMove(state, level, { random, maxMs })` → `{ move, wouldWin, depth, nodes, ms }`, `hintMove(state)`. Alpha-beta with a capture extension on the main thread; strength is set by a node budget (the same on every device), time (150 ms) is only a safety cap. Written from scratch. |
+| `checkers/flow.js` | PURE: `robotReply()` (the win policy below), `undoLength()`, `doOverLength()`, `escapeMoves()`, `doOverHint()`, the save format (`saveOf`, `loadSave`). |
+| `checkers/tap.js` | PURE tap help (`resolveTap`), see rule 2. Shared by every board: options `size` (default 8) and `playable(sq)` (default: the dark squares; chess and the lessons pass `() => true`). |
+| `checkers/game.js` | the checkers game screen. |
+| `chess/rules.js` | PURE chess rules, written from scratch: every FIDE movement rule (castling with all its conditions, en passant, promotion to Q/R/B/N, check, checkmate, stalemate) and automatic draws (insufficient material, 50 moves = 100 plies without a capture or pawn move, the third repetition). Same square numbering as checkers; moves named in UCI (`'e2e4'`, `'e1g1'` castles, `'e7e8q'`). |
+| `chess/robot.js` | PURE chess robot: `LEVELS`, `chooseMove`, `hintMove`. Alpha-beta with a capture search and own formula-built piece-square tables, node budgets, a 150 ms time cap, main thread, no worker, no transposition table. Easy levels hard-filter checkmating moves. |
+| `chess/flow.js` | PURE, mirrors `checkers/flow.js`: `robotReply()`, `undoLength()`, `escapeMoves()`, `doOverLength()`, `doOverHint()`, `saveOf` / `loadSave`. |
+| `chess/content.js` | PURE lessons and puzzles: the single-piece movement helper (`pieceMoves`), par by breadth-first search (`solveBoard`), `checkLesson`, `checkPuzzle`, `prepareContent` (shared with `tools/validate-chess.mjs`). |
+| `chess/board.js` | the chess board view (squares, pieces layer, layout, card placement) used by the three chess screens. |
+| `chess/game.js`, `chess/lesson.js`, `chess/puzzle.js` | the chess game, lesson and puzzle screens. |
+| `picker.js`, `art.js` | the pickers and lists (one opponent picker for both games); pieces, stars, rocks and picker art. |
+
+**Robot levels** (`LEVELS` in `robot.js`)
+
+| id | name | stars | ages | plays | may win |
+|---|---|---|---|---|---|
+| `sleepy` | Sleepy Robot | 1 | 4–6 | a random legal move (jumps are still forced) | no |
+| `playful` | Playful Robot | 2 | 6–8 | best-looking move one ply ahead, 20% random | no |
+| `clever` | Clever Robot | 3 | 8–10 | 4 plies, ≤ 6,000 positions, random among moves within 30 points of the best, 5% random | yes |
+| `brainy` | Brainy Robot | 4 | 10–12 | iterative deepening to 8 plies, ≤ 30,000 positions | yes |
+
+**Win policy** (rule 4): `robotReply()` plays a level's move unless the level has `mayWin: false`
+and the move would end the game as a robot win; then it plays another legal move that does not
+win, and only when every move would win it returns `{ doOver: true }`. The screen then shows a
+do-over card (robot picture, big green undo button: "Whoops! Let’s try a different move. Tap the
+green button!"); the button goes back to the child's previous turn (further back while that
+turn has no move that escapes, i.e. every choice would bring the do-over back: `escapeMoves()`)
+and shows a hint picked from the escaping moves (`doOverHint()`).
+
+**The game screen**
+- **Top bar**: Back, **Undo**, caption, replay (at most 2 actions: Back + Undo). The turn chip
+  (the piece of the side to move; the robot's face on its turn, bobbing while it thinks),
+  **Hint** (star) and **New game** (retry) sit under the board (portrait) or to its right
+  (landscape), each ≥ 64 px. The board is as big as possible, at the top / left; the panel fills
+  the rest. No page scroll from 360×640 up.
+- **Pieces**: true red and near-black (black has a light rim on the blue dark squares), so the
+  spoken "Red’s turn!" / "Black’s turn!" match. Kings wear a gold crown. The board is never
+  rotated, also in pass-and-play.
+- **A turn**: the pieces that can move glow. Tap one: it lifts and its landing squares show big
+  glowing dots ("Now tap where it should go!", spoken the first 3 times per visit). Tap a dot:
+  the piece slides there (`drop`); a jump fades the jumped piece (`remove`, "Jump!"). If the
+  jump can go on, only the same piece's next dots show ("Jump again!"); the move ends when no
+  jump is left. Crowning: `unlock` + "King me!" (the first time ever also "Kings can move
+  backward too!", `games.checkers.seen.king`). Tapping another glowing piece switches; tapping
+  the lifted piece puts it down. The last move's squares get a gold outline.
+- **Forced jumps**: when a jump is possible only the jumping pieces glow, and the caption says
+  "You have to jump! Tap the glowing checker." (spoken the first 3 times per visit, and always
+  as the miss line).
+- **Misses** (per turn; `tryAgain` + wobble): a piece of yours that cannot move ("That checker
+  can’t move right now." or the jump line), an empty spot with nothing lifted ("Tap a glowing
+  checker to move it!"), a spot that is not a dot ("Tap a glowing spot!"), off the path in a
+  multi-jump ("Keep jumping! Tap a glowing spot."). Not misses: the other side's piece ("That’s
+  the robot’s checker." / "That’s Red’s checker." / "That’s Black’s checker."), a tap halfway
+  between two dots (both wiggle: "Tap the one you want!"). **After 2 misses** the hint shows by
+  itself ("Here’s a hint! Follow the sparkly dots.").
+- **Hint** (any time on your turn): the robot's search (`hintMove`) for the side to move: the
+  piece glows green and green dots mark its path. "Try this one!"
+- **Robot turn**: the caption says "The robot is thinking." (spoken once per visit), at least
+  0.7 s pass, then the robot's piece slides hop by hop (sounds only, no lines).
+- **Undo**: against a robot, back to the child's previous turn (the robot's reply is taken back
+  too, also while it is thinking); with a friend, one move. In the middle of a multi-jump it
+  only puts the piece back. With nothing to undo it wobbles. It also works after the game ends.
+- **New game**: during a game it needs a second tap within 4 s ("Tap again for a new game!",
+  the button turns yellow), so a stray tap never throws a game away.
+- **Speech**: event lines ("Jump!", "King me!") and turn lines are queued with
+  `ctx.say(line, { interrupt: false })` and the caption is set with
+  `ctx.instruct(text, { speak: false })`, so a turn line never cuts off an event line. Lines are
+  fixed strings in the `SAY` table of `game.js`.
+- **End of game**: a card beside / under the board (buttons only when space is short; over the
+  board only when there is no room). Child beats a robot: `celebrate({ big: true })`, praise +
+  "You won! Great game!". A robot that may win: robot picture, "Good game! Play again?", no
+  celebration, buttons Play again, Go back (Undo) and All players. Pass-and-play: "Red wins!
+  Great game!" / "Black wins! Great game!" with `celebrate({ big: true })`. Tie: `celebrate()`,
+  "It’s a tie! Great game!". Play again starts a new game at once.
+
+### Chess
+
+**Robot levels** (`LEVELS` in `chess/robot.js`; the same four robot cards as checkers)
+
+| id | name | stars | ages | plays | may win |
+|---|---|---|---|---|---|
+| `sleepy` | Sleepy Robot | 1 | 4–6 | a random legal move | no |
+| `playful` | Playful Robot | 2 | 6–8 | each move scored by a short capture search, ±60 noise, 20% random, ≤ 3,000 positions | no |
+| `clever` | Clever Robot | 3 | 8–10 | 3 plies, ≤ 8,000 positions, random among moves within 40 points of the best, 5% random | yes |
+| `brainy` | Brainy Robot | 4 | 10–12 | iterative deepening to 6 plies, ≤ 25,000 positions | yes |
+
+**Win policy** (rule 4): the easy levels never play a checkmating move while they have another
+move. When every move they have checkmates, `robotReply()` returns `{ doOver: true }` and the
+screen shows the same do-over card as checkers (`escapeMoves()`, `doOverLength()`,
+`doOverHint()`). So these robots can never finish K+Q v K either; such games end in a tie by the
+50-move rule (accepted). Clever and Brainy may checkmate the child: the kind "Good game! Play
+again?" card, no celebration, Undo still works.
+
+**The game screen** works like the checkers one (same layout, top bar Back + Undo, turn chip,
+Hint, New game with a second tap, save after every move, Undo against a robot takes back both
+moves, robot thinking ≥ 0.7 s with "The robot is thinking." once per visit, speech queued with
+`{ interrupt: false }` and the caption set with `speak: false`, lines in the `SAY` table of
+`chess/game.js`). Chess specifics:
+- **Pieces**: original SVG silhouettes, a true white with an ink outline and a near-black with a
+  light rim, so "White’s turn!" / "Black’s turn!" match. The king wears a crown with a ball (no
+  cross). The child is White at the bottom against a robot; White moves first in pass-and-play.
+- **A turn**: the pieces that can move glow. Tap one: it lifts; empty landing squares show a dot,
+  pieces it can take get a glowing ring. Squares are smaller than 64 px on phones (rule 2
+  exception): every square is playable for the tap help, and a snap only ever finishes a move
+  of the piece already lifted. The last move's two squares get a gold outline.
+- **Check**: the king's square glows orange. "Check!" when the child checks the robot; "Check!
+  Keep your king safe!" when the child's king (or, with a friend, either king) is in check,
+  also in the caption.
+- **Castling**: move the king two squares; the rook hops over it. "Castling! The rook hops over
+  the king." En passant: "A sneaky pawn capture!" (both only for the child's moves; the robot's
+  moves are sounds only).
+- **Promotion**: the pawn slides onto the last row and a card with four 68 px piece buttons
+  appears beside / under the board (queen first and yellow): "Your pawn reached the end! Pick a
+  new piece!" Each button says its piece ("Queen!") and finishes the move. Undo puts the pawn
+  back. A hinted promotion's piece has a green ring.
+- **Misses** (per turn, `tryAgain` + wobble): one of your pieces that cannot move ("That piece
+  can’t move right now.", or "Keep your king safe! Tap a glowing piece." in check), an empty spot
+  with nothing lifted, a spot that is not a landing square. Not misses: the other side's piece
+  ("That’s the robot’s piece." / "That’s White’s piece." / "That’s Black’s piece."). After 2
+  misses the hint shows: the robot's search (`hintMove`) for the side to move, the piece glows
+  green and its landing square turns green ("Here’s a hint! Move the glowing piece to the green
+  spot.").
+- **End of game**: child beats a robot: `celebrate({ big: true })`, praise + "Checkmate! You won!
+  Great game!". A robot that may win: "Good game! Play again?" (robot picture, Go back button).
+  Pass-and-play: "Checkmate! White wins! Great game!" / "Checkmate! Black wins! Great game!".
+  A draw: the reason ("The king can’t move, but it is not in check." / "There are not enough
+  pieces left to win." / "Nobody took a piece for a long time." / "The same moves keep coming
+  back.") then "It’s a tie! Great game!", `celebrate()`. All draws are automatic.
+
+**Lessons** (`chess/lesson.js`, content `data/games/chess.json`, docs/CONTENT-FORMAT.md
+section 9): six lessons, one per piece (rook, bishop, queen, king, knight, pawn), each with two
+small boards (4x4 to 6x6). The piece is always lifted and its landing squares glow; the child
+taps them to collect every star (`pick` sound, the star pops). A tap anywhere else is a miss
+("Tap a glowing spot!"); after 2 misses (or the Hint button) the next square of a shortest path
+glows green (a star on it gets a green ring) and "Here’s a hint! Tap the green spot." plus the
+lesson's hint are spoken. The validator rejects a board where the child can get stuck (a pawn
+that skips a star); should it happen anyway, "Whoops! Let’s try a different move." and the
+board starts over. Top bar: Back + **Again** (restarts the board, or
+the whole lesson once finished). Progress dots under / beside the board show the boards. A
+finished board says "You got them all!" and the next one starts; the last one shows a card
+(Lessons, Again, a big green Next) with `celebrate()`, praise and "Tap the green arrow for the
+next lesson!" ("You finished every lesson!" / "You finished the last lesson!" on the last).
+Every board finished in par moves = gold star, else silver.
+
+**Puzzles** (`chess/puzzle.js`): 12 checkmate-in-one positions, White (the child) to move. The
+taps work like a game. A move that checkmates: praise, "Checkmate! You did it!", `celebrate()`, a card
+(Puzzles, Again, Next). Any other move shows for a moment, slides back and is a miss ("Almost!
+The king can still get away. Try another move!"); after 2 misses (or the Hint button) the
+solution's piece glows and its square turns green ("Here’s a hint! Move the glowing piece to
+the green spot." plus the puzzle's hint). Solved without the hint = gold star, else silver (a
+stray tap or one wrong try alone does not cost the gold).
+
+**Storage** (`ctx.store`, i.e. `games.…`; reset by "Reset progress"; there are no settings):
+
+| key | holds |
+|---|---|
+| `games.checkers.game.<mode>` | `{ v: 1, moves: ['c3-d4', …] }`, one per robot level and one for `friend`; written after every move, Undo, do-over and New game; a finished game stays saved (it reopens on its end card, so Undo still works). Loading replays the moves through `rules.js`; a save with an illegal move or another version starts a new game. |
+| `games.checkers.seen.king` | `true` once "Kings can move backward too!" was said |
+| `games.chess.game.<mode>` | the same for chess: `{ v: 1, moves: ['e2e4', …] }` (UCI names), replayed through `chess/rules.js` (`chess/flow.js loadSave`). A pawn waiting on the promotion card is not saved (the move is not made yet). |
+| `games.chess.lesson.<id>` | `'gold'` or `'silver'` (the best result is kept) |
+| `games.chess.puzzle.<id>` | `'gold'` or `'silver'` (the best result is kept) |
+
+**Tests**: `npm run test:checkers` (perft, every rule, robot budgets and strength, tap help,
+win policy, undo, saves) and `npm run test:chess` (perft, every rule, robot budgets, no-mate
+filter and strength, win policy / do-over, undo, saves, the lessons' movement helper and par,
+puzzle checks, tap help on chess and lesson boards). `npm test` plays chess in the browser too.
+
+## Module spec: Puzzle Box (`js/modules/puzzles/`)
+
+One home tile, **Puzzle Box** (id `puzzles`, ages 4–12), holding four puzzle kinds, each with the
+three tiers `little` (1 star, 4–6, picture and voice only) / `big` (2 stars, 7–9) / `super`
+(3 stars, 10–12): **Jigsaw**, **Picture sudoku**, **Sliding tiles** and **Mazes** (all ready;
+a kind set to `ready: false` in `KINDS` in `content.js` shows grayed with a lock, "coming soon").
+Puzzles are **generated from a seed**; the content file only holds tier settings and the
+curated pictures (`data/puzzles/puzzles.json`, `puzzles/1`, docs/CONTENT-FORMAT.md
+section 10).
+
+**Routes** (`puzzles.js`; anything else redirects with `replace: true` to the nearest picker; a
+kind that is not ready, or whose settings failed to load, redirects to `#/puzzles`):
+
+| route | screen |
+|---|---|
+| `#/puzzles` | kind picker (4 tiles). "Pick a puzzle!" Tapping a tile says its name ("Jigsaw!", "Picture sudoku!", "Sliding tiles!", "Mazes!"); a locked one (none today) wobbles and says the kind's "coming soon" line from `SAY.soon`, or "These puzzles are resting. Try another one!". A play badge marks a kind with an unfinished puzzle. Back → home |
+| `#/puzzles/<kind>` | tier picker: 3 cards with 1–3 stars, a small board drawn from the tier's real size (3×2 / 3×3 / 4×4 jigsaw, 3×3 / 4×4 / 6×6 grid, 2×2 / 3×3 / 4×4 sliding board, a real 4×4 / 6×6 / 8×8 maze), a check + count of finished puzzles, a play badge on the tier of the unfinished one; the last tier played pulses. "Pick a size! One star is easy. Three stars is tricky!" Tapping says the tier's `say`. Back → `#/puzzles` |
+| `#/puzzles/jigsaw/<tier>` | picture picker: **My painting** first (pink, brush badge; only when Coloring has a colored picture), then the curated pictures, a check mark once done on this tier. "Pick a picture!" Tapping says "My painting!" / the picture's `say`. Back → tier picker |
+| `#/puzzles/jigsaw/<tier>/<pic>` | a jigsaw (`pic` = a picture id or `mine`). Back → picture picker |
+| `#/puzzles/sudoku/<tier>` | a picture sudoku. Back → tier picker |
+| `#/puzzles/sliding/<tier>` | sliding tiles (the unfinished one of that tier, else a new one). Back → tier picker |
+| `#/puzzles/maze/<tier>` | a maze (the unfinished one of that tier, else a new one). Back → tier picker |
+
+**Files**
+
+| file | role |
+|---|---|
+| `content.js` | PURE: `KINDS`, tier / picture rules (`checkJigsawTier`, `checkSudokuTier`, `checkPicture`), `prepareContent` (drops a broken kind or picture with a warning), `resolveIds` (a picture whose Coloring ids are missing is skipped, never swapped for another). Shared with the validator. |
+| `rng.js` | PURE: mulberry32 `rng(seed)`, `shuffle`, `newSeed`, `isSeed`. |
+| `sudoku.js` | PURE: peers, naked-singles solver, backtracking `countSolutions`, `makeSolution` (pattern + seeded band/stack/symbol shuffles), `makePuzzle(tier, seed)`, `placementProblem`, `hintCell`. |
+| `sliding.js` | PURE: boards (`slide`, `isSolvable`, `manhattan`), the exact `distanceTable` (BFS over every 2×2 / 3×3 board), the `tracker` trail (empty-spot cells from solved, loops cut out), `hintMove`, `makeSliding(tier, seed)`. |
+| `maze.js` | PURE: `makeMaze(tier, seed)` (seeded recursive backtracker), `isPerfect`, `pathBetween`, `stepTrail`, `validTrail`, `hintCells`, `followFinger` (drag snapping), `tapTarget`. |
+| `cuts.js` | PURE: `makeCuts(tier, seed)`, `pieceSides`, `piecePath` (symmetric knob template, so both neighbors draw the same curve), `pieceBox`, `pieceClasses` + `fits` (interchangeable pieces), `dealOrder`, `slotAt`, `cellSignature`. |
+| `lines.js` | PURE: the `SAY` table (every fixed line) and `symbolLine('circle-red')` = "Red circle!". |
+| `save.js` | the `current.<kind>` save, `inProgress`, and the read-only `readPainting()` (see "Cross-module reads"). |
+| `common.js` | shared screen helpers: `leaver`, `splitLayout` (board + panel), `showWinCard`, `idleNudge`. |
+| `picker.js`, `art.js` | the three pickers; original kind / tier art. |
+| `jigsaw-play.js`, `sudoku-play.js`, `sliding-play.js`, `maze-play.js` | the play screens (`rasterize` in `jigsaw-play.js` is shared with sliding tiles). |
+
+**Module API for new kinds**: add `{ id, ready: true }` to `KINDS`, a
+`<kind>: { tiers: [3 tiers], ... }` block to `puzzles.json` + schema + `check<Kind>Tier` in
+`content.js` (and its validator rows in `tools/validate-puzzles.mjs`, generator tests in
+`tools/test-puzzles.mjs`), a PURE seeded generator file, a `<kind>-play.js` screen exporting
+`mount<Kind>(root, ctx, { tier, ... })`, a route branch in `puzzles.js`, the kind's lines in
+`lines.js` `SAY`, and art in `art.js` (`kindArt`, `tierArt`). A play screen: sets Back to the tier
+picker (or its list), calls `ctx.instruct` on arrival, lays out with `splitLayout` + `watchSize`
+(board `--bs`, panel items `--ps` ≥ 64 px), keeps progress in `current.<kind>` via
+`saveCurrent` / `loadCurrent` (keyed on tier + pic, cleared on a win and on Again / Next),
+counts wins in `solved.<kind>.<tier>` (the tier picker shows it), stores `last.<kind>`, puts
+`root.dataset.seed`, ends with `ctx.celebrate()` + `ctx.instruct([ctx.praise(), SAY.nextPuzzle])`
+and `showWinCard` in the panel. The kind and tier pickers need no change.
+
+**Jigsaw** (`jigsaw-play.js`): tiers from the JSON (little 3×2 plain pieces with the faint
+picture always under the board; big 3×3 and super 4×4 with knobs, faint picture only under a
+hint). The picture (`renderScene`, mode `thumb`) is **rasterized once** to a PNG blob
+(`canvas.toBlob`; the CSP allows `blob:`), and every piece is a clipped `<image>` of it (unique
+clip ids for tray, ghost and board copies). The same canvas gives each cell a content signature
+(every pixel of the piece box at 240 px, so a small star or bubble makes a piece unique):
+pieces with the same outline and the same look are **interchangeable** (a plain sky piece fits
+any matching sky spot). If rasterizing fails the SVG blob is used and every piece is unique.
+- **Tray**: a hand of pieces dealt in a seeded order, as big as on the board when they fit, never
+  under 64 px: up to 6 in portrait (usually 6 at 360×640), up to 8 beside the board in
+  landscape; placing one deals the next into its place.
+- **Placing**: drag a piece (the ghost is drawn at board size; the drop is tested at the **ghost's
+  center**, not under the finger, and a drop within a quarter cell of a spot the piece fits counts),
+  or tap a piece (it lifts, empty spots tint) and then tap its spot. Right spot: snaps in
+  (`drop`), saved. Wrong spot: `tryAgain`, wobble, "That piece goes somewhere else!" (a miss for
+  that piece). Off the board or a filled spot: it just goes back, not a miss. A tap on the board
+  with no piece lifted: a tray piece wobbles, "Tap a piece first!" (not a miss). After **2 misses**
+  with one kind of piece: a spot it fits glows (with the faint picture under it) and its tray
+  piece is ringed, "Look for the glowing spot!"; it stays until a piece of that kind is placed.
+  Idle 8 s: a tray piece (the hinted one first) wobbles, at most 3 times.
+- **Win**: `celebrate()` (big once every curated picture of the tier is done), praise + "Tap the
+  green arrow for a new puzzle!" (plus "You finished every picture!" when they all are); the card
+  sits where the tray was: Pictures, Again (yellow), Next (green, the next picture in the list).
+- **My painting** (first in the list when Coloring has a colored picture): the jigsaw's save keeps
+  a snapshot of the painting (`art`), and while that save exists My painting on its tier **is** the
+  snapshot (picker tile and puzzle), so painting something new in Coloring never changes an
+  unfinished jigsaw. Again on My painting writes a fresh save of the same snapshot (so it is the
+  same painting even if Coloring no longer has it). Its check mark is the painting's key
+  (`save.js paintingKey`), so a later painting has none.
+- Lines: "Drag the pieces to make the picture!" (little adds "Or tap a piece, then tap its spot.").
+
+**Picture sudoku** (`sudoku-play.js`): little 3×3 rows + columns (2–4 empty spots), big 4×4 with
+2×2 boxes (6–9), super 6×6 with 2×3 boxes (18–24), pictures = the first `size` symbols (red
+circle, blue square, yellow star, purple heart, green triangle, orange diamond). The generator
+only empties a cell while the grid can still be finished by **naked singles** alone, so every
+grid has one answer and a hint always exists (`tools/test-puzzles.mjs` checks 1,000 seeds per tier
+and that the hint exists at every step of a random play-through; the validator rejects a
+`blanks` range it cannot reach).
+- Pick a palette picture (it says its name, e.g. "Red circle!"), then tap an empty spot; palette
+  pictures can also be dragged onto a spot (ghost-center drop). A picture already in the grid
+  says its name when tapped. No picture picked: the palette wobbles, "Tap a picture first!" (not
+  a miss).
+- Right: pops in (`fill`), saved. Wrong: the picture shows and bounces out (`tryAgain`); when it
+  breaks a rule the clashing picture flashes and "That picture is already in this row." / "…
+  column." / "… box." is said; when it breaks no rule yet, "Not that one here. Try another
+  picture!". **Hint** after 2 misses in a row (or 2 on one spot): a spot where only one picture
+  fits glows, its row / column / box are tinted and that picture pulses in the palette: "Only one
+  picture fits here!" (stays until that spot is filled).
+- Instruction: the tier's rule ("Each row and column needs one of each picture." / "Each row,
+  column and box needs one of each!") + "Tap a picture, then tap an empty spot."
+- Win: `celebrate()`, praise + "Tap the green arrow for a new puzzle!", card with Sizes and a green
+  Next (a new grid).
+
+**Sliding tiles** (`sliding-play.js`): little 2×2 (3 tiles, 3–6 slides from solved), big 3×3 (8
+tiles, 10–16, slide counter), super 4×4 (15 tiles, 24–36, counter and small tile numbers). The
+picture is a curated one picked by the seed, rasterized once like the jigsaw's; the empty spot's
+home is the bottom-right corner. **Always solvable**: a puzzle is a seeded random walk of slides
+away from the solved picture (never a shuffle) until its trail is in the tier's range and the board
+really needs at least the range's minimum moves (2×2 / 3×3: the exact distance, so a Big puzzle is
+never solved in under 10; 4×4: the tiles' total distance from home ≥ 0.6 × the minimum). The
+validator fails when a 2×2 / 3×3 puzzle needs fewer moves than its tier's minimum.
+- Tap a tile next to the empty spot (or swipe it toward the spot): it slides (`step`), saved. A tap
+  on any other tile or on the empty spot: `tryAgain`, the tile wobbles, "Only a tile next to the
+  empty spot can slide." (a miss, never a failure). A swipe the wrong way just wobbles.
+- **Hint** after 2 misses in a row, after 8 s idle (the idle nudge; then the hinted tile wobbles
+  on later nudges), or after 6 slides in a row that never bring the picture closer than it has
+  been (so a child sliding back and forth is never left without help): the tile to slide next
+  glows and the empty spot glows, "Slide the glowing tile!"; it goes out after the next slide. Up to 3×3 the hint comes from an exact distance table
+  (breadth-first search over all 12 / 181,440 boards, built in a few tens of ms a moment after the
+  screen opens) and is always one move closer to solved. On 4×4 it is the trail's step back: the
+  trail (empty-spot cells from the solved board to now, every loop cut out) is a way home, and
+  following the hint shortens it by one each time (`tools/test-puzzles.mjs` checks both, after
+  random wandering, for hundreds of seeds per tier).
+- The panel shows the whole picture (the goal) and, on big / super, the slide count (a number with
+  an arrow, never a score).
+- Win: the missing tile pops in and the seams fade, `celebrate()`, praise + "Tap the green arrow for
+  a new puzzle!", card with Sizes and Next. Instruction: "Slide the tiles to make the picture!" +
+  "Tap a tile next to the empty spot."
+
+**Mazes** (`maze-play.js`): little 4×4 (hint lights 3 cells), big 6×6 (4), super 8×8 (5). A seeded
+**perfect** maze (recursive backtracker: one way between any two cells, no loops, nothing closed
+off) from one corner to the opposite one. The walker is the animal of a curated picture (with its
+colors, picked by the seed); the treat is a cupcake or an apple. The maze is one `<svg>`; the path
+walked so far is a pink trail (walking back shortens it; in a perfect maze it never repeats a cell).
+- **Drag**: a press within one cell of the animal picks it up; it then follows the finger cell by
+  cell along the corridors, never through a wall (`followFinger`: the bigger distance first, the
+  other axis when a wall blocks it, so cutting a corner still turns it). **Tap**: the next spot, or
+  a spot further along a straight open corridor, walks there. A tap far away: `tryAgain`, the
+  animal wobbles, "Start from the animal!" (a miss, counted with the bumps).
+- A wall in the way (dragging into it, or tapping the spot behind it): `bump`, the animal wobbles,
+  "Bump! That is a wall. Try another way." (at most every 1.5 s; the same wall counts once until
+  the animal moves; the maze's outer edge is not a bump). **After 2 misses** (bumps or far taps)
+  the next cells of the way glow, "Follow the glowing path!"; they go out as the animal walks over
+  them, or all at once when it leaves the way. Idle 8 s: the animal wobbles and, when no hint
+  shows, the path lights with "Follow the glowing path!" (at most 3 times). Every press is
+  captured, so a press released off the board never leaves the maze stuck.
+- Win: the treat is eaten, `celebrate()`, praise + "Yum! You found the treat!" + "Tap the green arrow
+  for a new puzzle!", card with Sizes and Next. Instruction: "Help the animal get to the treat!" +
+  "Drag it along the path, or tap the next spot." The panel shows the goal (animal → treat).
+
+**Storage** (`ctx.store`, i.e. `puzzles.…`; reset by "Reset progress"; no settings):
+
+| key | holds |
+|---|---|
+| `puzzles.current.<kind>` | the unfinished puzzle of that kind, one per kind: `{ v: 1, tier, pic, seed, filled: [...] }` (jigsaw: filled slots; `pic` = picture id; `art` = a snapshot of the painting's ids + fills for `mine`. sudoku: `pic: null`, filled cells. sliding: `pic: null`, `filled: []`, `moves` = the trail, `image` = the picture id, `count` = slides so far; a trail that is not a chain of legal slides starts a new puzzle. maze: `pic: null`, `filled` = the trail from the start, in order; a trail that is not a real walk restarts at the start). Written after every placement / move; restored only on the same kind + tier + picture; cleared on a win, Again and Next (Again on My painting writes a fresh save of the same snapshot instead). While a `mine` save exists, My painting on that tier is its snapshot. Opening another tier / picture without placing anything keeps it. |
+| `puzzles.done.jigsaw.<tier>.<pic>` | `true` once that picture was finished on that tier (`mine`: the finished painting's key, `save.js paintingKey`) |
+| `puzzles.solved.<kind>.<tier>` | number of puzzles finished on that tier (sudoku, sliding, maze) |
+| `puzzles.last.<kind>` | the tier played last (pulses in the tier picker) |
+
+**Tests**: `npm run test:puzzles` (generators, cuts, interchangeable classes, sliding boards and
+hints, mazes and walking, content rules, save format), `npm run validate` (section "Puzzle Box
+settings and pictures") and `npm test` (layout sweep of every kind, and a sliding + maze
+play-through by taps and a drag: hints, restore, win).
+
+## Module spec: Loop School (`js/modules/school/`)
+
+One home tile, **Loop School** (id `school`, spoken "Loop School!", ages 4-7 in v1), for short skill
+practice. Owner decisions (2026-12): **v1 is Math only**, two bands (Seed: Pre-K and K, ages 4-5;
+Sprout: K and grade 1, ages 6-7), both **picture-and-voice only** (rule 1 holds in full: every
+instruction is spoken, numbers are shown as numerals plus objects); 13 skills derived from public
+early-math standards (never another product's skill names, no score out of 100); unbuilt
+subjects are **hidden**, not locked tiles; **no number pad** (every answer is a tap on 2-4 cards);
+the number line shows only 3-4 tappable markers. Open item: the USPTO trademark search for "Loop
+School" has not been done. The content format is docs/CONTENT-FORMAT.md section 11. The tile is
+ready in `data/app.json` (`entry`, `css`, `art/tiles/school.svg`, color `#FFA07A`).
+
+**Routes** (`school.js`; anything else redirects with `replace: true` to the nearest picker; a
+skill of another band, or extra segments, go to that band's skill picker):
+
+| route | screen |
+|---|---|
+| `#/school` | subject picker, one big tile per shown subject; tapping says its `say` ("Math!"). **With only one subject (v1) it is skipped**: `#/school` redirects (replace) to `#/school/math`, so a 4-year-old never taps through a one-tile screen; the band picker then says "Loop School!" first and its Back goes home. |
+| `#/school/<subject>` | band picker: Seed and Sprout cards (plant art with 1 / 2 leaves, name, ages and grades small for grown-ups, a sticker count once a jar is full). "Pick a plant! The seed is easier. The sprout is trickier." Tapping says the band's `say`. The band played last pulses. Back → home (one subject) or `#/school` |
+| `#/school/<subject>/<band>` | skill picker: one card per skill (small art by generator, the name small for grown-ups, its marble jar). "Pick something to learn!" The suggested skill (`suggestSkill`: the first without a full jar) pulses. A tap only clicks (the practice screen speaks the intro). Back → band picker |
+| `#/school/<subject>/<band>/<skill>` | practice (below). Back → skill picker |
+
+**Screens** (`pickers.js`, `practice.js`, `scene.js`, `jar.js`; class prefix `sc-`):
+- **Practice** = one visit of the band's `visit` questions (`newVisit` with a fresh seed,
+  `nextQuestion`). The instruction (replay button) is the parts `[skill.say (first question only),
+  ...q.ask, ...choiceParts(q)]`, e.g. "How many apples? Is it two, three, or four?". Layout: `split`
+  (scene + cards; landscape: cards beside the scene in 1-2 columns, portrait: one row under it),
+  `cards` (more / fewer groups stacked full width so the groups line up for matching; shapes and
+  compare cards in a big grid; compare cards show the numeral plus dots in ten-frames), `line` (the
+  number line across the screen, the 64 px markers on it, the end / middle labels under it). The
+  jar sits above the cards. Every scene is sized by `fit()` so object buttons are never under
+  64 px and nothing scrolls.
+- **Counting**: in count kinds the objects are buttons; a tap marks one with a running number
+  badge and says it ("One!", "Two!"; a ten-bar adds ten). A counted one says its number again.
+- **Miss ladder** (`missResponse`): 1st miss: `tryAgain`, the card grays out (`is-out`, it stays;
+  tapping it again only wobbles) and a retry line. 2nd miss, or a miss that leaves only the
+  answer: the hint shows the way (`cue`: count badges on every object, the extras of the bigger
+  group, the empty ten-frame spots, "+1" hops between numbers, the pattern's repeats tinted, every
+  tick of the line, the dots pulse, the shape cards' sides and corners pulse) and the voice models
+  it with fixed clips (counts along "One! Two! Three!" as the badges pop in, says the pattern
+  "apple, fish, apple, fish,", counts the number row up, says the target shape's fact), then the
+  answer glows and "Tap the glowing one!". Never a failure screen.
+- **Right answer**: `success`, the card turns green, the others dim, the explain line ("Two and
+  three make five!"); a first-try answer drops a marble (`drop`; on a 2-card question only when
+  the answer before it was a first-try right too, see Jar); "Your jar is filling up! Here
+  come trickier ones." on a step up; "Your jar will grow more tomorrow!" once per visit past the
+  daily cap. The next question comes when the line ends (capped) and at least 1.3 s passed.
+- **End of the visit**: `celebrate()` (big when the jar just became full), praise (+ "You filled
+  the jar! You earned a sticker!") + "Tap the green arrow to keep learning!" (after the last skill
+  of a band, which has no green arrow: "Tap the yellow button to play again!"), the big jar (one
+  row per step, filling from the bottom), and All skills (grid), Again (yellow, a new visit in
+  place) and a green Next (the next skill of the band; none after the last).
+- Idle 8 s: the glowing card, else the first uncounted object, else the cards wobble (at most 3).
+
+**Storage** (`ctx.store`, i.e. `school.…`; reset by "Reset progress"; no settings):
+
+| key | holds |
+|---|---|
+| `school.s.<subject>.<skill>` | the skill's jar (`progress.js`: `{ v, m, step, day, dayM, hinted, done, answered, slip }`), written after every answer |
+| `school.band.<subject>` | the band played last (pulses in the band picker) |
+
+A visit itself is not saved: leaving or reloading starts a new visit; marbles already earned stay.
+
+**Hidden subjects and adding one.** `data/school/index.json` `subjects[]` lists every subject; only
+`"status": "ready"` ones are loaded and shown. A `"hidden"` subject is **not shown at all** (no
+locked tile, no "coming soon"), so Reading, Science, Social Studies and History stay out of v1
+without a trace on screen. To add a subject: (1) write `data/school/<subject>.json`
+(`school-skills/1`, CONTENT-FORMAT.md section 11; a new generator in `generators.js` first if the
+existing ones do not fit, keeping the youngest bands picture-and-voice only); (2) add it to
+`subjects` as `"hidden"` while it is built (the validator still checks it); (3) give it picker art
+in `pickers.js` `SUBJECT_ART`; (4) switch it to `"ready"`: with two or more ready subjects
+`#/school` stops redirecting and shows the subject picker, and the band picker's Back goes to it;
+(5) `npm run voice`, `node tools/precache.mjs`, and add its routes to `testSchool` in
+`tools/smoke-test.mjs`. Nothing else needs a hand edit: `tools/validate.mjs` (`CONTENT_PLACES`)
+counts every ready subject's file as loaded and the smoke test's layout sweep visits every ready
+subject's skills, both read from `index.json`.
+
+**Rules** (on top of the design rules): numbers on screen are numerals plus objects (or dots), and
+every number said is one of the enumerated clips 0-20 (`numbers.js`), never a built sentence;
+picture ids are never spoken (each picture has its own spoken `name` / `plural`); no keypad, no
+score out of 100, no timer, no "challenge" mode, no other product's skill names; progress is only
+the marble jar; the miss ladder ends every question with the child tapping the answer.
+
+**Files (all PURE, no DOM)**
+
+| file | role |
+|---|---|
+| `numbers.js` | `MAX_NUMBER` (20), `numberWord` (US words), the three clip forms `numberSay` "Seven!", `numberMid` "seven,", `numberLast` "or seven?" |
+| `rng.js` | Puzzle Box's mulberry32 helpers plus `hashSeed(...parts)` |
+| `lines.js` | the `SAY` table (every fixed line) and the enumerated builders: `howMany`, `whichShape`, `whereGoes`, `factAdd`, `factSub`, `nameSay` / `nameMid` / `nameLast` |
+| `generators.js` | `GENERATORS` (count, more, shapes, pattern, sequence, add, sub, maketen, compare, numberline, tens): each has `kind`, `card`, `checkStep`, `cases` (every question a step can ask), `distractors` (plausible tiers, nearest first), `build`, `lines` |
+| `content.js` | `checkIndex`, `checkPicture(s)`, `checkSkill` (including the distractor proof over every case), `prepareContent({ index, pictures, subjects }, warn)`, `skillsOf(content, subject, band)` |
+| `engine.js` | `makeQuestion(skill, step, seed, pics)`, `newVisit` / `nextQuestion` (no repeats while the step has more, never the same question twice in a row), `solve` + `checkQuestion` (the answer worked out again from the scene), `missResponse` (the miss ladder), `cardLine`, `choiceParts`, `questionLines`, `allLines(content)` (every line, for the voice pack) |
+| `progress.js` | the jar: `newProgress`, `readProgress`, `applyAnswer(progress, outcome, today, jar, { choices })`, `outcomeOf`, `questionStep`, `jarView`, `suggestSkill`, `progressKey` |
+| `pictures.js` | `pictureSVG(pic, { color, turn })`: token pictures via Loop Machine art, shape pictures from whitelisted primitives (numbers coerced, colors checked) |
+| `art.js` | original picker art: `bandArt(leaves)`, `skillArt(gen)`, `marbleSVG`, `stickerSVG`, `MARBLE_COLORS` |
+
+**Screens (DOM)**: `school.js` (entry, routes, content loaded once), `pickers.js` (subjects, bands,
+skills), `practice.js` (the visit, the ladder, the jar, the end card), `scene.js` (`buildScene(q)`:
+scene + `fit()` + `hint(cue)`; `cardEl`; `bestGrid`), `jar.js` (`jarEl`: marbles per step). The
+screens' own lines are `SAY.ui` in `lines.js` (welcome "Loop School!", pickSubject, pickBand,
+pickSkill, more, again), so `allLines()` lists them too.
+
+**Answer kinds**: `count` (the objects can be tapped to count aloud, "One! Two! ...", then a number
+card), `choose` (number, group or picture cards), `numberline` (markers on a line whose length is
+`lineLength(w, to)` in `generators.js`, the one formula both `scene.js` and the validator's proof
+use: at a 320 px phone it is 272 px for 0-10 and 266 px for 0-20, so markers `gap` apart are at
+least 64 px apart; wrong markers never sit on a labeled spot, so 0 and `to` never hold a marker).
+
+**Miss ladder** (rule 4, `missResponse`): 1st miss, a gentle retry line and the card grays out; 2nd
+miss, or a miss that leaves only the answer (any 2-card question), the hint shows the way (cue +
+line) and the answer glows ("Tap the glowing one!"). Never a failure screen; every question ends
+with the child tapping the answer.
+
+**Jar** (`ctx.store` `s.<subject>.<skill>`, i.e. `school.s.math.count-5`): marbles per step
+(`jar.steps` [4, 7, 10] in `data/school/index.json`); one marble for a first-try answer only,
+and on a 2-card question (a guess is right half the time) only when the answer before it was a
+first-try right too (`slip`), so random tapping earns about half as often; reaching a step's
+count moves up a step; a full jar on the last step = a sticker; at most `jar.daily` marbles per
+skill per day (then a "tomorrow" outline); never emptied (a smaller jar after a content update
+clamps the saved marbles, never wipes them). Two hinted questions in a row make the next one a
+step easier. Shape cards are recolored on every step, so color never stands in for a shape.
+
+**Speech**: every spoken part is a fixed clip listed by `allLines()` (about 300: the SAY table, the
+number bank 0-20 in three forms, picture lines, every case's fact line), collected by
+`tools/voice-lines.mjs`. Pass `q.ask`, `missResponse().say`, `q.explain` and `choiceParts()` as
+parts arrays; never build a sentence.
+
+**Tests**: `npm run test:school` (every generator over 2,000 seeds per step, the jar, visits, the
+ladder, lines, validator negatives, schemas), `npm run validate:school`, and `npm test`
+(`testSchool`: the home tile through the pickers, two whole visits by taps with counting aloud,
+a first-try marble, two misses -> the hint and the glowing answer, the daily cap (jar numbers read
+from `index.json`), the end card's Again and green arrow and its spoken line (the green arrow, or
+the yellow button after the last skill of a band), group cards, the number line, bad routes and
+Back; plus every school screen in the layout sweep and the offline list, and a second sweep with
+every skill's jar set to its last step (the hardest questions) at the same sizes, with a check
+that no two number-line markers overlap, also at 320x568).
+
+## Home screen capacity
+
+`js/app.js showHome` + `css/base.css`: ready modules are big tiles, locked ones a smaller
+"coming soon" row underneath. Portrait: 2 columns (an odd last tile spans the row; 7–8 tiles make
+4 rows and may shrink to 64 px tall). Landscape: one row for up to 4 big tiles, **2 rows of 3 for
+5–6** (with 5 the second row of 2 is centered), **2 rows of 4 for 7–8** (with 7 the second row of
+3 is centered); on short landscape phones (height ≤ 600 px) each big tile puts its picture beside
+its label and a two-word title may wrap onto two lines, except with 7–8 tiles, which stack a small
+picture over a one-line label. Story Movie made 7 ready modules (2026-12-12); checked with 7 and 8
+big + the small row at 360×640, 390×844, 640×360, 844×390, 768×1024, 1024×768 and 1366×768: no
+page scroll, labels whole. Story Maker made 8 ready modules and no locked tile (2026-12-13; the
+layout sweep checks the home grid at every size). The limits are `HOME` in `tools/validate.mjs`: **8 big (ready), 4 small
+(locked), 8 in total** (above 8 ready is a warning; above 8 modules an error).
+
+## Module spec: Story Movie (`js/modules/story/`)
+
+One home tile, **Story Movie** (id `story`, ages 4-12, watching needs no reading): six short animated
+movies made of the Coloring art, one per Coloring background. Owner decisions 2026-12-12
+(storygap.md, all recommended answers): `story/1` in `data/stories/` (CONTENT-FORMAT.md section 8);
+default colors (`data/stories/colors.json`) plus the child's own colors for their painted animal
+("Your cat is in the movie!"); `"with": "previous"`; waving through each animal's `arm` rig; a small
+new **prop** parts kind (`data/stories/props.json`: ball, flying disc, kite, birthday cake, present,
+umbrella, sled, rain cloud, apple basket) so a plot can show its problem; one Emma voice for narrator and
+characters, the speaker bounces and shows a bubble (plus a glowing spot at its feet); narration and character lines through
+`ctx.instruct` (the top-bar caption shows them); 300 ms scene fades (instant with reduced motion);
+no new grown-up settings.
+
+**Routes** (`story.js`; anything else, e.g. an unknown story or extra segments, redirects with
+`replace: true` to `#/story`):
+
+| route | screen |
+|---|---|
+| `#/story` | picker: one tile per story (a thumbnail of its first scene with its characters and the props there from the start, `cast.js storyThumb`, painted with the child's colors when their animal is in it), the title small for grown-ups, a yellow star once watched to the end. "Pick a story to watch!" A tap says the story's `say` and opens the movie once that line is heard (at least 0.7 s for the tile's pulse, at most 4 s; `TILE_MIN_MS` / `TILE_MAX_MS`), since leaving the picker stops the voice. Back → home |
+| `#/story/<id>` | the movie (below). Back → `#/story` |
+
+**The movie.** It starts by itself (the start tap on the splash unlocked audio, `speech.js`). The
+stage is the biggest square beside (landscape) or above (portrait) the panel.
+- **Top bar**: Back, **play / pause** (one button; its icon shows what a tap does), caption, replay.
+  "Say it again" (replay) during the movie is never talked over: a line it cuts, or the next line,
+  waits until Emma is done (`speaker.waitQuiet`).
+- **Subtitle** (portrait only): the whole current line under the stage (`.sm-sub`, 3 lines at
+  16 px), because the caption beside the play button is too narrow on phones; the smoke test checks
+  every story line fits at 360×640. Landscape has room in the caption and no subtitle.
+- **Panel**: **replay scene** (yellow, retry icon), the scene dots (where we are), **next scene**
+  (green arrow). Scenes advance on their own; no scrubber, no grown-up gate.
+- **Paused** by the child: everything freezes and a big green play button sits on the stage.
+- **Who talks**: the speaker bounces, a bubble sits over its head (nudged away from the nearest
+  other character, never between two of them) and a yellow spot glows at its feet: a cue that is
+  not motion, so it stays with reduced motion (where the bounce does not).
+- **A tap on a character** makes it hop and say its line (its Coloring `say`, e.g. "A cute kitty
+  cat!"; the child's painted animal says its "Your cat is in the movie!" line); a tap on a prop
+  hops it and says the prop's `say`. The timeline is not touched (`runner.poke`), and a tap never
+  talks over anything Emma is saying (a story line, the end line). A tap anywhere in a box of at
+  least 64 px around a drawing counts (`stage.whoAt` / `hitBox`), for small props on small stages.
+  With reduced motion there is no hop: the spot glows under it for 450 ms (`stage.flash`).
+- **The app in the background** pauses the movie with its own reason (`'hidden'`; the play button
+  cannot undo it); coming back resumes it and the runner says the interrupted line again. That is
+  the one repeat: `core/screen.js` repeats the caption on return only for a line dropped while
+  hidden, and the pause means no line is asked for while hidden. The listener is on `window` in
+  the capture phase, so it runs before `speech.js` stops the voice; and if the voice stop settles
+  first anyway (a real browser drains microtasks between listeners), the runner's `isHidden()`
+  turns a line cut while hidden into the same pause.
+- **Painted animal**: when the child's saved Coloring painting (read only, see "Cross-module reads")
+  shows an animal of the story **with color on the animal itself** (a sky-only picture does not
+  count; then `coloring.previous` is tried), that character wears the child's colors and Emma says
+  its `yours` line once it is on stage: right after its scene opens when it stands there, else right
+  after the beat in which it walks in (`timeline.js withIntro(program, line, { mine })`).
+- **The end**: `ctx.celebrate()`, "The end! Watch it again, or pick another story!", and the panel
+  turns into the end card: **Again** (yellow, plays from the start) and **Stories** (grid → `#/story`).
+  The story is marked watched only when every scene played to its end (the runner's `end` event
+  `complete`); skipping with **next scene** shows the end card but earns no star.
+
+**Files**
+
+| file | role |
+|---|---|
+| `timeline.js` | PURE: `compileStory(story)` → program of beats; `createRunner({ story \| program, renderer, speaker, clock, reducedMotion, hasArm, isActive, isHidden, onEvent, stepMode })` → `play pause resume step replayScene nextScene goToScene restart poke stop`, `state scene pc pauses program poseOf`; `estimateMs(program)`; `withIntro(program, line, { mine })`; `ACTIONS`, `PROP_ACTIONS`. Clock, speaker and renderer are injected (tests use fakes). Pause reasons: `'user'`, `'hidden'`, `'step'` (Story Maker's single steps). It stops itself when `isActive()` turns false. Real-time tap hops keep their timers, cleared by `stop()`. A `"with"` group never holds two spoken lines nor two walks of one character or prop (the second starts its own beat). |
+| `motion.js` | PURE poses `{ x, y, facing, lift, tilt, arm, show }`: `initialPoses(scene)` (characters and props), walk / hop / wave / bounce motions, a prop's glide and pop (`glideMotion`, `popMotion`), reduced-motion variants, `lineMs(text)` (the voice-off length of a line: 600 ms + 380 ms per word, 1.5-7 s). |
+| `cast.js` | PURE: `loadArt(loadJSON)` → `{ parts (+ props), colors, yours }`; `sceneCast`, `storyThumb`, `readPainting(storage.scope('coloring'))`, `characterFills`, `yoursLine`, `cleanProps`. |
+| `stage.js` | DOM: `createStage(host, { art, painting, reducedMotion })` is the runner's renderer: draws a scene once (`scene.js renderStage`: background, characters, props), then only sets transforms; fades a new scene in on top of the old one (the host needs `position: relative`); `whoAt(target, point)`, `hitBox(who)`, `flash(who)`, `isProp(who)`, `isMine(who)`; the bubble and the spot. |
+| `story.js`, `story.css` | the entry: picker, player, controls, end card, hidden-app pause; `SAY` (its two fixed lines). |
+| `rules.js` | PURE: `validateStories(doc, ids)`, the story/1 rules a schema cannot express (moved out of `tools/validate-story.mjs`, which re-exports it), so Story Maker checks a child's saved movie with the same function. |
+
+`coloring/scene.js` draws for both modules: `renderStage({ background, fills, characters, props })`,
+`renderCharacter`, `renderProp`, `characterTransform`, `propTransform`, `armTransform`, `armRig`,
+`partRegionKeys`. Coloring's own output is unchanged by all of it (`npm run test:story` compares
+every Coloring render with a frozen copy of the pre-Story-Movie renderer).
+
+**Speaker** (runner → app): `say(text)` = `ctx.instruct(text)` (caption + Emma), `stop()` =
+`speech.stop()`, `aside(text)` = `ctx.say(text)` unless Emma is talking (taps), `waitQuiet()` =
+a promise that resolves when `speech.speaking` turns false (null when quiet). A line that is not heard (voice off, a clip
+that fails, the app hidden) still takes its `lineMs`; a line that never ends is cut after 3 × that
++ 4 s.
+
+**Storage** (`ctx.store`, i.e. `story.…`; reset by "Reset progress"; no settings):
+
+| key | holds |
+|---|---|
+| `story.watched.<storyId>` | `true` once that story was watched to the end (the picker's star) |
+
+Nothing else is saved: a movie always starts from the beginning.
+
+**How Story Maker reuses it** (the builder, storygap.md part B; built, see "Story Maker" below).
+The movie is a program the code runs step by step, so the builder needs no second engine:
+- What Story Maker saves is a plain `story/1` document (no palette: colors come from
+  `data/stories/colors.json` and the child's painting), validated by the same rules
+  (`tools/validate-story.mjs`), so a saved movie plays in this player unchanged.
+- `compileStory(story)` gives the beats; every step keeps `src` (scene + action or narration
+  index), so the builder can light up the card that is running (`onEvent` `'beat'`).
+- `createRunner({ program, stepMode: true })` + `step()` runs one beat at a time (pause reason
+  `'step'`); `goToScene(i)`, `replayScene()` and `restart()` serve "play from here" and "watch
+  it"; `estimateMs(program)` checks the 30-90 s length while the child builds.
+- `createStage` and `scene.js renderStage` draw the builder's preview with the same art, and
+  `problems` from `compileStory` are shown as friendly hints, never as failure screens.
+Keep these APIs stable; anything the builder adds to `story/1` must stay optional.
+
+**Tests**: `npm run test:story` (the runner with a fake clock, speaker and renderer: order, `with`,
+pause / hidden / resume (also the real browser order: voice stopped before the pause), skip,
+replay, single steps, taps (timer cleared on stop; the reduced-motion flash), timing fallbacks, a
+line cut by "Say it again", the `complete` end, reduced motion; props; `withIntro` (every shipped
+story and animal: the line is said while the animal is on stage); two walks in one group; the pose math; default colors for every region; the child's colors; the renderers; the
+validators; every shipped story compiled and played to its end with the voice off), `npm run
+validate` (sections "Story Movie stories", "Story Movie default colors", and the props with the
+Coloring art) and `npm test` (`testStory`: the tile through the picker into a movie by taps, pause,
+the tile's line heard before the movie talks, a tap on a character, the bubble and spot, next /
+replay, the hidden app in the real event order (the cut line said again), the painted cat on stage
+when Emma names it, the end card, no star after skipping, a whole movie watched to the star, a tap
+that does not cut the end line, a tap beside a small prop, every line in the 360×640 subtitle, the
+reduced-motion tap spot, bad routes; plus the picker and two movies in the layout sweep).
+
+## Module spec: Story Maker (`js/modules/maker/`, home tile id `builder`)
+
+Replaces the old locked "Builder" placeholder: the 8th big home tile, titled "Story Maker", status
+`ready`; the id stays `builder` so routes, storage scope and the registry key did not change.
+Children make their own short movie with big action cards, played by the Story Movie engine
+unchanged (`createRunner`, `createStage`, `storyThumb`). Entry: `data/app.json` points at
+`js/modules/builder/builder.js`, which re-exports `maker.js` (`{ id: 'builder', mount }`).
+
+| file | does |
+|---|---|
+| `model.js`, `convert.js`, `save.js`, `lines.js` | PURE (see the file layout): the editor's movie, `toStory` / `previewProgram`, saves with repair, the say-line menu |
+| `ui.js` | the `SAY` table and `CARD_SAY` (every fixed line Story Maker speaks), card pictures, cast and place thumbnails |
+| `maker.js` | routes, loading (art + lines + saves), my movies (picker, delete mode) |
+| `wizard.js` | the cast wizard: a place, then up to 3 animals, each with something to wear (or nothing) |
+| `editor.js` | the stage, the palette, the strip, the card sheet, the say menu, the scenes, Play / Step / Stop, autosave |
+
+| route | screen |
+|---|---|
+| `#/builder` | my movies: a New movie tile plus up to 6 saved movies (thumbnails). The trash button opens the parent gate, then a tap on a movie deletes that ONE movie and delete mode ends (one gate, one delete). Back → home |
+| `#/builder/new` | the wizard; the green arrow saves the movie and opens it (`replace`). Back while the last pick finishes stays in the wizard. With 6 movies saved, or when the say lines / art did not load (nothing could be saved), → `#/builder` (New wobbles there) |
+| `#/builder/<1-6>` | the editor for saved movie N (as listed in my movies). Back → `#/builder` |
+| anything else | `#/builder` (`replace`) |
+
+**Editor.** The stage sits on top (beside the panel in landscape); the panel holds the strip (one
+per scene, up to 12 cards) and the palette: walk, jump, wave, say, wait, repeat (×2; ×3 in the
+card sheet), Step and Play. A tap on a palette card adds it at the end (inside an open repeat
+block); cards can also be dragged in, moved and dragged out. When the strip is longer than its
+box (a full strip on a phone: 6 of 12 cards in view at 360×640, 3 at 640×360), an up / down swipe
+on a card scrolls the strip and never lifts the card (`drag.js` `scroller`); a sideways move drags.
+Every card names who does it (the animal tapped last on the stage). Walk then asks for a spot on
+the stage; say opens the menu of recorded lines: a tap picks a line and says it, and the menu stays
+open so a child who cannot read can listen to more (the green check, or a second tap on the line
+just picked, closes it). A tap on a strip card says what it does (its recorded line; walk: "Tap
+where to walk!"), brings the stage back to the start spots if a run was stopped (so the walk flag
+and the picked animal's ring show), and opens its sheet: who, the spot, the line, ×2/×3,
+"together" (`with: previous`), delete. Play runs the scene (`previewProgram`, no narration); the
+running card lights up (step `src`, `cardsForBeat`), repeats count their rounds. Step runs one card
+at a time. The film button opens the scenes: watch the whole movie (with its opener lines), pick a
+scene, add one (a new place, same cast; at most 3), or take one out with the trash UNDER its
+picture: the first tap wobbles it and says "Tap the trash again to take this part out!", only a
+second tap within 3 s removes it. Every change saves 300 ms later (and when the app is hidden or the
+screen closes). A new movie starts with one jump card, so Play does something at once. Two
+confusing taps (an empty spot, Play with no cards, a card refused by a limit) light a hint: Play,
+the jump card, or (a limit) the card to change. No failure screens.
+
+**Limits** (`model.js LIMITS`): 3 animals; 3 scenes per movie; 12 cards per scene (a repeat card
+and each card inside it count one each) and at most 12 actions once repeats are unrolled (story/1's
+timeline maximum); 3 cards inside a repeat, no nesting; repeat ×2 or ×3; 6 saved movies per
+device. A card that would break a limit is not added (`action: 'full'`), never an error: over 12
+cards it says "The strip is full!" (the strip shakes); over 12 actions (a half-empty strip with a
+big repeat) it says "Too many moves! Make the repeat smaller." (the repeats shake). The second
+refusal in a row lights the last card ("Tap the glowing card, then the trash!") or the biggest
+repeat's card ("Tap the glowing card to change it!").
+
+**How it reuses the Story Movie runner.** No second engine and no engine change. `convert.js`
+turns the editor's cards into a plain story/1 story (`toStory`: walk → `move-to`, wave, jump, say
+→ a recorded line, wait 1 s, repeats unrolled like Robot Puzzles' `expand`, "together" →
+`"with": "previous"`) and `previewProgram` compiles it for `createRunner({ program, stepMode })`.
+Play runs one scene without its opener; Step uses `stepMode` (one beat per tap); the film button
+watches the whole movie with narration. The runner's `'beat'` events carry each step's `src`
+(scene + timeline index), and `cardsForBeat` maps it back to the strip card (and repeat round)
+to light up. The stage is the Story Movie `createStage` with the same art; my-movies thumbnails
+are `storyThumb`. The saved `doc` is an ordinary story/1 file that passes `validateStories`
+(`js/modules/story/rules.js`, shared with `tools/validate-story.mjs`) and would play in the Story
+Movie player as is.
+
+**Storage** (`ctx.store`, scope `builder`): `builder.movies` (localStorage `littleloops:v1`, no
+network, no sharing or export), an array of up to 6 records `{ v, id, created, updated, doc
+(story/1), maker (editor data) }`, newest first, validated and repaired on every read and write
+(`save.js`; a broken card, scene or record is repaired or dropped, never a crash; ids are unique
+after repair). A repaired list is written back once on load (only with the full catalog loaded), so
+a repaired movie keeps its new id. Two copies of the app (the installed app and a tab) share the
+one path, so every write re-reads the list first: the editor replaces only its own movie by id
+(`mergeMovie`; missing from a full list → it stays and the least recently changed one makes
+room), the picker deletes by id from the list as saved now, a new movie goes into the list as
+saved now. A refused write (storage full) makes `writeMovies` return `ok: false` (a console
+warning; grown-up settings then say the browser is not saving). "Reset progress" clears the movies
+too (they are not settings) and its confirm text says so ("Puzzle stars, saved pictures and Story
+Maker movies will be cleared."). Format: CONTENT-FORMAT.md section 12.
+
+**Tests**: `npm run test:maker` (model, conversion, saves incl. unique repaired ids, `mergeMovie`,
+and a refused write through the real `js/core/storage.js`) and `npm test` (`testMaker`: the tile,
+the wizard, a one-card movie, walk / say (the menu stays open) / repeat, playing to the end with the
+running card lit and the repeat's round counter, a strip-card tap that speaks and shows the walk
+flag after a run, Step, the 2-tap hint, dragging a card in and out, together, a second scene, Watch,
+the two-tap scene trash, reload, delete behind the gate, 6 movies full, bad routes, voice;
+`testMakerMore`: a full strip swiped at 360×640 and 640×360 (scrolls, no card lost), the 12-action
+line and hint, two copies of the app, one delete per gate, Back while the wizard finishes, no New
+without the say lines; in the layout sweep my movies, the wizard and a big seeded movie
+(3 animals, 3 scenes, a full 12-card strip) with its card sheet, say menu and scenes; and the three
+maker routes in the offline check).
+
+## Future modules
 
 1. Create `js/modules/<id>/<id>.js` (+ `.css`) implementing the contract.
 2. Put content in `data/<id>/…json` with a schema in `schemas/`.

@@ -1,0 +1,313 @@
+/* Loop School — styles. Class prefix "sc-". Sizes set by practice.js layout() / scene.js fit():
+   --cs answer card side, --cc card columns, --gh group card height, --ms jar marble size,
+   --pw panel width (side layout), --s object / cell side, --cols grid columns, --bw/--bh ten-bar. */
+
+.mod-school { overflow: hidden; }
+
+/* ================= shared bits ================= */
+.sc-label {
+  font-weight: 900;
+  font-size: clamp(16px, 3.4vmin, 30px);
+  line-height: 1.15;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 2px 14px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.sc-small { font-weight: 700; font-size: clamp(11px, 1.9vmin, 16px); opacity: 0.85; white-space: nowrap; pointer-events: none; }
+.sc-count {
+  position: absolute; top: 8px; left: 10px;
+  display: flex; align-items: center; gap: 4px;
+  padding: 2px 10px 2px 4px; border-radius: 999px;
+  background: var(--paper); box-shadow: inset 0 0 0 3px var(--ink);
+  font-weight: 900; font-size: 16px; pointer-events: none;
+}
+.sc-count svg { width: 26px; height: 26px; display: block; }
+
+.sc-subjects, .sc-bands {
+  flex: 1 1 auto; min-height: 0;
+  display: grid; gap: clamp(12px, 2.6vmin, 24px);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  padding: 4px var(--gutter) calc(var(--gutter) + 8px);
+}
+.sc-subjects[data-count="1"] { grid-template-rows: minmax(0, 1fr); }
+@media (orientation: landscape) {
+  .sc-subjects, .sc-bands { grid-template-rows: minmax(0, 1fr); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
+.sc-subject, .sc-band, .sc-skill {
+  position: relative;
+  min-width: var(--tap); min-height: var(--tap);
+  border-radius: 28px;
+  background: var(--c, #FFB38A);
+  box-shadow: 0 7px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 5px var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(8px, 3vmin, 24px);
+  padding: 10px 16px;
+  overflow: hidden; color: var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.sc-subject { flex-direction: column; }
+.sc-band[data-index="0"] { --c: #FFD166; }
+.sc-band[data-index="1"] { --c: #7FE0B5; }
+.sc-band[data-index="2"] { --c: #4CC9F0; }
+.sc-subject:active, .sc-subject.is-chosen, .sc-band:active, .sc-band.is-chosen, .sc-skill:active, .sc-skill.is-chosen {
+  transform: translateY(5px) scale(0.985);
+  box-shadow: 0 2px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 5px var(--ink);
+}
+.sc-band.is-last, .sc-skill.is-next { animation: pulse 1.6s ease-in-out infinite; }
+.sc-subject-art, .sc-band-art { flex: 0 1 auto; height: 100%; max-height: 170px; aspect-ratio: 1; display: grid; place-items: center; pointer-events: none; min-height: 0; }
+.sc-subject-art { flex: 1 1 0; }
+.sc-subject-art svg, .sc-band-art svg { width: 100%; height: 100%; display: block; }
+.sc-band-info { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+
+/* ================= skill picker ================= */
+.sc-skills {
+  flex: 1 1 auto; min-height: 0;
+  display: grid; gap: clamp(10px, 2vmin, 18px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  padding: 4px var(--gutter) calc(var(--gutter) + 6px);
+}
+@media (orientation: landscape) { .sc-skills { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (orientation: landscape) {
+  .sc-skills[data-count="5"], .sc-skills[data-count="6"], .sc-skills[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.sc-skill { --c: #FFFFFF; flex-direction: column; gap: 4px; padding: 8px 8px 10px; border-radius: 24px; }
+.sc-skill:nth-child(4n+1) { --c: #FFE3A3; }
+.sc-skill:nth-child(4n+2) { --c: #BDEFFF; }
+.sc-skill:nth-child(4n+3) { --c: #FFD0DC; }
+.sc-skill:nth-child(4n+4) { --c: #C9F5DE; }
+.sc-skill-art { flex: 1 1 0; min-height: 0; width: 100%; display: grid; place-items: center; pointer-events: none; }
+.sc-skill-art svg { height: 100%; max-height: 110px; width: auto; max-width: 100%; display: block; }
+.sc-skill-name { font-weight: 800; font-size: clamp(11px, 1.9vmin, 15px); line-height: 1.1; text-align: center; pointer-events: none; }
+.sc-skill .sc-jar { --ms: clamp(8px, 1.9vmin, 14px); }
+
+/* ================= the jar ================= */
+.sc-jar {
+  display: flex; align-items: center; justify-content: center; flex-wrap: nowrap;
+  gap: calc(var(--ms, 18px) * 0.5);
+  padding: 3px 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 0 0 3px var(--ink);
+  pointer-events: none;
+  max-width: 100%;
+}
+.sc-jar-step { display: flex; gap: 2px; padding: 2px; border-radius: 999px; }
+.sc-jar-step.is-now { background: rgba(255, 209, 102, 0.6); }
+.sc-marble { width: var(--ms, 18px); height: var(--ms, 18px); flex: 0 0 auto; }
+.sc-marble svg, .sc-sticker svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.sc-sticker { width: calc(var(--ms, 18px) * 1.5); height: calc(var(--ms, 18px) * 1.5); flex: 0 0 auto; }
+/* the big jar (end of a visit) fills from the bottom: step 1 is the bottom row */
+.sc-jar.is-big {
+  --ms: var(--msb, 36px);
+  flex-direction: column-reverse; padding: 14px 18px 18px; gap: calc(var(--ms) * 0.3);
+  border-radius: 24px 24px 40px 40px; background: rgba(255, 255, 255, 0.8);
+}
+.sc-jar.is-big .sc-jar-step { gap: calc(var(--ms) * 0.2); padding: 6px 10px; }.sc-drop { animation: sc-drop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1); }
+@keyframes sc-drop { 0% { transform: translateY(-40px) scale(0.4); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+/* ================= practice ================= */
+.sc-play {
+  flex: 1 1 auto; min-height: 0;
+  display: flex; flex-direction: column;
+  gap: 12px; padding: 8px;
+  position: relative;
+}
+.sc-play.is-side { flex-direction: row; }
+.sc-scenehost { flex: 1 1 auto; min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center; position: relative; }
+.sc-panel { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.sc-play.is-side .sc-panel { width: var(--pw); }
+.sc-play[data-mode="line"] .sc-panel { order: -1; }
+.sc-play[data-mode="cards"] .sc-scenehost { display: none; }
+.sc-play[data-mode="cards"] .sc-panel { flex: 1 1 auto; min-height: 0; }
+
+.sc-cards {
+  display: grid;
+  grid-template-columns: repeat(var(--cc, 2), var(--cs, 96px));
+  gap: 12px;
+  justify-content: center;
+}
+/* cards only: a centered wrap (a lone last card sits in the middle) */
+.sc-play[data-mode="cards"] .sc-cards {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+  max-width: calc(var(--cc, 2) * var(--cs, 96px) + (var(--cc, 2) - 1) * 16px + 1px);
+}
+.sc-play[data-mode="cards"][data-gen="more"] .sc-cards { max-width: min(900px, 100%); width: 100%; }
+.sc-play[data-mode="cards"][data-gen="more"] .sc-card { flex: 1 1 100%; }
+
+.sc-card {
+  width: var(--cs, 96px); height: var(--cs, 96px);
+  min-width: var(--tap); min-height: var(--tap);
+  border-radius: 22px;
+  background: var(--paper);
+  box-shadow: 0 6px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 4px var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: 8px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.2s, filter 0.2s;
+  position: relative;
+}
+.sc-card:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 4px var(--ink); }
+.sc-card > svg { width: 82%; height: 82%; display: block; pointer-events: none; overflow: visible; }
+.sc-num { font-weight: 900; font-size: calc(var(--cs, 96px) * 0.5); line-height: 1; pointer-events: none; }
+.sc-card.has-dots .sc-num { font-size: calc(var(--cs, 96px) * 0.36); }
+.sc-dots { display: flex; gap: 4px; pointer-events: none; }
+.sc-dots-frame { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 2px; border-radius: 4px; box-shadow: inset 0 0 0 2px var(--ink-soft); }
+.sc-dot { width: calc(var(--cs, 96px) * 0.075); height: calc(var(--cs, 96px) * 0.075); border-radius: 50%; }
+.sc-dots[data-frames="2"] .sc-dot { width: calc(var(--cs, 96px) * 0.05); height: calc(var(--cs, 96px) * 0.05); }
+.sc-dot.is-on { background: #FF6B6B; }
+.sc-card.is-dots-hint .sc-dots { animation: pulse 1s ease-in-out infinite; }
+
+.sc-card.is-group {
+  width: 100%; height: var(--gh, 120px);
+  flex-direction: row; justify-content: flex-start; padding: 8px 14px;
+  background: #FFF3DA;
+}
+.sc-card.is-group:nth-child(2) { background: #E3F7FF; }
+/* both groups use the same columns (the bigger count), so they line up for matching */
+.sc-grow { display: grid; grid-template-columns: repeat(var(--gc, 10), minmax(0, 1fr)); gap: 6px; width: 100%; height: 100%; align-items: center; justify-items: center; pointer-events: none; }
+.sc-gobj { width: min(100%, calc(var(--gh, 120px) - 30px)); aspect-ratio: 1; display: grid; place-items: center; border-radius: 12px; }
+.sc-gobj svg { width: 100%; height: 100%; display: block; }
+.sc-gobj.is-extra { background: rgba(255, 209, 102, 0.9); box-shadow: 0 0 0 3px #E0A92E; animation: pulse 1s ease-in-out infinite; }
+
+/* answer states: grayed (stays), glowing (the hint), right */
+.sc-card.is-out, .sc-marker.is-out { filter: grayscale(1); opacity: 0.4; box-shadow: inset 0 0 0 4px var(--ink-soft); }
+.sc-card.is-glow, .sc-marker.is-glow { animation: sc-glow 1s ease-in-out infinite; }
+.sc-card.is-glow { background: #FFF2B8; }
+@keyframes sc-glow {
+  0%, 100% { box-shadow: 0 0 0 4px #FFD166, 0 0 18px 6px rgba(255, 209, 102, 0.9), inset 0 0 0 4px var(--ink); }
+  50% { box-shadow: 0 0 0 8px #FFD166, 0 0 28px 12px rgba(255, 209, 102, 0.6), inset 0 0 0 4px var(--ink); }
+}
+.sc-card.is-right { background: #B9F3D4; box-shadow: 0 0 0 5px var(--green), inset 0 0 0 4px var(--ink); animation: pop-in 0.3s ease-out; }
+.sc-card.is-dim { opacity: 0.35; }
+/* the shape hint: every card's sides thicken and its corners turn sharp, pulsing (a circle has none) */
+.sc-card.is-shape-hint svg g { stroke-width: 9; stroke-linejoin: miter; animation: sc-sides 1s ease-in-out infinite; }
+@keyframes sc-sides { 50% { stroke: #E0A92E; } }
+
+/* ---------------- scenes ---------------- */
+.sc-scene { display: flex; align-items: center; justify-content: center; max-width: 100%; max-height: 100%; position: relative; }
+.sc-obj {
+  width: var(--s, 72px); height: var(--s, 72px);
+  min-width: var(--tap); min-height: var(--tap);
+  border-radius: 18px;
+  display: grid; place-items: center;
+  position: relative;
+  background: rgba(255, 255, 255, 0.55);
+  transition: background 0.15s;
+}
+.sc-obj > svg { width: 86%; height: 86%; display: block; pointer-events: none; }
+.sc-obj.is-counted { background: #CFF6E2; box-shadow: inset 0 0 0 3px var(--green-d); }
+.sc-badge {
+  position: absolute; top: -6px; right: -6px;
+  min-width: 28px; height: 28px; padding: 0 6px;
+  border-radius: 999px; background: var(--ink); color: #fff;
+  font-weight: 900; font-size: 17px; line-height: 28px; text-align: center;
+  pointer-events: none; display: none;
+}
+.is-counted > .sc-badge { display: block; }
+/* the count hint: the badges pop in roughly in time with the voice counting "One! Two! ..." after
+   the hint line (missResponse says the hint line, then the numbers) */
+.is-hint-count > .sc-badge { animation: pop-in 0.3s ease-out both; animation-delay: calc(1.6s + var(--k, 0) * 600ms); }
+.sc-boop { animation: sc-boop 0.3s ease-out; }
+@keyframes sc-boop { 50% { transform: scale(1.12); } }
+
+.sc-group.is-rows { display: grid; grid-template-columns: repeat(var(--cols, 5), var(--s)); gap: 8px; justify-content: center; }
+.sc-group.is-scatter { position: relative; }
+.sc-group.is-scatter .sc-obj { position: absolute; }
+.sc-group.is-frame {
+  display: grid; grid-template-columns: repeat(5, var(--s)); grid-auto-rows: var(--s);
+  gap: 3px; padding: 3px; background: var(--ink); border-radius: 10px;
+}
+.sc-fcell { background: var(--paper); border-radius: 6px; display: grid; place-items: center; }
+.sc-fcell .sc-obj { width: 100%; height: 100%; border-radius: 6px; background: none; }
+.sc-fdot { width: 62%; height: 62%; border-radius: 50%; background: #FF6B6B; box-shadow: inset 0 0 0 4px var(--ink); }
+.sc-fcell.is-hint { background: #FFF2B8; box-shadow: inset 0 0 0 4px #E0A92E; animation: pulse 1s ease-in-out infinite; }
+
+.sc-scene[data-type="two-groups"], .sc-scene[data-type="take-away"] { gap: 6px; }
+.sc-scene.is-col { flex-direction: column; }
+.sc-tray {
+  display: grid; grid-template-columns: repeat(var(--cols, 3), var(--s)); gap: 8px;
+  padding: 10px; border-radius: 20px;
+  background: rgba(255, 255, 255, 0.6); box-shadow: inset 0 0 0 3px rgba(43, 45, 66, 0.25);
+}
+.sc-tray.is-empty { min-width: calc(var(--s, 64px) + 20px); min-height: calc(var(--s, 64px) + 20px); }
+.sc-tray.is-away { box-shadow: inset 0 0 0 3px rgba(43, 45, 66, 0.35); background: rgba(255, 255, 255, 0.25); outline: 3px dashed rgba(43, 45, 66, 0.35); outline-offset: -3px; }
+.sc-obj.is-gone { opacity: 0.35; background: none; transform: rotate(-8deg); min-width: 0; min-height: 0; }
+.sc-join { width: 28px; height: 28px; flex: 0 0 auto; position: relative; }
+.sc-join.is-plus::before, .sc-join.is-plus::after { content: ""; position: absolute; left: 50%; top: 50%; background: var(--ink); border-radius: 3px; transform: translate(-50%, -50%); }
+.sc-join.is-plus::before { width: 26px; height: 6px; }
+.sc-join.is-plus::after { width: 6px; height: 26px; }
+.sc-join.is-away::before { content: ""; position: absolute; inset: 6px 2px; border-top: 6px solid var(--ink); border-right: 6px solid var(--ink); width: 14px; height: 14px; transform: rotate(45deg); }
+.sc-scene.is-col .sc-join.is-away::before { transform: rotate(135deg); }
+
+.sc-scene[data-type="tens"] { gap: 24px; }
+.sc-bars { display: flex; gap: 8px; }
+.sc-bar {
+  width: var(--bw, 72px); height: var(--bh, 220px); min-width: var(--tap); min-height: var(--tap);
+  position: relative; border-radius: 8px; padding: 0;
+}
+.sc-bar-cubes { display: grid; grid-template-rows: repeat(10, 1fr); width: 100%; height: 100%; pointer-events: none; }
+.sc-cube { background: #3DDC97; box-shadow: inset 0 0 0 2px var(--ink); display: block; width: 100%; height: 100%; }
+.sc-bar-cubes .sc-cube:first-child { border-radius: 8px 8px 0 0; }
+.sc-bar-cubes .sc-cube:last-child { border-radius: 0 0 8px 8px; }
+.sc-bar.is-counted .sc-cube { background: #9BF0C6; }
+.sc-ones { display: grid; grid-template-columns: repeat(var(--cols, 3), var(--s)); gap: 8px; }
+.sc-one { background: none; }
+.sc-one .sc-cube { width: 70%; height: 70%; background: #FFD166; border-radius: 6px; box-shadow: inset 0 0 0 4px var(--ink); pointer-events: none; }
+.sc-one.is-counted .sc-cube { background: #FFE9A8; }
+
+.sc-seqrow { display: flex; align-items: center; gap: 0; }
+.sc-seq {
+  width: var(--s, 90px); height: var(--s, 90px);
+  border-radius: 18px; background: var(--paper); box-shadow: inset 0 0 0 4px var(--ink);
+  display: grid; place-items: center; font-weight: 900; font-size: calc(var(--s, 90px) * 0.5);
+}
+.sc-seq.is-hole { background: #FFF2B8; box-shadow: inset 0 0 0 4px #E0A92E; animation: pulse 1.4s ease-in-out infinite; }
+.sc-hop { width: 30px; text-align: center; font-weight: 900; font-size: 14px; color: var(--green-d); opacity: 0; transform: translateY(-34px); }
+.sc-scene.is-hint .sc-hop { opacity: 1; transition: opacity 0.3s; }
+
+.sc-patrow { display: grid; grid-template-columns: repeat(var(--cols, 6), var(--s)); gap: 6px; justify-content: center; }
+.sc-pat { width: var(--s, 60px); height: var(--s, 60px); border-radius: 14px; display: grid; place-items: center; }
+.sc-pat svg { width: 88%; height: 88%; display: block; }
+.sc-pat.is-hole { background: #FFF2B8; box-shadow: inset 0 0 0 4px #E0A92E; font-weight: 900; font-size: calc(var(--s, 60px) * 0.5); animation: pulse 1.4s ease-in-out infinite; }
+.sc-scene.is-hint .sc-pat[data-unit="0"] { background: rgba(76, 201, 240, 0.35); }
+.sc-scene.is-hint .sc-pat[data-unit="1"] { background: rgba(255, 143, 171, 0.35); }
+
+/* number line: the markers are the answer buttons, set on the track by scene.js */
+.sc-scene[data-type="line"] { width: 100%; height: 100%; }
+.sc-track { position: relative; height: 150px; }
+.sc-rule { position: absolute; left: -10px; right: -10px; top: 100px; height: 8px; border-radius: 4px; background: var(--ink); }
+.sc-tick { position: absolute; top: 96px; width: 4px; height: 16px; margin-left: -2px; background: var(--ink); opacity: 0; }
+.sc-tick.is-label { opacity: 1; height: 26px; top: 91px; width: 6px; margin-left: -3px; }
+.sc-scene.is-hint .sc-tick { opacity: 1; transition: opacity 0.3s; }
+.sc-tick-num { position: absolute; top: 30px; left: 50%; transform: translateX(-50%); font-weight: 900; font-size: 22px; }
+.sc-marker {
+  position: absolute; top: 4px; width: var(--tap); height: 92px; margin-left: calc(var(--tap) / -2);
+  display: flex; flex-direction: column; align-items: center;
+}
+.sc-marker::after { content: ""; width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 24px solid var(--ink); margin-top: -2px; pointer-events: none; }
+.sc-marker-head {
+  width: var(--tap); height: var(--tap); border-radius: 50%;
+  background: #FFD166; box-shadow: 0 5px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 4px var(--ink);
+  pointer-events: none;
+}
+.sc-marker.is-glow { border-radius: 32px; }
+.sc-marker.is-glow .sc-marker-head { background: #FFF2B8; box-shadow: 0 0 0 6px #FFD166, 0 0 22px 8px rgba(255, 209, 102, 0.8), inset 0 0 0 4px var(--ink); }
+.sc-marker.is-glow { animation: none; }
+.sc-marker.is-right .sc-marker-head { background: #B9F3D4; box-shadow: 0 0 0 5px var(--green), inset 0 0 0 4px var(--ink); }
+.sc-marker.is-dim { opacity: 0.35; }
+
+/* ---------------- end of a visit ---------------- */
+.sc-end { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.sc-endbtns { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 3vmin, 26px); flex-wrap: wrap; animation: pop-in 0.35s ease-out; }
+.sc-endbtn { width: clamp(64px, 11vmin, 88px); height: clamp(64px, 11vmin, 88px); }
+.sc-endbtn.is-yellow { background: var(--yellow); }
+.sc-endnext {
+  width: clamp(84px, 15vmin, 120px); height: clamp(84px, 15vmin, 120px);
+  border-radius: 50%; display: grid; place-items: center;
+  background: var(--green); color: var(--paper);
+  box-shadow: 0 7px 0 var(--green-d), inset 0 0 0 var(--border) var(--ink);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+.sc-endnext .icon { width: 56%; height: 56%; }
+.sc-play.is-end .sc-cards { display: block; }
+.sc-play.is-end.is-side .sc-panel { width: 240px; }

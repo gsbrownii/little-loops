@@ -1,6 +1,7 @@
 # Testing on real tablets
 
-Automated checks (`npm test`, `npm run validate`) run in headless Chrome on a desktop. They
+Automated checks (`npm test`, `npm run validate`, `npm run test:checkers` for the checkers
+rules, robots and game flow) run in headless Chrome or node on a desktop. They
 cover logic, layout at many screen sizes, offline mode and the sub-path deploy. They **can't**
 cover real touch screens, real speech voices, printers, iOS Safari or how kids actually
 play. Deploy to GitHub Pages (HTTPS) first, then work through this list.
@@ -129,6 +130,9 @@ Device text-to-speech (used only for unrecorded lines or when a grown-up picks a
   rounds (tap words into slots).
 - 🟡 Taps never double-fire (no double counting of answers, cards or fills). Double-tap
   never zooms the page.
+- 🟡 **Loop School counting:** tapping objects counts them aloud ("One!", "Two!") with a number
+  badge; a quick double tap on one object counts it once; on a 360 px phone the ten-frame spots,
+  number-line markers and answer cards are easy to hit with a small finger. 👶
 - 🟡 A fast double tap on any button (start ▶, a home tile, Play, Next, Back/Home, a level
   number, the celebration's buttons) acts only once and never triggers something on the screen
   that opens next.
@@ -158,6 +162,58 @@ Device text-to-speech (used only for unrecorded lines or when a grown-up picks a
   painting the new one and then starting another replaces it.
 - 🟡 The selected color's ring isn't cramped at 360 px width.
 
+## 3b. Story Movie
+
+- 🔴 **The movie talks after the start tap** on iPad Safari, the installed iPad app and Android
+  Chrome: open Story Movie, pick a story; the narration and each character's line are heard in
+  Emma's voice, the caption shows each line (on a phone held upright, the whole line also shows
+  under the stage), and the speaker bounces with a speech bubble over its head and a yellow spot
+  at its feet. The tile's line ("A story about ...") is heard to the end before the movie opens.
+  Repeat after the app was in the background and after the screen locked.
+- 🔴 **Background and back:** leave the app mid-line (Home button, lock the screen). Nothing
+  talks while away; on return the movie goes on from the line that was cut, said once (note it
+  if a line is heard twice, or if the cut line is NOT heard again: the automatic test can only
+  imitate the browser's event order), and the pause button cannot start it while the app is hidden.
+- 🟡 **Voice off or slow clips:** with the voice muted, or offline before the clips were cached,
+  the movie still moves on at a comfortable pace (each line waits about as long as it would
+  take to say).
+- 🟡 **Controls:** pause / play, the big play button, replay scene, next scene, Again and Stories
+  on the end card; a tap on a character makes it hop and talk without stopping the movie, and
+  never talks over a line (nor over "The end! ..."). Tapping just beside a small prop (the ball,
+  the present) still counts. The top bar's speaker button mid-line: Emma says the line again and
+  the movie waits for her before going on.
+- 🟡 **Your animal:** paint a cat in Coloring, then watch a story with a cat (snow-sled,
+  moon-party): the cat wears the child's colors and Emma says "Your cat is in the movie!" once
+  the cat is on stage (in moon-party, after it walks in in the second part). Coloring only the
+  sky does not count.
+- 🟡 Scene fades and the walking / waving look smooth on a low-end tablet; with Reduce Motion
+  on, scenes change instantly and the movie still makes sense (who talks: the bubble and the
+  yellow spot; a tapped character lights its spot instead of hopping).
+- 🟡 **Older iPads (iPadOS 15: iPad Air 2, iPad mini 4).** The stage is sized with container
+  query units (Safari 16+) and has a fallback for older Safari that was not tried on a device:
+  check the movie stage is a full square there. That is the oldest system the movie supports.
+- 🟡 The yellow star appears on a story's tile after it was watched to the end (not when the
+  scenes were skipped with the green arrow), and survives closing the app.
+
+## 3c. Story Maker
+
+- 🔴 **A new movie plays at once:** tap Story Maker, the New movie tile, a place, an animal,
+  something to wear (or nothing), then the green arrow. The animal is on stage with one jump card;
+  Play pulses, and one tap makes it jump. Every step is spoken by Emma; nothing needs reading.
+- 🔴 **Cards by touch:** tap and drag each card (walk, jump, wave, say, wait, repeat) into the
+  strip, move one, and drag one out. Walk then asks for a spot: tap the stage, also near its
+  edges. Say opens the line menu; each line is heard when picked. A repeat takes up to 3 cards.
+- 🔴 **Play, Step, Stop:** the running card lights up (and a repeat shows its round, 2 or 3);
+  Step plays one card per tap; Play turns into Stop. Change a card and play again.
+- 🟡 **Strip full:** at 12 cards (or a long repeat) Emma says "The strip is full!"; no error.
+  On a phone held upright a full strip scrolls inside its box: every card can still be reached.
+- 🟡 **Scenes:** the film button adds a second and third place with the same animals; Watch plays
+  all parts with their opener lines.
+- 🟡 **Saves:** close the app mid-edit (Home button, swipe away) and reopen: the movie and its
+  cards are there. Six movies fill my movies; deleting one asks for a grown-up first.
+- 🟡 **Hints:** tap an empty spot or Play with no cards twice: the Play button or the jump card
+  glows. No failure screen ever appears.
+
 ## 4. Layout & screens
 
 - 🟡 Rotate the device **during** a game (mid robot run, mid coloring, mid Loop Machine
@@ -176,7 +232,9 @@ Device text-to-speech (used only for unrecorded lines or when a grown-up picks a
   without Safari bars). Android Install app: check the icon under the launcher's mask
   (circle/squircle) and the splash screen.
 - 🔴 **Offline:** after one online visit, turn on airplane mode, launch from the home-screen
-  icon, and open all three games.
+  icon, and open all three games, plus the Games tile: Checkers against each robot and with a
+  friend, Loop School (a skill of each level, with its spoken question), a Story Movie
+  watched to the end and a Story Maker movie made and played.
 - 🔴 **Cold launch on a low-end tablet** (Fire 7, an older Android tablet), with the voice fully
   cached: force-stop the installed app and launch it again. The start screen should appear in
   about a second, and the first line should start without a noticeable delay.
@@ -204,6 +262,14 @@ Device text-to-speech (used only for unrecorded lines or when a grown-up picks a
 - 🟡 Low-end tablets (Fire 7, iPad 6th gen): robot animation smoothness, the celebration
   confetti, Loop Machine animations, how fast a tap fills a color, the screen-fitting pass when
   a robot level opens or the device rotates.
+- 🔴 **Checkers robot think time** on a low-end phone or tablet: Clever and Brainy Robot answer
+  without a noticeable freeze (the engine runs on the main thread with a 150 ms cap).
+- 🔴 **Checkers board taps** on a small phone (360×640, and 640×360 landscape, where squares are
+  about 32 px): tapping a checker picks that checker, near misses beside a glowing spot land
+  there, and a tap never picks a checker the child did not touch.
+- 🟡 **Checkers cards:** the do-over card (Sleepy or Playful Robot could only win) and the end
+  cards fit beside or under the board without covering it on phones in both orientations, and
+  the green button and Play again work.
 
 ## 7. Play-testing with kids 👶
 
@@ -215,6 +281,17 @@ Device text-to-speech (used only for unrecorded lines or when a grown-up picks a
   for 10–12s rather than frustrating? Note any puzzles kids argue have two right answers.
 - Coloring: do they get the animal → accessory → place steps? Is the print outline good for
   crayons?
+- Loop School: can a 4-year-old reach a skill without help (tile → Seed → a skill card)? Do they
+  tap the objects to count, or guess straight away? After two misses, do they understand the
+  hint and the glowing card? Do they notice the marble jar, and does the daily cap ("Your jar
+  will grow more tomorrow!") disappoint them? Is Sprout's number line clear to 6–7 year olds?
+  Note any question with more than one answer a child could defend.
+- Story Movie: do 4-year-olds follow each story without reading? Do they find pause, replay and
+  next scene, and tap the characters? Do 10-12s find the stories too young? Which story do they
+  pick again?
+- Story Maker: can a 4-year-old make the first movie play without help? Do they find the walk
+  spot and the say menu? Do older kids use repeat and "together" on their own, and change cards
+  to fix a movie that did not do what they wanted?
 - Watch for anything that feels like "failing", any confusing screen, and anything that
   needs reading for the youngest kids.
 

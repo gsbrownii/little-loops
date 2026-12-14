@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:little-loops:schema:school-index:1",
+  "title": "Little Loops - Loop School index (school-index/1)",
+  "description": "data/school/index.json: the frame of Loop School (module id school, ages 4-7 in v1). jar = how the per-skill jar of marbles fills: steps are the marble counts that end each difficulty step (e.g. [4, 7, 10]: step 1 fills the jar to 4, step 2 to 7, step 3 to 10; a full jar on the last step = mastered, a sticker); daily = the most marbles one skill can earn in a day (null = no limit). There is no score: marbles are only ever added. bands = the age bands from youngest to oldest, shown as a plant with 1, 2, ... leaves (picked by picture; name, grades and ages are small text for grown-ups); visit = questions per practice visit. subjects = the subjects with their skill file (school-skills/1); status 'hidden' = not shown at all (v1 ships Math only; add a subject later with a new file and one entry here). Ids are save keys: lowercase letters, digits and dashes, never renamed or reused. Spoken text (say) is read aloud: one short warm sentence, at most 15 words and 110 characters, US English, numbers written as words, no symbols, emoji or markup, never scolding. Rules a schema cannot express are checked by node tools/validate-school.mjs (also run by tools/validate.mjs).",
+  "type": "object",
+  "required": ["schema", "jar", "bands", "subjects"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string", "description": "Optional editor hint (\"../../schemas/school-index.schema.json\"). Ignored by the app." },
+    "schema": { "const": "school-index/1", "description": "Format identifier and version. Must be exactly \"school-index/1\"." },
+    "jar": {
+      "type": "object",
+      "required": ["steps", "daily"],
+      "additionalProperties": false,
+      "description": "How a skill's jar fills.",
+      "properties": {
+        "steps": {
+          "type": "array", "minItems": 1, "maxItems": 3,
+          "description": "Growing marble counts that end each step; the last is the jar size (at most 20). Every skill must have exactly this many steps.",
+          "items": { "type": "integer", "minimum": 1, "maximum": 20 }
+        },
+        "daily": {
+          "type": ["integer", "null"], "minimum": 1, "maximum": 20,
+          "description": "The most marbles one skill can earn per day (a first-try answer past it shows a 'tomorrow' marble outline), or null for no limit."
+        }
+      }
+    },
+    "bands": {
+      "type": "array", "minItems": 1, "maxItems": 4,
+      "description": "Age bands, youngest first.",
+      "items": { "$ref": "#/$defs/band" }
+    },
+    "subjects": {
+      "type": "array", "minItems": 1,
+      "description": "Subjects in picker order; at least one must be ready.",
+      "items": { "$ref": "#/$defs/subject" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "maxLength": 24, "description": "A save key: lowercase letters, digits and dashes (no dots)." },
+    "say": { "type": "string", "minLength": 1, "maxLength": 110, "description": "Spoken line (one short warm sentence)." },
+    "band": {
+      "type": "object",
+      "required": ["id", "name", "grades", "ages", "leaves", "visit", "say"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 16, "description": "Shown small for grown-ups, e.g. \"Seed\"." },
+        "grades": { "type": "string", "minLength": 1, "maxLength": 24, "description": "Shown small for grown-ups, e.g. \"Pre-K and K\"." },
+        "ages": { "type": "string", "pattern": "^\\d{1,2}-\\d{1,2}$", "description": "Shown small for grown-ups, e.g. \"4-5\"." },
+        "leaves": { "type": "integer", "minimum": 1, "maximum": 4, "description": "Leaves on the band's plant: 1 for the first band, 2 for the second, and so on." },
+        "visit": { "type": "integer", "minimum": 3, "maximum": 10, "description": "Questions per practice visit." },
+        "say": { "$ref": "#/$defs/say" }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "required": ["id", "name", "status", "file", "say"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 20, "description": "Shown small for grown-ups." },
+        "status": { "enum": ["ready", "hidden"], "description": "ready = shown; hidden = not shown at all (never a locked tile)." },
+        "file": { "type": "string", "pattern": "^data/school/[a-z][a-z0-9-]*\\.json$", "description": "The subject's school-skills/1 file." },
+        "say": { "$ref": "#/$defs/say" }
+      }
+    }
+  }
+}

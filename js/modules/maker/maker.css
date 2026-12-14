@@ -1,0 +1,623 @@
+/* Story Maker (js/modules/maker/, home tile id "builder", screen root .mod-builder). Class prefix
+   "mk-". Cards are also drag ghosts on <body> and the film button sits in the top bar, so card and
+   button styles are not nested under .mod-builder. Every target >= 64px; no page scroll at 360x640
+   and up (the strip, the say menu and the scenes may scroll inside themselves). */
+
+.mod-builder {
+  --mk-card: 64px;
+  --mk-gap: 8px;
+  --mk-run: #9B5DE5;
+  overflow: hidden;
+}
+@media (min-width: 700px) and (min-height: 700px) {
+  .mod-builder { --mk-card: 80px; --mk-gap: 10px; }
+}
+
+/* ================= My movies (picker) ================= */
+
+.mod-builder .mk-picker {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2.4vmin, 20px);
+  padding: 4px var(--gutter) calc(var(--gutter) + 8px);
+}
+@media (orientation: landscape) {
+  .mod-builder .mk-picker { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+}
+.mk-tile {
+  position: relative;
+  min-width: 64px;
+  min-height: 64px;
+  border-radius: 22px;
+  background: #B5F0DA;
+  box-shadow: 0 6px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 4px var(--ink);
+  padding: 8px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: transform 0.1s ease;
+}
+.mk-tile:active { transform: translateY(4px) scale(0.98); }
+.mk-tile.is-chosen { animation: pulse 0.6s ease-in-out; }
+.mk-new { background: var(--green); color: var(--paper); }
+.mk-new[data-full="1"] { background: #CDEFE0; color: rgba(43, 45, 66, 0.4); }
+.mk-new-plus { width: min(60%, 96px); aspect-ratio: 1; display: block; pointer-events: none; }
+.mk-new-plus .icon { width: 100%; height: 100%; }
+.mk-tile-art { width: 100%; height: 100%; min-height: 0; display: grid; place-items: center; pointer-events: none; }
+.mk-tile-art svg { height: 100%; max-width: 100%; aspect-ratio: 1; border-radius: 14px; box-shadow: 0 0 0 3px var(--ink); display: block; }
+.mk-tile-del {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--paper);
+  box-shadow: inset 0 0 0 3px var(--ink);
+  display: none;
+  pointer-events: none;
+}
+.mk-picker.is-deleting .mk-tile-del { display: block; }
+.mk-picker.is-deleting .mk-movie { animation: mk-jiggle 0.9s ease-in-out infinite; }
+.mk-picker.is-deleting .mk-new { opacity: 0.4; }
+.mk-poof { animation: mk-poof 0.38s ease-out; }
+@keyframes mk-jiggle { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+@keyframes mk-poof { 0% { transform: scale(1); } 100% { transform: scale(0.7); opacity: 0; } }
+
+/* top bar: the delete button (grown-ups) and the film (scenes) button */
+.mk-film { position: relative; }
+.mk-film-num {
+  position: absolute;
+  right: -6px;
+  top: -6px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 15px;
+  line-height: 1;
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 3px var(--ink);
+  pointer-events: none;
+}
+
+/* ================= Cast wizard ================= */
+
+.mod-builder .mk-wiz {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 2px var(--gutter) calc(var(--gutter) + 6px);
+}
+.mk-wiz-cast { flex: 0 0 auto; display: flex; justify-content: center; gap: 8px; height: 44px; }
+.mk-wiz-face {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+.mk-wiz-face svg { width: 100%; height: 100%; display: block; }
+.mk-wiz-box { flex: 1 1 auto; min-height: 0; display: grid; place-items: center; }
+.mk-wiz-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), var(--tile, 120px));
+  grid-auto-rows: var(--tile, 120px);
+  gap: var(--gap, 12px);
+}
+.mk-wiz-tile {
+  position: relative;
+  min-width: 64px;
+  min-height: 64px;
+  border-radius: 22px;
+  background: var(--tile-bg, #fff);
+  box-shadow: 0 6px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 4px var(--ink);
+  padding: 7%;
+  display: grid;
+  place-items: center;
+  transition: transform 0.12s ease;
+}
+.mk-wiz-tile:active { transform: translateY(4px); }
+.mk-wiz-tile.is-place { padding: 6px; }
+.mk-wiz-art { width: 100%; height: 100%; display: grid; place-items: center; pointer-events: none; }
+.mk-wiz-art svg { width: 100%; height: 100%; display: block; }
+.mk-wiz-tile.is-place .mk-wiz-art svg { border-radius: 16px; }
+.mk-wiz-tile.is-none::after {
+  content: '';
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: 5px dashed rgba(43, 45, 66, 0.25);
+  pointer-events: none;
+}
+.mk-wiz-check {
+  position: absolute;
+  right: -6px;
+  top: -6px;
+  width: 38px;
+  height: 38px;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--paper);
+  box-shadow: inset 0 0 0 3px var(--ink);
+  display: none;
+  pointer-events: none;
+}
+.mk-wiz-tile.is-picked { transform: scale(1.06); box-shadow: 0 6px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 4px var(--ink), 0 0 0 6px var(--yellow); }
+.mk-wiz-tile.is-picked .mk-wiz-check { display: block; }
+.mk-wiz-grid.is-picking .mk-wiz-tile:not(.is-picked) { opacity: 0.55; }
+.mk-wiz-go { background: var(--green); color: var(--paper); padding: 18%; }
+.mk-wiz-go .icon { width: 100%; height: 100%; }
+.mk-wiz-enter { animation: fade-in 0.35s ease-out; }
+
+/* ================= Editor ================= */
+
+.mod-builder .mk-editor {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px var(--gutter) 12px;
+}
+.mod-builder .mk-stage-box {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 150px;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.mod-builder .mk-stage {
+  position: relative;
+  /* fallback without container query units (see story.css) */
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  max-height: 100%;
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--paper);
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.mod-builder .mk-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 4px var(--ink);
+  pointer-events: none;
+  z-index: 3;
+}
+.mod-builder .mk-stage.is-spot::after { animation: mk-spot 1.2s ease-in-out infinite; }
+@keyframes mk-spot {
+  0%, 100% { box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 8px var(--yellow); }
+  50% { box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 14px var(--yellow); }
+}
+.mod-builder .mk-stage > svg { display: block; width: 100%; height: 100%; }
+.mod-builder .mk-marks { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.mod-builder .mk-ring {
+  position: absolute;
+  aspect-ratio: 5 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+  background: rgba(255, 225, 77, 0.55);
+  box-shadow: 0 0 0 3px #fff;
+  mix-blend-mode: multiply;
+}
+.mod-builder .mk-flag {
+  position: absolute;
+  width: 14%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -84%);
+}
+.mod-builder .mk-flag svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.mod-builder .mk-flag.mk-flag-pop { animation: mk-flag-pop 0.42s ease-out; }
+@keyframes mk-flag-pop { 0% { transform: translate(-50%, -84%) scale(0.4); } 70% { transform: translate(-50%, -84%) scale(1.2); } 100% { transform: translate(-50%, -84%) scale(1); } }
+
+.mod-builder .mk-panel {
+  flex: 0 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mod-builder .mk-strip {
+  position: relative;
+  flex: 0 1 auto;
+  min-height: calc(var(--mk-card) + 16px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: center;
+  gap: var(--mk-gap);
+  padding: 8px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 5px 0 rgba(43, 45, 66, 0.15), inset 0 0 0 4px var(--ink);
+}
+.mod-builder .mk-strip.mk-shake, .mod-builder .mk-block.mk-shake { animation: wobble 0.5s ease-in-out; }
+/* portrait: at most two rows and a peek of the third (it scrolls inside), so the stage stays big */
+@media (orientation: portrait) {
+  .mod-builder .mk-strip { max-height: calc(2.35 * var(--mk-card) + 2 * var(--mk-gap) + 16px); }
+}
+.mod-builder .mk-dock-box { position: relative; flex: 0 0 auto; }
+.mod-builder .mk-dock {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--mk-gap);
+}
+
+@media (orientation: landscape) {
+  .mod-builder .mk-editor { flex-direction: row; align-items: stretch; }
+  .mod-builder .mk-stage-box { min-height: 0; min-width: 150px; }
+  .mod-builder .mk-panel {
+    flex: 0 0 auto;
+    justify-content: center;
+    width: min(calc(8 * var(--mk-card) + 7 * var(--mk-gap) + 16px), max(calc(4 * var(--mk-card) + 3 * var(--mk-gap) + 16px), 46%));
+  }
+}
+
+/* ---------- cards ---------- */
+.mk-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--mk-card, 64px);
+  height: var(--mk-card, 64px);
+  min-width: 64px;
+  min-height: 64px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: var(--mk-c, #fff);
+  color: #2B2D42;
+  box-shadow: 0 5px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 4px #2B2D42;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+  -webkit-touch-callout: none;
+}
+.mk-card .mk-glyph { width: 72%; height: 72%; display: block; pointer-events: none; overflow: visible; }
+.mk-card[data-kind="repeat"] .mk-glyph { width: 58%; height: 58%; transform: translateY(-6%); }
+.mk-card.is-pressed { transform: translateY(3px); box-shadow: 0 2px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 4px #2B2D42; }
+.mk-card.mk-tapped { animation: pulse 0.3s ease-in-out; }
+.mk-times {
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-weight: 900;
+  font-size: 17px;
+  line-height: 1;
+  pointer-events: none;
+}
+.mk-face {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: inset 0 0 0 2.5px #2B2D42;
+  pointer-events: none;
+}
+.mk-face svg, .mk-who-face svg { width: 100%; height: 100%; display: block; }
+.mk-together {
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 28px;
+  height: 28px;
+  padding: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 2.5px #2B2D42;
+  pointer-events: none;
+}
+.mk-together svg { width: 100%; height: 100%; display: block; }
+.mk-card.has-note .mk-together { opacity: 0.35; }
+.mk-count {
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  z-index: 6;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 15px;
+  display: none;
+  place-items: center;
+  font-weight: 900;
+  font-size: 18px;
+  line-height: 1;
+  color: #fff;
+  background: var(--mk-run, #9B5DE5);
+  box-shadow: inset 0 0 0 3px #2B2D42;
+  pointer-events: none;
+}
+.mk-count.is-on { display: grid; }
+
+/* the running card lifts and gets a purple ring (Robot Puzzles style) */
+.mk-card.is-active {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 7px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 4px #2B2D42, 0 0 0 4px #fff, 0 0 0 8px var(--mk-run, #9B5DE5);
+  z-index: 2;
+}
+.mk-card.is-selected { box-shadow: 0 5px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 4px #2B2D42, 0 0 0 4px #fff, 0 0 0 8px var(--yellow); z-index: 2; }
+.mk-card.mk-hint, .mk-run.mk-hint { animation: mk-hint 1.1s ease-in-out infinite; z-index: 2; }
+@keyframes mk-hint {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); box-shadow: 0 5px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 4px #2B2D42, 0 0 0 6px #fff, 0 0 18px 8px rgba(255, 209, 102, 0.95); }
+}
+.drag-ghost.mk-card { opacity: 0.92; }
+
+.mk-slot {
+  flex: 0 0 auto;
+  width: var(--mk-card, 64px);
+  height: var(--mk-card, 64px);
+  min-width: 64px;
+  min-height: 64px;
+  border-radius: 18px;
+  border: 4px dashed rgba(43, 45, 66, 0.28);
+  background: rgba(43, 45, 66, 0.035);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.mk-strip.is-empty .mk-empty { animation: mk-slot-hi 1.6s ease-in-out infinite; }
+@keyframes mk-slot-hi {
+  0%, 100% { border-color: rgba(43, 45, 66, 0.28); }
+  50% { border-color: #4CC9F0; background: rgba(76, 201, 240, 0.12); }
+}
+.mk-slot.mk-drop-here { border-color: var(--mk-run, #9B5DE5); border-style: solid; background: rgba(155, 93, 229, 0.16); transform: scale(1.06); animation: none; }
+.mk-drop-before::before, .mk-drop-after::after {
+  content: "";
+  position: absolute;
+  top: 6%;
+  bottom: 6%;
+  width: 6px;
+  border-radius: 3px;
+  background: var(--mk-run, #9B5DE5);
+  box-shadow: 0 0 0 2px #fff;
+  z-index: 3;
+}
+.mk-drop-before::before { left: -7px; }
+.mk-drop-after::after { right: -7px; }
+
+/* repeat block: the badge (drag handle, tap = its sheet) + up to 3 inner cards */
+.mk-block {
+  position: relative;
+  flex: 0 0 auto;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 22px;
+  background: #FFF3CC;
+  box-shadow: inset 0 0 0 4px #2B2D42;
+}
+.mk-block[data-times="3"] { background: #FFE6C7; }
+.mk-block.is-lifted { opacity: 0.4; }
+.mk-block.is-active { box-shadow: inset 0 0 0 4px #2B2D42, 0 0 0 4px #fff, 0 0 0 8px var(--mk-run, #9B5DE5); }
+.mk-block.is-active > .mk-badge { transform: none; }
+.mk-block-body { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.mk-inner-slot { background: #fff; border-color: rgba(43, 45, 66, 0.35); }
+
+/* ---------- Step and Play ---------- */
+.mk-run {
+  flex: 0 0 auto;
+  width: var(--mk-card, 64px);
+  height: var(--mk-card, 64px);
+  min-width: 64px;
+  min-height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 4px var(--ink);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.2s ease, opacity 0.2s ease;
+}
+.mk-run .icon { width: 56%; height: 56%; }
+.mk-run:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 4px var(--ink); }
+.mk-step { background: var(--yellow); color: var(--ink); }
+.mk-step.is-off { opacity: 0.45; }
+.mk-play { background: var(--green); color: #fff; box-shadow: 0 6px 0 var(--green-d), inset 0 0 0 4px var(--ink); }
+.mk-play .icon { margin-left: 6%; }
+.mk-play.is-stop { background: var(--red); }
+.mk-play.is-stop .icon { margin-left: 0; }
+.mk-play.mk-nudge { animation: mk-nudge 1.3s ease-in-out infinite; }
+@keyframes mk-nudge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); box-shadow: 0 6px 0 var(--green-d), inset 0 0 0 4px var(--ink), 0 0 0 7px rgba(61, 220, 151, 0.45); }
+}
+.mk-editor[data-run="play"] .mk-dock .mk-pal, .mk-editor[data-run="watch"] .mk-dock .mk-pal { opacity: 0.7; }
+
+/* ---------- the card sheet (over the dock) ---------- */
+.mod-builder .mk-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 100%;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: var(--mk-gap);
+  padding: 6px;
+  border-radius: 22px;
+  background: #FFF6E5;
+  box-shadow: 0 0 0 4px var(--yellow), 0 6px 14px rgba(43, 45, 66, 0.2);
+  animation: fade-in 0.18s ease-out;
+}
+.mk-sbtn {
+  position: relative;
+  width: var(--mk-card, 64px);
+  height: var(--mk-card, 64px);
+  min-width: 64px;
+  min-height: 64px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 5px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 4px var(--ink);
+}
+.mk-sbtn:active { transform: translateY(3px); }
+.mk-sbtn .icon { width: 56%; height: 56%; }
+.mk-sbtn.is-on { background: var(--yellow); box-shadow: 0 5px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 4px var(--ink), 0 0 0 4px #fff, 0 0 0 7px var(--mk-run, #9B5DE5); }
+.mk-who { border-radius: 50%; padding: 5px; }
+.mk-who-face { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; display: block; pointer-events: none; }
+.mk-sglyph { width: 76%; height: 76%; display: block; pointer-events: none; }
+.mk-sglyph svg { width: 100%; height: 100%; display: block; }
+.mk-linebtn { background: #FFB3C7; }
+.mk-linebtn .mk-glyph { width: 76%; height: 76%; pointer-events: none; }
+.mk-times-big { font-weight: 900; font-size: 26px; line-height: 1; pointer-events: none; }
+.mk-trashbtn { background: #FFD0D0; }
+.mk-donebtn { background: var(--green); color: #fff; }
+
+/* ---------- overlays: the say menu, the scenes ---------- */
+.mod-builder .mk-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px var(--gutter) 12px;
+  background: var(--bg);
+  animation: fade-in 0.2s ease-out;
+}
+.mod-builder .mk-overlay-bar { flex: 0 0 auto; display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+/* landscape: the buttons stand in a column on the right, so the lines and scenes get the height */
+@media (orientation: landscape) {
+  .mod-builder .mk-overlay { flex-direction: row-reverse; }
+  .mod-builder .mk-overlay-bar,
+  .mod-builder .mk-scenes .mk-overlay-bar,
+  .mod-builder .mk-scenes .mk-overlay-bar.is-start { flex-direction: column; justify-content: flex-start; padding-top: 6px; }
+}
+.mod-builder .mk-close { background: var(--paper); }
+.mod-builder .mk-menu .mk-close { background: var(--green); color: #fff; }
+.mod-builder .mk-lines {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  align-content: start;
+  gap: 10px;
+  padding: 8px 8px 12px;
+}
+.mk-line {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 4px 0 rgba(43, 45, 66, 0.18), inset 0 0 0 3px var(--ink);
+}
+.mk-line:active { transform: translateY(3px); }
+.mk-line.is-on { background: #FFB3C7; box-shadow: 0 4px 0 rgba(43, 45, 66, 0.18), inset 0 0 0 3px var(--ink), 0 0 0 3px #fff, 0 0 0 6px var(--mk-run, #9B5DE5); }
+.mk-line-icon { flex: 0 0 auto; width: 46px; height: 46px; pointer-events: none; }
+.mk-line-icon svg { width: 100%; height: 100%; display: block; }
+.mk-line-text { font-weight: 700; font-size: 14px; line-height: 1.2; pointer-events: none; }
+
+.mod-builder .mk-scenes { --st: clamp(96px, min(28vw, calc(100vh - 230px)), 200px); }
+@media (orientation: landscape) {
+  .mod-builder .mk-scenes { --st: clamp(96px, min(18vw, calc(100vh - 160px)), 200px); }
+}
+.mod-builder .mk-scenes .mk-overlay-bar { justify-content: center; }
+.mod-builder .mk-scenes .mk-overlay-bar.is-start { justify-content: flex-start; }
+.mod-builder .mk-watch { min-height: 72px; }
+.mod-builder .mk-scene-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 18px;
+  padding: 10px 6px;
+}
+/* a scene's trash stands UNDER its picture (never on it): a tap on the picture opens the scene */
+.mk-scene-cell { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.mk-scene-tile {
+  position: relative;
+  width: var(--st, 140px);
+  height: var(--st, 140px);
+  min-width: 64px;
+  min-height: 64px;
+  border-radius: 20px;
+  padding: 6px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 6px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 4px var(--ink);
+}
+.mk-scene-tile:active { transform: translateY(4px); }
+.mk-scene-tile.is-on { box-shadow: 0 6px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 4px var(--ink), 0 0 0 5px #fff, 0 0 0 9px var(--yellow); }
+.mk-scene-art { width: 100%; height: 100%; display: grid; place-items: center; pointer-events: none; }
+.mk-scene-art svg { width: 100%; height: 100%; display: block; border-radius: 14px; }
+.mk-scene-num {
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 19px;
+  background: var(--yellow);
+  box-shadow: inset 0 0 0 3px var(--ink);
+  pointer-events: none;
+}
+.mk-scene-add { background: var(--green); color: #fff; padding: 22%; }
+.mk-scene-add .icon { width: 100%; height: 100%; }
+.mod-builder .mk-scene-del { flex: 0 0 auto; background: #FFD0D0; }
+.mod-builder .mk-scene-del.is-armed { background: var(--red); color: #fff; animation: pulse 0.6s ease-in-out 2; }
+
+/* ---------- effects ---------- */
+.mod-builder .mk-fx { position: fixed; inset: 0; z-index: 150; pointer-events: none; overflow: hidden; }
+.mk-fx-box { position: fixed; display: grid; place-items: center; }
+.mk-fx-box > * { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-tile.is-chosen, .mk-picker.is-deleting .mk-movie, .mk-play.mk-nudge, .mk-card.mk-hint, .mk-run.mk-hint,
+  .mk-strip.is-empty .mk-empty, .mod-builder .mk-stage.is-spot::after { animation: none; }
+  /* still cues instead of motion */
+  .mk-card.mk-hint, .mk-run.mk-hint { box-shadow: 0 5px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 4px #2B2D42, 0 0 0 6px #fff, 0 0 18px 8px rgba(255, 209, 102, 0.95); }
+  .mk-play.mk-nudge { box-shadow: 0 6px 0 var(--green-d), inset 0 0 0 4px var(--ink), 0 0 0 7px rgba(61, 220, 151, 0.45); }
+  .mod-builder .mk-stage.is-spot::after { box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 12px var(--yellow); }
+}

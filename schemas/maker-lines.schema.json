@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:little-loops:schema:maker-lines:1",
+  "title": "Little Loops - Story Maker say lines (maker-lines/1)",
+  "description": "The fixed, pre-recorded lines of Story Maker, where children (ages 4-12, no reading needed) make their own Story Movie. A child never types: a `say` card picks one line from `lines` by tapping (each line is spoken when tapped, and shown with its `icon` picture). Each scene of a child's movie opens with the narrator line `openers[scene number]`, and `movie` is spoken when the child taps the movie's tile. Location: data/maker/lines.json (exactly one file). Saved movies refer to a line by its `id` (a save key: never rename, reuse or delete a published id; add new lines with new ids). Every text is a short spoken line (US English, warm, never scolding, at most 8 words, no symbols, emoji or markup) and is recorded by `npm run voice`. `node tools/validate.mjs` checks this file with this schema and tools/validate-maker.mjs (the same rules the app applies at runtime, js/modules/maker/lines.js).",
+  "type": "object",
+  "required": ["schema", "movie", "openers", "lines"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional editor hint pointing at this schema file (e.g. \"../../schemas/maker-lines.schema.json\"). Ignored by the app."
+    },
+    "schema": {
+      "const": "maker-lines/1",
+      "description": "Format identifier. Must be exactly \"maker-lines/1\"."
+    },
+    "movie": {
+      "$ref": "#/$defs/spoken",
+      "description": "Spoken when the child taps one of their saved movies (the story's `say`), e.g. \"My very own movie!\"."
+    },
+    "openers": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "The narrator line that opens scene 1, 2 and 3 of a child's movie (a movie has 1-3 scenes), e.g. \"Once upon a time!\". All different.",
+      "items": { "$ref": "#/$defs/spoken" }
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 40,
+      "description": "The menu of lines a character can say, in menu order (designed for about 30). Ids and texts unique.",
+      "items": { "$ref": "#/$defs/line" }
+    }
+  },
+  "$defs": {
+    "spoken": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^[^<>{}]*[^<>{}\\s][^<>{}]*$",
+      "description": "One short spoken line (text-to-speech / recorded voice), warm and positive, simple US English words a 4-year-old understands. At most 8 words (validator) and 60 characters; no symbols, emoji or markup; never scold."
+    },
+    "line": {
+      "type": "object",
+      "required": ["id", "text", "icon"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "maxLength": 24,
+          "description": "Stable id, the save key a child's saved movie uses for this line. Never rename or reuse."
+        },
+        "text": { "$ref": "#/$defs/spoken", "description": "The line, e.g. \"Hello, friend!\"." },
+        "icon": {
+          "type": "string",
+          "enum": ["wave", "smile", "heart", "question", "star", "food", "ball", "moon", "music", "sun"],
+          "description": "Picture shown on the line's menu tile and on the say card (the child cannot read): wave = greetings and goodbyes, smile = happy, heart = kind words, question = asking, star = wow and well done, food = eating, ball = playing, moon = sleepy, music = singing and dancing, sun = morning."
+        }
+      }
+    }
+  }
+}

@@ -136,7 +136,7 @@ export function renderSettings(root, { chrome, registry, go }) {
     type: 'button',
     class: 'btn-pill btn-danger',
     onClick: async () => {
-      if (!window.confirm('Reset all progress? Puzzle stars and saved pictures will be cleared.')) return; // not spoken
+      if (!window.confirm('Reset all progress? Puzzle stars, saved pictures and Story Maker movies will be cleared.')) return; // not spoken
       resetBtn.disabled = true;
       // Know every game's settings first, so none of them is wiped (bounded: a stalled download
       // must not leave the button stuck). A game whose code could not be loaded keeps its saved

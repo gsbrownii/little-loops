@@ -1,0 +1,198 @@
+/* Story Movie (js/modules/story/). Picker tiles + the movie player. No page scroll at 360x640 and
+   up: the picker grid and the player fill the screen root; the stage is the biggest square that
+   fits beside (landscape) or above (portrait) the control panel. */
+
+/* ---------- Picker ---------- */
+.mod-story .sm-picker {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(10px, 2.4vmin, 20px);
+  padding: 4px var(--gutter) calc(var(--gutter) + 8px);
+}
+@media (orientation: landscape) {
+  .mod-story .sm-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.mod-story .sm-tile {
+  position: relative;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border-radius: 22px;
+  background: var(--yellow);
+  box-shadow: 0 6px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 4px var(--ink);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  transition: transform 0.1s ease;
+}
+.mod-story .sm-tile:active { transform: translateY(4px) scale(0.98); }
+.mod-story .sm-tile.is-chosen { animation: pulse 0.6s ease-in-out; }
+.mod-story .sm-tile-art {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.mod-story .sm-tile-art svg {
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  box-shadow: 0 0 0 3px var(--ink);
+  display: block;
+}
+.mod-story .sm-tile-title {
+  flex: 0 0 auto;
+  max-width: 100%;
+  font-weight: 800;
+  font-size: clamp(12px, 2vmin, 17px);
+  line-height: 1.2;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+/* short tiles (landscape phones): the picture only */
+@media (max-height: 480px) {
+  .mod-story .sm-tile-title { display: none; }
+}
+.mod-story .sm-watched {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 34px;
+  height: 34px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: #F4B400;
+  box-shadow: inset 0 0 0 3px var(--ink);
+  pointer-events: none;
+}
+
+/* ---------- Player ---------- */
+.mod-story .sm-player {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px var(--gutter) calc(var(--gutter) + 4px);
+}
+.mod-story .sm-stage-box {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.mod-story .sm-stage {
+  position: relative;
+  /* Fallback for browsers without container query units (Safari < 16, e.g. iPadOS 15 on an old
+     iPad): a square as wide as the box, capped by its height. Browsers that know cqw / cqh use the
+     next two lines instead (they drop declarations with units they do not know). */
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  max-height: 100%;
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--paper);
+  touch-action: manipulation;
+}
+.mod-story .sm-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 4px var(--ink);
+  pointer-events: none;
+  z-index: 2;
+}
+.mod-story .sm-stage > svg { display: block; width: 100%; height: 100%; }
+.mod-story .sm-stage g.ch { cursor: pointer; }
+.mod-story .sm-big-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  padding: 0;
+}
+.mod-story .sm-big-play:active { transform: translate(-50%, calc(-50% + 5px)); }
+
+/* Subtitle (portrait): the whole current line under the stage. Fixed height (3 lines) so the stage
+   does not jump with every line; the smoke test checks every story line fits at 360x640. */
+.mod-story .sm-sub {
+  flex: 0 0 auto;
+  height: calc(3 * 1.25em);
+  overflow: hidden;
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (orientation: landscape) {
+  .mod-story .sm-sub { display: none; }
+}
+
+.mod-story .sm-panel {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+}
+.mod-story .sm-controls,
+.mod-story .sm-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 4vmin, 32px);
+}
+.mod-story .sm-btn { width: 76px; height: 76px; }
+.mod-story .sm-replay, .mod-story .sm-again { background: var(--yellow); }
+.mod-story .sm-next { background: var(--green); color: var(--paper); }
+.mod-story .sm-dots { display: flex; gap: 8px; align-items: center; }
+.mod-story .sm-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+.mod-story .sm-dot.is-done { background: var(--ink-soft); }
+.mod-story .sm-dot.is-on { background: var(--yellow); transform: scale(1.3); }
+
+@media (orientation: landscape) {
+  .mod-story .sm-player { flex-direction: row; }
+  .mod-story .sm-panel { flex-direction: column; justify-content: center; }
+  .mod-story .sm-controls, .mod-story .sm-end { flex-direction: column; }
+  .mod-story .sm-dots { flex-direction: column; }
+}
+@media (orientation: landscape) and (max-height: 420px) {
+  .mod-story .sm-btn { width: 68px; height: 68px; }
+  .mod-story .sm-controls, .mod-story .sm-end { gap: 10px; }
+  .mod-story .sm-dots { gap: 5px; }
+  .mod-story .sm-dot { width: 11px; height: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mod-story .sm-tile.is-chosen { animation: none; }
+}

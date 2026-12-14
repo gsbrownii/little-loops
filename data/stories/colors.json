@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schemas/story-colors.schema.json",
+  "schema": "story-colors/1",
+  "colors": {
+    "animal": {
+      "cat": {
+        "tail": "#F4A259", "arm-right": "#F4A259", "body": "#F4A259", "belly": "#FFE8CC", "arm-left": "#F4A259",
+        "foot-left": "#FFE8CC", "foot-right": "#FFE8CC", "ear-left": "#F4A259", "ear-right": "#F4A259",
+        "inner-ear-left": "#FFB5C2", "inner-ear-right": "#FFB5C2", "head": "#F4A259"
+      },
+      "dog": {
+        "tail": "#C68B59", "arm-right": "#C68B59", "body": "#C68B59", "spot": "#8B5A2B", "arm-left": "#C68B59",
+        "foot-left": "#E8C9A0", "foot-right": "#E8C9A0", "head": "#C68B59", "eye-patch": "#8B5A2B",
+        "ear-left": "#8B5A2B", "ear-right": "#8B5A2B", "muzzle": "#F3E0C4"
+      },
+      "bunny": {
+        "arm-right": "#E6E1F2", "body": "#E6E1F2", "belly": "#FFF7FB", "arm-left": "#E6E1F2",
+        "foot-left": "#FFF7FB", "foot-right": "#FFF7FB", "ear-left": "#E6E1F2", "ear-right": "#E6E1F2",
+        "inner-ear-left": "#FFB5C2", "inner-ear-right": "#FFB5C2", "head": "#E6E1F2",
+        "cheek-left": "#FFC2D1", "cheek-right": "#FFC2D1"
+      },
+      "bear": {
+        "arm-right": "#A0673C", "body": "#A0673C", "belly": "#E3C097", "arm-left": "#A0673C",
+        "foot-left": "#A0673C", "foot-right": "#A0673C", "pads": "#E3C097", "ear-left": "#A0673C", "ear-right": "#A0673C",
+        "inner-ear-left": "#E3C097", "inner-ear-right": "#E3C097", "head": "#A0673C",
+        "cheek-left": "#F2A7A0", "cheek-right": "#F2A7A0", "muzzle": "#E3C097"
+      },
+      "penguin": {
+        "flipper-left": "#5B6B94", "flipper-right": "#5B6B94", "body": "#5B6B94", "belly": "#FBFBF7",
+        "foot-left": "#FF9F1C", "foot-right": "#FF9F1C", "head": "#5B6B94", "face": "#FBFBF7",
+        "cheek-left": "#FFB5C2", "cheek-right": "#FFB5C2", "beak": "#FF9F1C"
+      },
+      "dinosaur": {
+        "tail-spikes": "#FF9F1C", "tail": "#7BC96F", "head-spikes": "#FF9F1C", "arm-right": "#7BC96F",
+        "body": "#7BC96F", "belly": "#DDF2B5", "arm-left": "#7BC96F", "foot-left": "#7BC96F", "foot-right": "#7BC96F",
+        "head": "#7BC96F", "cheek-left": "#FFB5C2", "cheek-right": "#FFB5C2"
+      }
+    },
+    "accessory": {
+      "party-hat": { "cone": "#9B5DE5", "stripe": "#FFE14D", "pompom": "#FF8FC8" },
+      "crown": { "crown": "#FFD23F", "band": "#F4B400", "jewels": "#FF4D4D" },
+      "sunglasses": { "lens-left": "#3A3F58", "lens-right": "#3A3F58" },
+      "bow-tie": { "wing-left": "#FF4D4D", "wing-right": "#FF4D4D", "knot": "#C1121F" },
+      "balloon": { "balloon": "#FF4D4D" },
+      "ice-cream": { "cone": "#E0A060", "scoop-bottom": "#FF8FC8", "scoop-top": "#FFF1D6", "cherry": "#E63946" }
+    },
+    "background": {
+      "meadow": {
+        "sky": "#BDE7FF", "sun": "#FFE14D", "cloud-big": "#FFFFFF", "cloud-small": "#FFFFFF",
+        "hill-back": "#8FD16A", "hill-front": "#6CC04A", "butterfly-left": "#FF8FC8", "butterfly-right": "#FF8FC8",
+        "tree-trunk": "#A0673C", "tree-top": "#3FA34D",
+        "apple-1": "#FF4D4D", "apple-2": "#FF4D4D", "apple-3": "#FF4D4D", "apple-4": "#FF4D4D",
+        "grass": "#7ED957", "flower-1-petals": "#FF8FC8", "flower-1-middle": "#FFE14D", "tulip": "#FF6B6B",
+        "flower-3-petals": "#B388FF", "flower-3-middle": "#FFE14D"
+      },
+      "beach": {
+        "sky": "#BDE7FF", "sun": "#FFE14D", "cloud": "#FFFFFF", "sea": "#4FC3F7",
+        "sail-big": "#FFF8E7", "sail-small": "#FFD166", "boat": "#E76F51", "sand": "#F7DFA3",
+        "palm-trunk": "#B07D4F", "palm-leaf-1": "#3FA34D", "palm-leaf-2": "#3FA34D", "palm-leaf-3": "#3FA34D",
+        "palm-leaf-4": "#3FA34D", "palm-leaf-5": "#3FA34D", "coconut-1": "#8B5A2B", "coconut-2": "#8B5A2B",
+        "ball-left": "#FF4D4D", "ball-right": "#3A7BFF", "ball-middle": "#FFE14D", "shell": "#FFC9B9", "starfish": "#FF9F1C"
+      },
+      "space": {
+        "space": "#2C2A5A", "planet": "#FF9F80", "ring": "#FFD166", "moon": "#F2F0E6", "comet-tail": "#FFE8A3",
+        "comet": "#FFD166", "small-planet": "#7FD8FF", "rocket-flame": "#FF9F1C",
+        "rocket-fin-left": "#FF4D4D", "rocket-fin-right": "#FF4D4D", "rocket-base": "#B8C0CC", "rocket": "#E8EEF5",
+        "rocket-nose": "#FF4D4D", "rocket-window": "#7FD8FF",
+        "star-1": "#FFE14D", "star-2": "#FFE14D", "star-3": "#FFE14D", "star-4": "#FFE14D",
+        "ground": "#A9A2C8", "crater-1": "#8E86B5", "crater-2": "#8E86B5", "crater-3": "#8E86B5", "crater-4": "#8E86B5"
+      },
+      "underwater": {
+        "water": "#3FA7D6", "sky": "#BDE7FF", "seaweed-1": "#2DBE60", "seaweed-2": "#2DBE60", "seaweed-3": "#2DBE60",
+        "coral": "#FF7F7F", "sand": "#F7DFA3", "fish-big-fin": "#FF9F1C", "fish-big-tail": "#FF9F1C", "fish-big": "#FFD166",
+        "fish-small-tail": "#9B5DE5", "fish-small": "#C9A7FF", "jellyfish": "#FF8FC8",
+        "bubble-1": "#DDF4FF", "bubble-2": "#DDF4FF", "bubble-3": "#DDF4FF", "bubble-4": "#DDF4FF", "bubble-5": "#DDF4FF",
+        "shell": "#FFC9B9", "starfish": "#FF9F1C"
+      },
+      "snowy": {
+        "sky": "#CFE8FF", "cloud": "#FFFFFF", "mountain-right": "#9AA9C9", "mountain-right-snow": "#FFFFFF",
+        "mountain-left": "#8796B8", "mountain-left-snow": "#FFFFFF", "snow": "#F4F8FF",
+        "pine-back-trunk": "#8B5A2B", "pine-back": "#2E8B57", "pine-front-trunk": "#8B5A2B", "pine-front": "#3FA34D",
+        "snowman-bottom": "#FFFFFF", "snowman-middle": "#FFFFFF", "snowman-head": "#FFFFFF",
+        "snowman-hat": "#3A3F58", "snowman-nose": "#FF9F1C", "scarf": "#FF4D4D"
+      },
+      "farm": {
+        "sky": "#BDE7FF", "sun": "#FFE14D", "cloud": "#FFFFFF", "field-back": "#B5E07A", "field-left": "#FFD166",
+        "ground": "#8FD16A", "dirt-path": "#D9B48F", "barn": "#D64545", "barn-roof": "#8B3A3A", "barn-door": "#F4E3C1",
+        "barn-loft": "#F4E3C1", "fence-rail-top": "#E8C9A0", "fence-rail-low": "#E8C9A0",
+        "fence-post-1": "#C68B59", "fence-post-2": "#C68B59",
+        "hay-bale-top": "#F4D35E", "hay-bale-side": "#E9C46A", "hay-bale": "#F4D35E"
+      }
+    },
+    "prop": {
+      "ball": { "ball": "#3A7BFF", "stripe": "#FFE14D" },
+      "disc": { "rim": "#C1121F", "disc": "#FF4D4D", "ring": "#FFE14D" },
+      "kite": {
+        "panel-top-right": "#FF4D4D", "panel-top-left": "#FFE14D", "panel-bottom-left": "#FF4D4D", "panel-bottom-right": "#FFE14D",
+        "bow-1": "#3A7BFF", "bow-2": "#3A7BFF", "bow-3": "#9B5DE5", "bow-4": "#9B5DE5"
+      },
+      "cake": { "plate": "#DDE6F0", "cake": "#F7D08A", "frosting": "#FF8FC8", "candle": "#7FD8FF", "flame": "#FFB020" },
+      "present": { "box": "#9B5DE5", "ribbon": "#FFE14D", "lid": "#B388FF", "ribbon-top": "#FFE14D", "bow-left": "#FFD23F", "bow-right": "#FFD23F" },
+      "umbrella": { "panel-left": "#FF4D4D", "panel-middle": "#FFE14D", "panel-right": "#FF4D4D" },
+      "sled": { "seat": "#E63946", "front": "#C1121F" },
+      "rain-cloud": { "drop-1": "#4FC3F7", "drop-2": "#4FC3F7", "drop-3": "#4FC3F7", "drop-4": "#4FC3F7", "cloud": "#9AA9C9" },
+      "basket": { "apple-1": "#FF4D4D", "apple-2": "#FF4D4D", "apple-3": "#7BC96F", "basket": "#C68B59", "rim": "#A0673C" }
+    }
+  },
+  "yours": {
+    "cat": "Your cat is in the movie!",
+    "dog": "Your dog is in the movie!",
+    "bunny": "Your bunny is in the movie!",
+    "bear": "Your bear is in the movie!",
+    "penguin": "Your penguin is in the movie!",
+    "dinosaur": "Your dinosaur is in the movie!"
+  }
+}

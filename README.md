@@ -16,7 +16,39 @@ instruction is spoken aloud, everything is tap or drag, and mistakes just get a 
   reading), Big ★★ (7–9), Super ★★★ (10–12, actually tricky: square numbers, Fibonacci,
   analogies, homophones, sentence building). 146 puzzles; 10-round sessions with gold and
   silver stars.
-- **Story Movie** and **Builder**: shown as "coming soon".
+- **Games** (ages 4–12): a game picker. **Checkers** (American rules: forced jumps,
+  multi-jumps, kings) against four robots picked by size and stars (Sleepy ★, Playful ★★,
+  Clever ★★★, Brainy ★★★★), or **Play a friend** on one device. Legal moves glow, everything is
+  spoken, Undo and Hint are always there, and the game is saved after every move. The two easy
+  robots never finish a win (they offer a do-over); the harder ones may win, with a kind "Good
+  game!" card. **Chess** (full rules: castling, en passant, promotion with a 4-piece picker,
+  check, checkmate, automatic draws) against the same four robots or a friend, plus six piece
+  lessons (collect the stars on small boards) and twelve checkmate-in-one puzzles, with gold and
+  silver stars.
+- **Puzzle Box** (ages 4–12): puzzles in three sizes each (Little ★, Big ★★, Super ★★★).
+  **Jigsaw** of six pre-colored Coloring pictures or the child's **own painting** (6, 9 or 16
+  pieces; drag or tap; look-alike pieces fit either spot) and **Picture sudoku** (3×3, 4×4 and 6×6
+  grids of shapes, no reading; every grid has one answer and an "only one picture fits here"
+  hint), **Sliding tiles** (2×2, 3×3 and 4×4 boards of the same pictures, always solvable; the
+  hint shows the next good slide) and **Mazes** (4×4, 6×6 and 8×8; drag an animal along the
+  corridors or tap the next spot to reach a treat; bumping a wall twice lights the way).
+  Every puzzle is generated, so there is always a new one; an unfinished one is saved.
+- **Loop School** (ages 4–7): short math practice, all picture and voice, no reading and no
+  number pad. Two levels (Seed and Sprout) with 13 skills: counting, more or fewer, shapes,
+  patterns, adding and taking away, making ten, comparing numbers, the number line, tens and
+  ones. Every question is spoken; the child taps objects to count aloud and taps an answer card.
+  A miss gets a gentle retry, a second miss a hint that shows the way. First-try answers fill a
+  marble jar, step by step, with a sticker when it is full (no scores).
+- **Story Movie** (ages 4-12, no reading needed): six short animated movies with the Coloring
+  animals, one per Coloring background, each a small problem friends solve together. Emma
+  narrates and speaks for the characters; tap a character to make it hop and talk. Play / pause,
+  replay a scene, skip to the next. If the child painted an animal in Coloring, it shows up in
+  its own colors ("Your cat is in the movie!"). A star marks movies watched to the end.
+- **Story Maker** (ages 4-12, no reading needed): make your own movie. Pick a place and up to 3
+  animals (each with something to wear), then put big action cards in a strip: walk, jump, wave,
+  say (a menu of recorded lines), wait, repeat. Play it, or Step one card at a time; the running
+  card lights up. Up to 3 scenes per movie and 6 saved movies on the device; deleting one needs a
+  grown-up. Nothing is shared or sent anywhere.
 
 **Privacy:** no accounts, no ads, no analytics, and the app itself makes no network calls. A
 Content-Security-Policy blocks anything off-site. Progress is saved only in the device's
@@ -134,6 +166,13 @@ js/core/                         speech, sound, storage, drag & drop, parent gat
 js/modules/robot/                Robot Puzzles   (logic.js = the pure rules)
 js/modules/coloring/             Coloring        (scene.js = the pure SVG renderer)
 js/modules/machine/              Loop Machine    (tokens.js = picture/number/word tokens)
+js/modules/games/                Games           (checkers/ and chess/: rules.js + robot.js = the pure engines;
+                                                  chess/content.js = lesson and puzzle rules)
+data/games/chess.json            chess lessons and puzzles (checked by tools/validate-chess.mjs)
+js/modules/puzzles/              Puzzle Box      (cuts.js, sudoku.js, sliding.js, maze.js = the pure generators)
+data/puzzles/puzzles.json        Puzzle Box sizes and pictures (checked by tools/validate-puzzles.mjs)
+js/modules/school/               Loop School     (generators.js, engine.js, progress.js = the pure question engine)
+data/school/                     Loop School levels, pictures and math skills (checked by tools/validate-school.mjs)
 data/app.json                    which games appear on the home screen
 data/robot/levels.json           the 15 robot levels
 data/coloring/*.json             animals, accessories, backgrounds (line art as shape data)
@@ -155,8 +194,8 @@ check them with `node tools/validate.mjs --root <folder>`, and drop them in. The
 sanitize everything, so bad or malicious content can't inject markup. See
 `docs/CONTENT-FORMAT.md`.
 
-To add **Story Movie** or **Builder**, follow "Future modules" in `docs/ARCHITECTURE.md`. A
-draft story format already exists in `schemas/story.schema.json`.
+To add a new activity, follow "Future modules" in `docs/ARCHITECTURE.md`. To add a Story Movie
+story, see section 8 of `docs/CONTENT-FORMAT.md` (`story/1`).
 
 ## Voice
 
@@ -216,13 +255,19 @@ pack never mixes two voices.)
 | `npm start` | local server on port 8080 |
 | `npm run start:subpath` | same, under `/little-loops/` like GitHub Pages |
 | `npm run validate` | checks all content (including every spoken line), the registry, schemas and the offline cache list |
-| `npm run validate:levels` / `validate:art` / `validate:machine` | one content type in detail |
+| `npm run validate:levels` / `validate:art` / `validate:machine` / `validate:chess` / `validate:puzzles` / `validate:school` | one content type in detail |
 | `npm run precache` | regenerate `sw.js`; run after every edit (to see it locally) and before every deploy |
 | `npm run precache:check` | fail if `sw.js` is out of date |
 | `npm run icons` | re-render the PNG icons from `icons/icon.svg` |
 | `npm run voice` | record any new spoken lines in the voice pack set in `js/config.js` (Emma; see [Voice](#voice)) |
 | `npm run voice:check` | fail if any spoken line has no recording |
-| `npm test` | end-to-end smoke test in headless Chrome (all games, offline, sub-path, layouts) |
+| `npm run test:checkers` | checkers rules, robot, tap help and game flow tests (node, a few seconds) |
+| `npm run test:chess` | chess rules (perft), robot, game flow, lessons, puzzles and tap help tests (node, about 10 seconds) |
+| `npm run test:puzzles` | Puzzle Box generator tests: 1,000 sudoku grids and 1,000 mazes per size, sliding boards and their hints, jigsaw cuts, look-alike pieces, saves (node, a few seconds) |
+| `npm run test:school` | Loop School tests: every math generator over 2,000 seeds per step, the miss ladder, the marble jar, spoken lines (node, a few seconds) |
+| `npm run test:story` | Story Movie tests: the timeline runner with a fake clock (order, `with`, pause, skip, voice-off timing), props, default colors for every region, the validators, every shipped story played to its end, and that Coloring still renders exactly as before (node, a few seconds) |
+| `npm run test:maker` | Story Maker tests: the say-line file, new movies, strip edits and limits, repeats unrolled like Robot Puzzles, "together", the running card mapped back from the real runner, hundreds of random movies that stay valid story/1 through save and load, and repair of broken saves (node, a few seconds) |
+| `npm test` | end-to-end smoke test in headless Chrome (all games incl. Loop School visits and a Story Maker movie made, played and stepped by taps, offline, sub-path, layouts; about 20 minutes) |
 | `node tools/render-coloring.mjs --sheet combos` | preview coloring art (writes `coloring-combos.png` to your temp folder and prints the path; never write previews into this folder, or they get uploaded) |
 
 The tools need Node 22+ and Chrome or Edge (found automatically; set `CHROME_PATH`

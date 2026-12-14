@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Home tile: Loop School. A little chalkboard on an easel with counting beads, an apple on
+       top and a ten-frame. Original art for Little Loops. Transparent background (the tile color
+       shows through). -->
+  <ellipse cx="100" cy="190" rx="80" ry="6" fill="#2B2D42" opacity="0.18"/>
+  <g stroke="#2B2D42" stroke-linecap="round" stroke-linejoin="round">
+    <!-- easel legs -->
+    <path d="M58 150 L40 186 M142 150 L160 186 M100 150 V184" fill="none" stroke-width="7"/>
+    <!-- board -->
+    <rect x="22" y="44" width="156" height="110" rx="12" fill="#B5793C" stroke-width="6"/>
+    <rect x="34" y="56" width="132" height="86" rx="6" fill="#2E8B6B" stroke-width="4"/>
+    <!-- bead wires -->
+    <path d="M42 76 H158 M42 100 H158" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="3"/>
+    <g stroke-width="3.5">
+      <circle cx="52" cy="76" r="8" fill="#FF6B6B"/>
+      <circle cx="70" cy="76" r="8" fill="#FF6B6B"/>
+      <circle cx="88" cy="76" r="8" fill="#FF6B6B"/>
+      <circle cx="148" cy="76" r="8" fill="#FFD166"/>
+      <circle cx="52" cy="100" r="8" fill="#4CC9F0"/>
+      <circle cx="70" cy="100" r="8" fill="#4CC9F0"/>
+      <circle cx="130" cy="100" r="8" fill="#FFD166"/>
+      <circle cx="148" cy="100" r="8" fill="#FFD166"/>
+    </g>
+    <!-- a chalk loop -->
+    <path d="M50 126 C62 112 78 112 80 124 C82 136 64 136 70 124 C76 112 96 112 104 126" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+    <!-- ten-frame card -->
+    <rect x="118" y="114" width="40" height="20" rx="3" fill="#FFFFFF" stroke-width="3"/>
+    <path d="M126 114 V134 M134 114 V134 M142 114 V134 M150 114 V134 M118 124 H158" fill="none" stroke-width="1.6"/>
+    <circle cx="122" cy="119" r="2.6" fill="#FF6B6B" stroke-width="1"/>
+    <circle cx="130" cy="119" r="2.6" fill="#FF6B6B" stroke-width="1"/>
+    <circle cx="138" cy="119" r="2.6" fill="#FF6B6B" stroke-width="1"/>
+    <!-- apple on top -->
+    <path d="M100 18 C84 4 66 22 74 38 C80 50 92 46 100 42 C108 46 120 50 126 38 C134 22 116 4 100 18 Z" fill="#FF4D4D" stroke-width="5"/>
+    <path d="M100 18 Q102 8 108 4" fill="none" stroke-width="4"/>
+    <path d="M104 12 C112 2 124 6 124 10 C118 16 108 16 104 12 Z" fill="#3DDC97" stroke-width="3.5"/>
+    <path d="M82 22 Q80 28 82 32" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  </g>
+</svg>

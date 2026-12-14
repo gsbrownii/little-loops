@@ -1,0 +1,23 @@
+{
+  "schema": "school-pictures/1",
+  "items": [
+    { "id": "apple", "kind": "counter", "name": "apple", "plural": "apples", "token": "apple" },
+    { "id": "fish", "kind": "counter", "name": "fish", "plural": "fish", "token": "fish" },
+    { "id": "flower", "kind": "counter", "name": "flower", "plural": "flowers", "token": "flower" },
+    { "id": "balloon", "kind": "counter", "name": "balloon", "plural": "balloons", "token": "balloon" },
+    { "id": "cupcake", "kind": "counter", "name": "cupcake", "plural": "cupcakes", "token": "cupcake" },
+    { "id": "moon", "kind": "counter", "name": "moon", "plural": "moons", "token": "moon" },
+    { "id": "cloud", "kind": "counter", "name": "cloud", "plural": "clouds", "token": "cloud" },
+    { "id": "ladybug", "kind": "counter", "name": "ladybug", "plural": "ladybugs", "token": "ladybug" },
+    { "id": "circle", "kind": "shape", "name": "circle", "fact": "A circle is round. It has no corners!",
+      "shapes": [ { "type": "circle", "cx": 50, "cy": 50, "r": 38, "fill": "#3A7BFF" } ] },
+    { "id": "square", "kind": "shape", "name": "square", "fact": "A square has four sides, all the same size!",
+      "shapes": [ { "type": "rect", "x": 17, "y": 17, "width": 66, "height": 66, "rx": 3, "fill": "#FF4D4D" } ] },
+    { "id": "triangle", "kind": "shape", "name": "triangle", "fact": "A triangle has three sides and three corners!",
+      "shapes": [ { "type": "polygon", "points": [[50, 12], [90, 84], [10, 84]], "fill": "#2DBE60" } ] },
+    { "id": "rectangle", "kind": "shape", "name": "rectangle", "fact": "A rectangle has four sides. Two are long and two are short!",
+      "shapes": [ { "type": "rect", "x": 8, "y": 29, "width": 84, "height": 42, "rx": 3, "fill": "#FFD23F" } ] },
+    { "id": "hexagon", "kind": "shape", "name": "hexagon", "fact": "A hexagon has six sides!",
+      "shapes": [ { "type": "polygon", "points": [[50, 10], [84.6, 30], [84.6, 70], [50, 90], [15.4, 70], [15.4, 30]], "fill": "#9B5DE5" } ] }
+  ]
+}

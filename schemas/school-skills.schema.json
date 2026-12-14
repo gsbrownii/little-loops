@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:little-loops:schema:school-skills:1",
+  "title": "Little Loops - Loop School skills of one subject (school-skills/1)",
+  "description": "data/school/<subject>.json (v1: math.json): one subject's skills, in skill-map order. Every math skill is a GENERATOR (gen) plus settings for each difficulty step; questions are made by code from a seed (js/modules/school/generators.js), so there are no written questions and no new recordings per question. gen and its step keys: count (range = objects 1-20, choices, layout rows|frame|scatter; 'How many apples?'), more (range = objects per group 1-10, choices 2, ask more|fewer, minDiff; 'Which group has more?'), shapes (shapes = shape picture ids, choices, turn = turned and recolored cards; 'Which one is a triangle?'), pattern (units AB|AAB|ABB|ABC, choices 2-3; 'What comes next in the pattern?'), sequence (range of numbers shown 0-20, ask next|before|missing, choices; 'What number comes next?'), add (range = sums 2-20, addends 1 or more; 'How many in all?'), sub (range = starting numbers 2-20, zero = allow 'none left'; 'How many are left?'), maketen (range = filled ten-frame spots 1-9; 'How many more make ten?'), compare (range 0-20, choices 2 with ask bigger|smaller or 3-4 with biggest|smallest, spread = biggest minus smallest shown), numberline (to 10|20, range = targets, gap = units between the 3-4 tappable markers, mid = label the middle; 'Where does seven go?'), tens (range 10-20; ten-bars and ones). choices = answer cards, 2-4 (never a number pad). objects = counter pictures from data/school/pictures.json (count, more, pattern, add, sub). The number of steps must equal the jar steps in index.json. The youngest bands are picture-and-voice only: every instruction is spoken, numbers are shown as numerals plus objects, and every number stays within 0-20 (each is a recorded word). The validator (node tools/validate-school.mjs) proves every case of every step has enough plausible wrong answers, makes hundreds of questions per step and checks each has exactly one right answer among distinct choices, worked out again from the scene. Ids are save keys (school.s.<subject>.<id>): never rename or reuse. say = the skill's spoken intro (short, warm, US English, numbers as words, never scolding). standards = optional public standard codes for grown-ups (e.g. K.CC.B.5); never brand names.",
+  "type": "object",
+  "required": ["schema", "subject", "skills"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string", "description": "Optional editor hint (\"../../schemas/school-skills.schema.json\"). Ignored by the app." },
+    "schema": { "const": "school-skills/1", "description": "Format identifier and version. Must be exactly \"school-skills/1\"." },
+    "subject": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "The subject id in data/school/index.json whose file this is." },
+    "skills": { "type": "array", "minItems": 1, "maxItems": 60, "items": { "$ref": "#/$defs/skill" } }
+  },
+  "$defs": {
+    "range": { "type": "array", "prefixItems": [{ "type": "integer", "minimum": 0, "maximum": 20 }, { "type": "integer", "minimum": 0, "maximum": 20 }], "minItems": 2, "maxItems": 2, "description": "[min, max], both included." },
+    "skill": {
+      "type": "object",
+      "required": ["id", "band", "name", "say", "gen", "steps"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "maxLength": 24 },
+        "band": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "A band id from data/school/index.json." },
+        "name": { "type": "string", "minLength": 1, "maxLength": 30, "description": "Shown small for grown-ups." },
+        "standards": { "type": "array", "items": { "type": "string", "pattern": "^(K|[1-8])\\.[A-Z]{1,4}\\.[A-Z]\\.\\d{1,2}[a-z]?$" }, "description": "Optional public standard codes (shown to grown-ups only)." },
+        "say": { "type": "string", "minLength": 1, "maxLength": 110, "description": "Spoken intro." },
+        "gen": { "enum": ["count", "more", "shapes", "pattern", "sequence", "add", "sub", "maketen", "compare", "numberline", "tens"] },
+        "objects": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }, "description": "Counter picture ids (count, more, pattern, add, sub only)." },
+        "steps": { "type": "array", "minItems": 1, "maxItems": 3, "items": { "$ref": "#/$defs/step" }, "description": "One settings object per jar step, easiest first." }
+      }
+    },
+    "step": {
+      "type": "object",
+      "required": ["choices"],
+      "additionalProperties": false,
+      "description": "Generator settings; which keys a gen allows is checked by the validator.",
+      "properties": {
+        "choices": { "type": "integer", "minimum": 2, "maximum": 4, "description": "Answer cards (2-4)." },
+        "range": { "$ref": "#/$defs/range" },
+        "layout": { "enum": ["rows", "frame", "scatter"] },
+        "ask": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["more", "fewer", "next", "before", "missing", "bigger", "smaller", "biggest", "smallest"] } },
+        "minDiff": { "type": "integer", "minimum": 1, "maximum": 9 },
+        "shapes": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" } },
+        "turn": { "type": "boolean" },
+        "units": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["AB", "AAB", "ABB", "ABC"] } },
+        "zero": { "type": "boolean" },
+        "spread": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "to": { "enum": [10, 20] },
+        "gap": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "mid": { "type": "boolean" }
+      }
+    }
+  }
+}

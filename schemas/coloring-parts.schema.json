@@ -17,8 +17,8 @@
     },
     "kind": {
       "type": "string",
-      "enum": ["animal", "accessory", "background"],
-      "description": "What every item in this file is. Must match the file: animals.json -> \"animal\", accessories.json -> \"accessory\", backgrounds.json -> \"background\"."
+      "enum": ["animal", "accessory", "background", "prop"],
+      "description": "What every item in this file is. Must match the file: animals.json -> \"animal\", accessories.json -> \"accessory\", backgrounds.json -> \"background\"; \"prop\" only in data/stories/props.json (Story Movie's props, not used by Coloring)."
     },
     "placement": {
       "$ref": "#/$defs/placement"
@@ -46,6 +46,13 @@
       "if": { "properties": { "kind": { "const": "background" } }, "required": ["kind"] },
       "then": {
         "properties": { "items": { "items": { "$ref": "#/$defs/background" } } },
+        "not": { "required": ["placement"] }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "prop" } }, "required": ["kind"] },
+      "then": {
+        "properties": { "items": { "items": { "$ref": "#/$defs/prop" } } },
         "not": { "required": ["placement"] }
       }
     }
@@ -311,7 +318,34 @@
         "name": { "$ref": "#/$defs/name" },
         "say": { "$ref": "#/$defs/say" },
         "anchors": { "$ref": "#/$defs/anchors" },
+        "arm": { "$ref": "#/$defs/arm" },
         "shapes": { "$ref": "#/$defs/shapes" }
+      }
+    },
+    "arm": {
+      "type": "object",
+      "required": ["shapes", "pivot"],
+      "additionalProperties": false,
+      "description": "Optional (recommended): the raised right-hand paw as a rig, so Story Movie can wave it. Coloring ignores it. `shapes` names every shape of the arm by its `id`: the arm region (e.g. \"arm-right\") plus any detail lines drawn on it (give those lines ids too, e.g. \"arm-right-line-1\"); they must come one after another in `shapes` (one run in draw order). `pivot` is the shoulder in animal-box coordinates, the point the arm turns around (usually hidden behind the body). A hand accessory turns with it. Without `arm`, Story Movie tilts the whole animal instead.",
+      "properties": {
+        "shapes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/id" },
+          "description": "Ids of the arm's shapes (the region first is customary). Ids never change once published (region ids are saved-colour keys)."
+        },
+        "pivot": {
+          "type": "object",
+          "required": ["x", "y"],
+          "additionalProperties": false,
+          "description": "The shoulder: the point the arm turns around, animal-box coordinates.",
+          "properties": {
+            "x": { "type": "number", "minimum": 0, "maximum": 300 },
+            "y": { "type": "number", "minimum": 0, "maximum": 300 }
+          }
+        }
       }
     },
     "accessory": {
@@ -333,6 +367,18 @@
       "required": ["id", "name", "shapes"],
       "additionalProperties": false,
       "description": "A place, drawn directly in the 600 x 600 scene (y down). Start with a full-size backdrop region (e.g. rect 0,0,600,600 \"sky\") so the whole picture is colorable, then big ground/water shapes, then a few chunky details near the edges and top. The animal covers the stage box (x 120..480, y 210..570 with the shipped placement): keep that area simple (open ground), because background regions hidden behind the animal cannot be tapped. Shapes may extend past the scene edge (they are clipped) but details and small regions should stay inside.",
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" },
+        "say": { "$ref": "#/$defs/say" },
+        "shapes": { "$ref": "#/$defs/shapes" }
+      }
+    },
+    "prop": {
+      "type": "object",
+      "required": ["id", "name", "shapes"],
+      "additionalProperties": false,
+      "description": "A Story Movie prop (data/stories/props.json only; Coloring never shows props): a simple object a story can place, move, bounce and pop in or out, e.g. a ball, a kite, a cake, a present. Drawn around (0, 0) = the point it rests on (its bottom-center), in scene units at size 1: x about -150..150, y about -300..0 (y grows down, so the drawing goes UP from 0). Typical sizes: a ball about 64 across, a cake about 140 wide, an umbrella about 240 tall. Same style rules as all Coloring art (chunky regions, no text); its region colors live in data/stories/colors.json (colors.prop). `say` is spoken when a child taps it in a movie.",
       "properties": {
         "id": { "$ref": "#/$defs/id" },
         "name": { "$ref": "#/$defs/name" },

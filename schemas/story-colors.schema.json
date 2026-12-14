@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:little-loops:schema:story-colors:1",
+  "title": "Little Loops - Story Movie default colors (story-colors/1)",
+  "description": "The colors Story Movie paints the Coloring line art with (the Coloring files themselves are white line art), plus the line Emma says when the child's own saved Coloring animal is in a movie. One file: data/stories/colors.json. `colors` maps part kind -> part id -> region id -> \"#RRGGBB\", using the same part ids (data/coloring/*.json) and region ids (each region shape's `id`, or its index in `shapes` when it has none) as Coloring's saved pictures. EVERY region of every Coloring animal, accessory and background, and of every Story Movie prop (data/stories/props.json, under `colors.prop`), must have a color, and every color must name a real part and region (node tools/validate.mjs reports both as errors; a region left out is drawn in a pale neutral at runtime). Pick friendly, bright, natural colors (an orange cat, a brown bear, a blue sky) with enough contrast against the dark outlines. `yours` holds one fixed spoken line per Coloring animal, e.g. \"Your cat is in the movie!\", said when the child's saved painting shows that animal and a story uses it (that character then wears the child's colors).",
+  "type": "object",
+  "required": ["schema", "colors", "yours"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional editor hint pointing at this schema file (\"../../schemas/story-colors.schema.json\"). Ignored by the app."
+    },
+    "schema": {
+      "const": "story-colors/1",
+      "description": "Format identifier. Must be exactly \"story-colors/1\"."
+    },
+    "colors": {
+      "type": "object",
+      "required": ["animal", "accessory", "background"],
+      "additionalProperties": false,
+      "description": "Default colors by Coloring part kind.",
+      "properties": {
+        "animal": { "$ref": "#/$defs/parts", "description": "Animal id (data/coloring/animals.json) -> its region colors." },
+        "accessory": { "$ref": "#/$defs/parts", "description": "Accessory id (data/coloring/accessories.json) -> its region colors." },
+        "background": { "$ref": "#/$defs/parts", "description": "Background id (data/coloring/backgrounds.json) -> its region colors." },
+        "prop": { "$ref": "#/$defs/parts", "description": "Story prop id (data/stories/props.json) -> its region colors. Every region of every prop needs one too." }
+      }
+    },
+    "yours": {
+      "type": "object",
+      "description": "Coloring animal id -> the line said when the child's own painted animal is in the movie. One per animal.",
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/spoken" }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "maxLength": 40,
+      "description": "Lowercase letters, digits and dashes."
+    },
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$",
+      "description": "A color as \"#RRGGBB\"."
+    },
+    "spoken": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "pattern": "^[^<>{}]*[^<>{}\\s][^<>{}]*$",
+      "description": "One short, warm spoken sentence in US English (max 110 characters, 15 words or fewer; no symbols, emoji or markup)."
+    },
+    "parts": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "description": "Region id -> color.",
+        "propertyNames": { "$ref": "#/$defs/id" },
+        "additionalProperties": { "$ref": "#/$defs/hex" }
+      }
+    }
+  }
+}

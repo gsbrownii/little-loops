@@ -84,7 +84,7 @@ const POSITIVE = new Set(['r', 'width', 'height']); // ellipse rx/ry handled per
 export const KINDS_FOR_TYPE = { line: ['line', 'ink'], polyline: ['line', 'ink'] };
 const TOP_KEYS = { animal: ['$schema', 'schema', 'kind', 'placement', 'items'], accessory: ['$schema', 'schema', 'kind', 'items'], background: ['$schema', 'schema', 'kind', 'items'] };
 const ITEM_KEYS = {
-  animal: ['id', 'name', 'say', 'anchors', 'shapes'],
+  animal: ['id', 'name', 'say', 'anchors', 'arm', 'shapes'],
   accessory: ['id', 'name', 'say', 'anchor', 'viewBox', 'shapes'],
   background: ['id', 'name', 'say', 'shapes'],
 };
@@ -456,6 +456,35 @@ function checkKeys(obj, allowed, where, err) {
   for (const k of Object.keys(obj)) if (!allowed.includes(k)) err(`${where}: unknown key "${k}" (allowed: ${allowed.join(', ')})`);
 }
 
+/**
+ * An animal's optional `arm` rig (Story Movie waves it; Coloring ignores it): the named shapes
+ * exist, are one run in draw order (the renderer wraps them in one group), include a region, and
+ * the shoulder pivot is inside the animal box. Missing = warning (Story Movie tilts the body instead).
+ */
+function checkArm(item, where, err, warn) {
+  const arm = item.arm;
+  if (arm === undefined) { warn(`${where}: no "arm" rig; Story Movie will tilt the whole animal instead of waving its paw`); return; }
+  if (!isObj(arm)) { err(`${where}: "arm" must be { "shapes": [ids], "pivot": { "x", "y" } }`); return; }
+  checkKeys(arm, ['shapes', 'pivot'], `${where} arm`, err);
+  const shapes = Array.isArray(item.shapes) ? item.shapes : [];
+  if (!Array.isArray(arm.shapes) || !arm.shapes.length) err(`${where}: arm.shapes must be a non-empty array of shape ids`);
+  else {
+    const idx = arm.shapes.map((id) => shapes.findIndex((s) => isObj(s) && s.id === id));
+    arm.shapes.forEach((id, k) => { if (idx[k] < 0) err(`${where}: arm.shapes names "${id}", but no shape of ${item.id} has that id`); });
+    if (new Set(arm.shapes).size !== arm.shapes.length) err(`${where}: arm.shapes lists an id twice`);
+    else if (idx.every((i) => i >= 0)) {
+      if (Math.max(...idx) - Math.min(...idx) + 1 !== idx.length) err(`${where}: the arm's shapes must come one after another in "shapes" (draw order), so they can turn as one group; found at ${idx.join(', ')}`);
+      if (!idx.some((i) => shapes[i].kind === 'region')) err(`${where}: arm.shapes must include the arm's region`);
+    }
+  }
+  const p = arm.pivot;
+  if (!isObj(p) || !fin(p.x) || !fin(p.y)) err(`${where}: arm.pivot must be { "x": number, "y": number }`);
+  else {
+    checkKeys(p, ['x', 'y'], `${where} arm.pivot`, err);
+    if (p.x < 0 || p.y < 0 || p.x > ANIMAL_BOX.width || p.y > ANIMAL_BOX.height) err(`${where}: arm.pivot (${p.x},${p.y}) is outside the ${ANIMAL_BOX.width}x${ANIMAL_BOX.height} animal box`);
+  }
+}
+
 function checkText(v, key, where, err, warn, required) {
   if (v === undefined) {
     if (required) err(`${where}: missing "${key}"`);
@@ -703,6 +732,7 @@ export function validateArt(docs = {}, { names = {} } = {}) {
           if (fin(an.rotate) && Math.abs(an.rotate) > 180) err(`${where}: anchor "${a}" rotate must be between -180 and 180 degrees`);
         }
       }
+      if (kind === 'animal') checkArm(item, where, err, warn);
       if (kind === 'accessory') {
         if (item.viewBox !== undefined) {
           const vb = item.viewBox;
@@ -769,6 +799,77 @@ export function validateArt(docs = {}, { names = {} } = {}) {
     }
   }
   return { errors, warnings, rows, files, combos };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Story Movie props (data/stories/props.json: coloring-parts/1 with kind "prop")
+
+/** A prop is drawn around (0,0) = its bottom-center, in scene units at size 1: this box. */
+export const PROP_BOX = [-150, -300, 150, 0];
+
+/**
+ * Validate the Story Movie props file: the same shape rules as Coloring art (validatePart,
+ * checkShape), plus the prop box (warning when a drawing leaves it) and narrow regions at size 1.
+ * @returns {{ errors: string[], warnings: string[], rows: object[] }}
+ */
+export function validateProps(doc, { file = 'props.json' } = {}) {
+  const errors = [];
+  const warnings = [];
+  const rows = [];
+  const err = (m) => errors.push(m);
+  const warn = (m) => warnings.push(m);
+  if (!isObj(doc)) return { errors: [`${file}: must be a JSON object { "schema", "kind", "items" }`], warnings, rows };
+  checkKeys(doc, ['$schema', 'schema', 'kind', 'items'], file, err);
+  if (doc.schema !== FORMAT) err(`${file}: "schema" must be "${FORMAT}", got ${JSON.stringify(doc.schema)}`);
+  if (doc.kind !== 'prop') err(`${file}: "kind" must be "prop" for this file, got ${JSON.stringify(doc.kind)}`);
+  if (!Array.isArray(doc.items) || !doc.items.length) { err(`${file}: "items" must be a non-empty array`); return { errors, warnings, rows }; }
+  if (doc.items.length > LIMITS.itemsMax) err(`${file}: ${doc.items.length} items; max ${LIMITS.itemsMax}`);
+  const seen = new Map();
+  doc.items.forEach((item, idx) => {
+    const id = isObj(item) && typeof item.id === 'string' ? item.id : `items[${idx}]`;
+    const where = `${file} ${id}`;
+    const before = errors.length;
+    for (const e of safeValidatePart(item, 'prop')) err(`${file}: ${e}`);
+    if (!isObj(item)) return;
+    checkKeys(item, ['id', 'name', 'say', 'shapes'], where, err);
+    if (typeof item.id === 'string') {
+      if (seen.has(item.id)) err(`${where}: duplicate id (also items[${seen.get(item.id)}])`);
+      else seen.set(item.id, idx);
+    }
+    if (item.name !== undefined) checkText(item.name, 'name', where, err, warn, false);
+    if (item.say === undefined) warn(`${where}: no "say"; a tap on it in a movie will just say "${item.name}!"`);
+    else checkText(item.say, 'say', where, err, warn, false);
+    const shapes = Array.isArray(item.shapes) ? item.shapes : [];
+    if (shapes.length > LIMITS.shapesMax) err(`${where}: ${shapes.length} shapes; max ${LIMITS.shapesMax}`);
+    const row = { file, kind: 'prop', id, anchor: '', shapes: shapes.length, regions: 0, lines: 0, inks: 0, whites: 0, bbox: null };
+    rows.push(row);
+    const keys = new Map();
+    const narrow = [];
+    shapes.forEach((s, i) => {
+      const label = shapeLabel(file, id, s, i);
+      const info = checkShape(s, i, label, err, warn);
+      if (info.kind === 'region') row.regions++;
+      else if (info.kind === 'line') row.lines++;
+      else if (info.kind === 'ink') row.inks++;
+      else if (info.kind === 'white') row.whites++;
+      if (info.key !== null) {
+        if (keys.has(info.key)) err(`${label}: region key "${info.key}" is used twice in ${id}`);
+        else keys.set(info.key, i);
+        if (isObj(s) && s.id === undefined) warn(`${label}: region has no "id"; its color in colors.json is keyed by position`);
+        if (info.bbox && Math.min(info.bbox[2] - info.bbox[0], info.bbox[3] - info.bbox[1]) < LIMITS.minRegion) narrow.push(`${typeof s.id === 'string' ? s.id : `shape ${i}`} ${r1(info.bbox[2] - info.bbox[0])}x${r1(info.bbox[3] - info.bbox[1])}`);
+      }
+      if (info.bbox) row.bbox = union(row.bbox, info.bbox);
+    });
+    if (narrow.length) warn(`${where}: ${narrow.length} region(s) narrower than ${LIMITS.minRegion} units at size 1: ${narrow.join(', ')}`);
+    if (row.bbox) {
+      const [x0, y0, x1, y1] = PROP_BOX;
+      if (row.bbox[0] < x0 - LIMITS.tolerance || row.bbox[1] < y0 - LIMITS.tolerance || row.bbox[2] > x1 + LIMITS.tolerance || row.bbox[3] > y1 + LIMITS.tolerance) {
+        warn(`${where}: drawing (${fmtBox(row.bbox)}) leaves the prop box ${x0},${y0} .. ${x1},${y1}; draw props around (0,0) = their bottom-center, going up`);
+      }
+    }
+    row.ok = errors.length === before;
+  });
+  return { errors, warnings, rows };
 }
 
 // ---------------------------------------------------------------------------------------------

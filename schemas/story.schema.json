@@ -1,9 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:little-loops:schema:story-draft:1",
-  "$comment": "DRAFT - NOT USED BY THE APP YET. The Story Movie module does not exist; this format is a proposal so content tools can be designed early. Expect changes before the module ships; when it does, the format id becomes \"story/1\".",
-  "title": "Little Loops - Story Movie stories (DRAFT, story-draft/1)",
-  "description": "DRAFT format for the future Story Movie activity of Little Loops (ages 4-7, no reading required). A story is a short animated movie made of scenes. Each scene shows one Coloring background (by id, from data/coloring/backgrounds.json) with up to 3 characters - each a Coloring animal (by id, from data/coloring/animals.json) optionally wearing a Coloring accessory (by id, from data/coloring/accessories.json) - and plays: first the spoken `narration`, then the `timeline` of simple actions one after another (enter, move-to, jump, wave, say, wait). Everything a child must understand is spoken; on-screen text is optional. Proposed location: data/stories/stories.json (one file holding all stories, like the other content files, because a static web host cannot list a folder). COORDINATES: scene 600 x 600, origin top-left, y grows DOWN (same as Coloring backgrounds). A character's (x, y) is where its FEET touch the ground = the bottom-center of its 300 x 300 animal box; `size` scales that box (1 = 300 units tall; the Coloring picture uses 1.2 = 360 units; 0.5-0.7 suits 2-3 characters). The Coloring picture's placement equals {\"x\": 300, \"y\": 570, \"size\": 1.2}. Ground lines: keep y between ~480 and ~580 so characters stand on the background's ground. `node tools/validate.mjs` checks story files against this schema plus cross-references (ids exist, `who` names a character in the scene, enter comes first, characters stay inside the scene). Any JSON file under data/stories/ is checked as this format, so its \"schema\" must be exactly \"story-draft/1\".",
+  "$id": "urn:little-loops:schema:story:1",
+  "title": "Little Loops - Story Movie stories (story/1)",
+  "description": "Format of the Story Movie activity of Little Loops (ages 4-12; watching needs no reading). A story is a short animated movie made of scenes. Each scene shows one Coloring background (by id, from data/coloring/backgrounds.json) with up to 3 characters - each a Coloring animal (by id, from data/coloring/animals.json) optionally wearing a Coloring accessory (by id, from data/coloring/accessories.json) - plus up to 4 props (a ball, a kite, a cake ... from data/stories/props.json, so a plot can show its small problem), and plays: first the spoken `narration`, then the `timeline` of simple actions one after another (enter, move-to, jump, wave, say, wait; appear and disappear for props); an action marked \"with\": \"previous\" starts together with the action before it. Everything a child must understand is spoken; on-screen text is optional. Location: data/stories/stories.json (one file holding all stories, like the other content files, because a static web host cannot list a folder). Characters are painted with the default colors of data/stories/colors.json (format story-colors/1). COORDINATES: scene 600 x 600, origin top-left, y grows DOWN (same as Coloring backgrounds). A character's (x, y) is where its FEET touch the ground = the bottom-center of its 300 x 300 animal box; `size` scales that box (1 = 300 units tall; the Coloring picture uses 1.2 = 360 units; 0.5-0.7 suits 2-3 characters). The Coloring picture's placement equals {\"x\": 300, \"y\": 570, \"size\": 1.2}. Ground lines: keep y between ~480 and ~580 so characters stand on the background's ground. `node tools/validate.mjs` checks story files against this schema plus cross-references (ids exist, `who` names a character or prop in the scene and the action suits it, enter comes first, `with` rules, characters, props and move-to targets stay inside the scene, a character id means the same animal in every scene, 3-5 scenes, running time about 30-90 seconds). Every JSON file under data/stories/ except colors.json and props.json is checked as this format, so its \"schema\" must be exactly \"story/1\". Story Maker (planned) will save children's movies in this same format.",
   "type": "object",
   "required": ["schema", "stories"],
   "additionalProperties": false,
@@ -13,8 +12,8 @@
       "description": "Optional editor hint pointing at this schema file (e.g. \"../../schemas/story.schema.json\"). Ignored by the app."
     },
     "schema": {
-      "const": "story-draft/1",
-      "description": "Format identifier. Must be exactly \"story-draft/1\" while this format is a draft."
+      "const": "story/1",
+      "description": "Format identifier. Must be exactly \"story/1\"."
     },
     "stories": {
       "type": "array",
@@ -44,11 +43,16 @@
       "maximum": 5,
       "description": "A duration in seconds."
     },
+    "with": {
+      "type": "string",
+      "enum": ["previous"],
+      "description": "\"previous\" = start this action at the same time as the action before it (two friends walking together, one jumps while another waves). The group lasts as long as its slowest action. Not allowed on a scene's first action, and at most one say per group (two characters never talk at once)."
+    },
     "story": {
       "type": "object",
       "required": ["id", "title", "say", "scenes"],
       "additionalProperties": false,
-      "description": "One short movie: 1-8 scenes, ideally 3-5, about 30-90 seconds in total, with a simple beginning, a small problem or surprise, and a happy ending. Friendly, never scary; no copyrighted characters; characters can have simple invented names.",
+      "description": "One short movie: 1-8 scenes, ideally 3-5, about 30-90 seconds in total (the validator estimates it), with a simple beginning, a small problem or surprise, and a happy ending. Friendly, never scary; no copyrighted characters; characters can have simple invented names.",
       "properties": {
         "id": { "$ref": "#/$defs/id", "description": "Stable story id (also the save key for 'watched' progress); never rename once published." },
         "title": { "type": "string", "minLength": 1, "maxLength": 40, "description": "Name for grown-ups and screen readers, e.g. \"The Picnic\"." },
@@ -75,6 +79,12 @@
           "description": "0-3 characters on stage. Character ids must be unique within the scene. Characters with an `enter` action start off-stage; all others are visible from the start.",
           "items": { "$ref": "#/$defs/character" }
         },
+        "props": {
+          "type": "array",
+          "maxItems": 4,
+          "description": "Optional 0-4 props (things, not characters): a ball, a kite, a cake ... from data/stories/props.json. Their ids share one namespace with the character ids of the scene (all unique). Drawn in front of the characters unless `behind`. Timeline actions move-to, jump, appear and disappear work on props; enter, wave and say do not.",
+          "items": { "$ref": "#/$defs/propPlacement" }
+        },
         "narration": {
           "type": "array",
           "minItems": 1,
@@ -85,7 +95,7 @@
         "timeline": {
           "type": "array",
           "maxItems": 12,
-          "description": "Actions played one after another (each waits for the previous one to finish). May be empty for a narration-only scene.",
+          "description": "Actions played one after another (each waits for the previous one to finish), except that an action with \"with\": \"previous\" starts together with the one before it. May be empty for a narration-only scene.",
           "items": { "$ref": "#/$defs/action" }
         }
       }
@@ -95,25 +105,40 @@
       "required": ["id", "animal", "x", "y"],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id", "description": "Handle used by timeline actions (`who`), unique in the scene, e.g. \"kit\". Reuse the same id for the same character across scenes." },
+        "id": { "$ref": "#/$defs/id", "description": "Handle used by timeline actions (`who`), unique in the scene, e.g. \"kit\". Reuse the same id for the same character across scenes (it must be the same animal)." },
         "animal": { "$ref": "#/$defs/id", "description": "Id of a Coloring animal (data/coloring/animals.json), e.g. \"cat\", \"dog\", \"bunny\", \"bear\", \"penguin\", \"dinosaur\"." },
         "accessory": { "$ref": "#/$defs/id", "description": "Optional id of a Coloring accessory it wears or holds (data/coloring/accessories.json), e.g. \"party-hat\", \"crown\", \"sunglasses\", \"bow-tie\", \"balloon\", \"ice-cream\"." },
         "x": { "type": "number", "minimum": 0, "maximum": 600, "description": "Scene x of the character's feet (center of the bottom of its animal box). Keep the whole box (300 * size wide) inside 0..600." },
         "y": { "type": "number", "minimum": 0, "maximum": 600, "description": "Scene y of the character's feet (bottom of its animal box), usually 480-580 so it stands on the ground." },
         "size": { "type": "number", "minimum": 0.3, "maximum": 1.2, "default": 0.6, "description": "Scale of the 300 x 300 animal box: 1 = 300 units tall, 0.6 = 180 units; the Coloring picture uses 1.2 (360 units). Use 0.5-0.7 for two or three characters." },
-        "facing": { "type": "string", "enum": ["left", "right"], "default": "right", "description": "\"right\" = as drawn in the Coloring art; \"left\" = mirrored. move-to and enter turn the character toward where it walks." }
+        "facing": { "type": "string", "enum": ["left", "right"], "default": "right", "description": "\"right\" = as drawn in the Coloring art; \"left\" = mirrored. move-to and enter turn the character toward where it walks; after an enter it turns back to this facing." }
+      }
+    },
+    "propPlacement": {
+      "type": "object",
+      "required": ["id", "prop", "x", "y"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id", "description": "Handle used by timeline actions (`who`), unique in the scene among characters and props, e.g. \"ball\"." },
+        "prop": { "$ref": "#/$defs/id", "description": "Id of a prop in data/stories/props.json: \"ball\", \"kite\", \"cake\", \"present\", \"umbrella\", \"sled\", \"rain-cloud\", \"basket\"." },
+        "x": { "type": "number", "minimum": 0, "maximum": 600, "description": "Scene x of the prop's bottom-center (the point it rests on)." },
+        "y": { "type": "number", "minimum": 0, "maximum": 600, "description": "Scene y of the prop's bottom-center: about 560 on the ground, smaller (higher) for things in the air or in a tree." },
+        "size": { "type": "number", "minimum": 0.3, "maximum": 2, "default": 1, "description": "Scale (1 = as drawn; props are drawn in scene units)." },
+        "hidden": { "type": "boolean", "default": false, "description": "true = not there when the scene opens; an `appear` action pops it in." },
+        "behind": { "type": "boolean", "default": false, "description": "true = drawn behind the characters (default: in front of them)." }
       }
     },
     "action": {
       "type": "object",
       "required": ["action"],
-      "description": "One timeline step, selected by `action`. `who` must be the id of a character in the same scene.",
+      "description": "One timeline step, selected by `action`. `who` must be the id of a character (or, for move-to, jump, appear and disappear, a prop) in the same scene.",
       "properties": {
         "action": {
           "type": "string",
-          "enum": ["enter", "move-to", "jump", "wave", "say", "wait"],
-          "description": "enter = walk in from off-stage to the character's x, y; move-to = walk to a new spot; jump = hop in place; wave = wave the raised paw; say = the character speaks a line (text-to-speech, with a little bounce and a speech-bubble icon); wait = pause."
-        }
+          "enum": ["enter", "move-to", "jump", "wave", "say", "wait", "appear", "disappear"],
+          "description": "enter = walk in from off-stage to the character's x, y; move-to = walk (a prop: glide) to a new spot; jump = hop in place; wave = wave the raised paw; say = the character speaks a line (with a little bounce and a speech bubble); wait = pause; appear / disappear = a prop pops in / out."
+        },
+        "with": { "$ref": "#/$defs/with" }
       },
       "allOf": [
         { "if": { "properties": { "action": { "const": "enter" } }, "required": ["action"] }, "then": { "$ref": "#/$defs/enterAction" } },
@@ -121,8 +146,21 @@
         { "if": { "properties": { "action": { "const": "jump" } }, "required": ["action"] }, "then": { "$ref": "#/$defs/jumpAction" } },
         { "if": { "properties": { "action": { "const": "wave" } }, "required": ["action"] }, "then": { "$ref": "#/$defs/waveAction" } },
         { "if": { "properties": { "action": { "const": "say" } }, "required": ["action"] }, "then": { "$ref": "#/$defs/sayAction" } },
-        { "if": { "properties": { "action": { "const": "wait" } }, "required": ["action"] }, "then": { "$ref": "#/$defs/waitAction" } }
+        { "if": { "properties": { "action": { "const": "wait" } }, "required": ["action"] }, "then": { "$ref": "#/$defs/waitAction" } },
+        { "if": { "properties": { "action": { "const": "appear" } }, "required": ["action"] }, "then": { "$ref": "#/$defs/popAction" } },
+        { "if": { "properties": { "action": { "const": "disappear" } }, "required": ["action"] }, "then": { "$ref": "#/$defs/popAction" } }
       ]
+    },
+    "popAction": {
+      "type": "object",
+      "required": ["action", "who"],
+      "additionalProperties": false,
+      "description": "A prop pops in (appear; give it \"hidden\": true so it is not there at first) or pops out (disappear). Props only.",
+      "properties": {
+        "action": { "type": "string", "enum": ["appear", "disappear"] },
+        "who": { "$ref": "#/$defs/id", "description": "Id of a prop in this scene." },
+        "with": { "$ref": "#/$defs/with" }
+      }
     },
     "enterAction": {
       "type": "object",
@@ -133,53 +171,58 @@
         "action": { "const": "enter" },
         "who": { "$ref": "#/$defs/id" },
         "from": { "type": "string", "enum": ["left", "right"], "description": "Side it walks in from. Default: the side nearer to its x." },
-        "duration": { "$ref": "#/$defs/seconds", "default": 1.5, "description": "Walking time in seconds (default 1.5)." }
+        "duration": { "$ref": "#/$defs/seconds", "default": 1.5, "description": "Walking time in seconds (default 1.5)." },
+        "with": { "$ref": "#/$defs/with" }
       }
     },
     "moveAction": {
       "type": "object",
       "required": ["action", "who", "x"],
       "additionalProperties": false,
-      "description": "The character walks (turning to face the way it goes) to a new spot and stays there.",
+      "description": "The character walks (turning to face the way it goes) to a new spot and stays there; a prop glides there (a ball rolling, a kite flying, a sled sliding).",
       "properties": {
         "action": { "const": "move-to" },
-        "who": { "$ref": "#/$defs/id" },
+        "who": { "$ref": "#/$defs/id", "description": "A character or a prop of this scene." },
         "x": { "type": "number", "minimum": 0, "maximum": 600, "description": "Target feet x in the scene." },
         "y": { "type": "number", "minimum": 0, "maximum": 600, "description": "Target feet y; default: stay on the same ground line." },
-        "duration": { "$ref": "#/$defs/seconds", "default": 1.5, "description": "Walking time in seconds (default 1.5)." }
+        "duration": { "$ref": "#/$defs/seconds", "default": 1.5, "description": "Walking time in seconds (default 1.5)." },
+        "with": { "$ref": "#/$defs/with" }
       }
     },
     "jumpAction": {
       "type": "object",
       "required": ["action", "who"],
       "additionalProperties": false,
-      "description": "Happy hop(s) in place.",
+      "description": "Happy hop(s) in place (a prop bounces).",
       "properties": {
         "action": { "const": "jump" },
-        "who": { "$ref": "#/$defs/id" },
-        "times": { "type": "integer", "minimum": 1, "maximum": 3, "default": 1, "description": "Number of hops (1-3)." }
+        "who": { "$ref": "#/$defs/id", "description": "A character or a prop of this scene." },
+        "times": { "type": "integer", "minimum": 1, "maximum": 3, "default": 1, "description": "Number of hops (1-3)." },
+        "with": { "$ref": "#/$defs/with" }
       }
     },
     "waveAction": {
       "type": "object",
       "required": ["action", "who"],
       "additionalProperties": false,
-      "description": "Waves hello or goodbye with the raised paw (at the animal's hand anchor).",
+      "description": "Waves hello or goodbye with the raised paw (the animal's `arm` rig; a hand accessory moves with it).",
       "properties": {
         "action": { "const": "wave" },
         "who": { "$ref": "#/$defs/id" },
-        "times": { "type": "integer", "minimum": 1, "maximum": 3, "default": 2, "description": "Number of waves (1-3)." }
+        "times": { "type": "integer", "minimum": 1, "maximum": 3, "default": 2, "description": "Number of waves (1-3)." },
+        "with": { "$ref": "#/$defs/with" }
       }
     },
     "sayAction": {
       "type": "object",
       "required": ["action", "who", "text"],
       "additionalProperties": false,
-      "description": "The character speaks one line; the timeline continues when speech ends (or after a time-out if speech is unavailable).",
+      "description": "The character speaks one line; the timeline continues when speech ends (or, with the voice off or a clip that fails, after a time based on the line's length).",
       "properties": {
         "action": { "const": "say" },
         "who": { "$ref": "#/$defs/id" },
-        "text": { "$ref": "#/$defs/spoken", "description": "The spoken line, e.g. \"Hi, Bo! Do you want to play?\"." }
+        "text": { "$ref": "#/$defs/spoken", "description": "The spoken line, e.g. \"Hi, Bo! Do you want to play?\"." },
+        "with": { "$ref": "#/$defs/with" }
       }
     },
     "waitAction": {
@@ -189,7 +232,8 @@
       "description": "A short pause (nobody moves).",
       "properties": {
         "action": { "const": "wait" },
-        "seconds": { "$ref": "#/$defs/seconds", "description": "Pause length, 0.2-5 seconds." }
+        "seconds": { "$ref": "#/$defs/seconds", "description": "Pause length, 0.2-5 seconds." },
+        "with": { "$ref": "#/$defs/with" }
       }
     }
   }

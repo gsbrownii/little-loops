@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:little-loops:schema:chess-content:1",
+  "title": "Little Loops - Chess lessons and puzzles (chess-content/1)",
+  "description": "Lessons and checkmate puzzles for the Chess game inside the Games module of Little Loops (ages 4-12; the youngest cannot read, so every instruction is spoken). LESSONS teach how one piece moves: the piece (always White) stands on a small board (4x4 to 8x8) and the child moves it to collect every star. Squares are named like chess squares on the small board: 'a1' is the bottom-left square, the letter is the column (a = leftmost) and the number the row (1 = bottom); a 5x5 board uses a-e and 1-5. Movement (js/modules/games/chess/content.js pieceMoves, the only implementation): rook = straight lines, bishop = diagonals, queen = both, sliding any distance; king = one step any way; knight = an L (two squares one way, one square to the side) and the only piece that jumps over rocks; pawn = one square straight up, or two from the second row (row 2), never sideways or back. Rocks block: no piece lands on a rock and sliders stop in front of one. Stars are collected by LANDING on them; sliding over a star does not collect it. The validator (node tools/validate-chess.mjs, also run by tools/validate.mjs) computes par = the fewest moves that collect every star by breadth-first search; every board must be solvable in at most 10 moves; finishing every board of a lesson in par moves earns a gold star. Design lessons yourself: original layouts and words only (do not copy other chess sites' lessons). PUZZLES are positions in FEN with White to move (the child plays White) and at least one move that checkmates at once; `solution` names one checkmating move in UCI form (from square + to square, plus q/r/b/n for a promotion, e.g. 'e2e4', 'c7c8q'). Any checkmating move solves the puzzle; `solution` is shown as the hint. The validator checks every FEN with the real chess rules (js/modules/games/chess/rules.js): exactly one king per side, no pawn on the first or last row, Black not in check, castling rights only with the king and rook at home, the game not already over, and that `solution` is legal and checkmates. Spoken text (say, hint) is read aloud: one short warm sentence, at most 15 words and 110 characters, US English, no symbols, emoji or markup, never scolding. Ids are save keys: never rename, reuse or delete a published id.",
+  "type": "object",
+  "required": ["schema", "lessons", "puzzles"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional editor hint pointing at this schema file (e.g. \"../../schemas/chess-content.schema.json\"). Ignored by the game."
+    },
+    "schema": {
+      "const": "chess-content/1",
+      "description": "Format identifier and version. Must be exactly \"chess-content/1\"."
+    },
+    "lessons": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "description": "Piece lessons in the order the lesson list shows them (the list is designed for 6). Nothing is locked: any lesson can be played any time.",
+      "items": { "$ref": "#/$defs/lesson" }
+    },
+    "puzzles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "description": "Checkmate-in-one puzzles, easiest first (the list is designed for 10-12). Nothing is locked.",
+      "items": { "$ref": "#/$defs/puzzle" }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,31}$",
+      "description": "Unique, stable save key: lowercase letters, digits and dashes, starting with a letter (progress is stored as games.chess.lesson.<id> / games.chess.puzzle.<id>)."
+    },
+    "spoken": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "pattern": "^[^<>{}]*$",
+      "description": "Read aloud: one short, warm sentence (at most 15 simple words), US English, no symbols, emoji or markup."
+    },
+    "square": {
+      "type": "string",
+      "pattern": "^[a-h][1-8]$",
+      "description": "A square of the lesson board: column letter (a = leftmost) and row number (1 = bottom). Must be inside the board (a-e and 1-5 on a 5x5 board)."
+    },
+    "lesson": {
+      "type": "object",
+      "required": ["id", "piece", "say", "boards"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "piece": {
+          "enum": ["rook", "bishop", "queen", "king", "knight", "pawn"],
+          "description": "The White piece the lesson teaches (the only piece on its boards)."
+        },
+        "say": { "$ref": "#/$defs/spoken", "description": "Spoken when the lesson starts: how the piece moves and what to do (e.g. 'The rook slides in straight lines. Catch the stars!')." },
+        "hint": { "$ref": "#/$defs/spoken", "description": "Spoken with the hint (after 2 misses or the Hint button) while the next square of a shortest path glows green: the piece's rule in other words." },
+        "boards": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "description": "Boards played one after the other; start easy (no rocks, 2 stars), then add a rock or a third star.",
+          "items": { "$ref": "#/$defs/board" }
+        }
+      }
+    },
+    "board": {
+      "type": "object",
+      "required": ["size", "start", "stars"],
+      "additionalProperties": false,
+      "properties": {
+        "size": { "type": "integer", "minimum": 4, "maximum": 8, "description": "Squares per side. 4 or 5 keep the squares big on phones for the youngest players." },
+        "start": { "$ref": "#/$defs/square", "description": "Where the piece starts. A pawn may not start on the top row." },
+        "stars": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/square" },
+          "description": "Squares with a star to collect. Never on the start square or a rock; every star must be reachable."
+        },
+        "rocks": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/square" },
+          "description": "Optional squares with a rock: no piece lands there and sliders cannot pass (the knight jumps over)."
+        },
+        "say": { "$ref": "#/$defs/spoken", "description": "Optional line spoken when this board starts (boards after the first; the first board uses the lesson's say)." }
+      }
+    },
+    "puzzle": {
+      "type": "object",
+      "required": ["id", "fen", "solution"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "fen": {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^[1-8pnbrqkPNBRQK/]+ w (-|K?Q?k?q?) (-|[a-h][36]) [0-9]+ [1-9][0-9]*$",
+          "description": "The position in FEN, White to move (' w '). Must be a legal position the validator accepts."
+        },
+        "solution": {
+          "type": "string",
+          "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+          "description": "One move that checkmates at once, in UCI form (e.g. 'a1a8', 'c7c8q'). Shown as the hint; any other checkmating move also solves the puzzle."
+        },
+        "say": { "$ref": "#/$defs/spoken", "description": "Optional intro; default 'Can you checkmate the king in one move?'." },
+        "hint": { "$ref": "#/$defs/spoken", "description": "Optional line spoken with the hint (the solution's piece glows and its square turns green). A strategy, never the move itself." }
+      }
+    }
+  }
+}

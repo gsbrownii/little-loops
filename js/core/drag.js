@@ -8,9 +8,14 @@
 //     onCancel: () => {...},                    // drag interrupted (pointercancel, second drag, etc.)
 //     ghost: () => element,                     // optional custom ghost (default: clone of el)
 //     threshold: 10,                            // px of movement before it counts as a drag
+//     scroller: () => element | null,           // optional: the box el scrolls in (see below)
 //   });
 //   off(); // remove listeners
 // Only one drag can be active at a time across the app (extra fingers are ignored).
+// scroller: el sits in a box that scrolls up and down (touch-action is none on el, so the browser
+// never scrolls it from a finger on el). When that box can scroll, a press that first moves mostly
+// UP or DOWN scrolls the box instead of lifting el (no tap, no drop); a sideways first move drags.
+// When the box has nothing to scroll, every direction drags as usual.
 
 let active = null;
 
@@ -42,9 +47,13 @@ export function draggable(el, opts = {}) {
       offX: e.clientX - (rect.left + rect.width / 2),
       offY: e.clientY - (rect.top + rect.height / 2),
       dragging: false,
+      scrolling: false,
       ghost: null,
       cancel: () => finish(null, true),
     };
+    const box = opts.scroller ? opts.scroller() : null;
+    const canScroll = !!box && box.scrollHeight > box.clientHeight + 1;
+    const top0 = box ? box.scrollTop : 0;
     active = state;
     try { el.setPointerCapture(e.pointerId); } catch { /* ignore */ }
     el.classList.add('is-pressed');
@@ -64,8 +73,15 @@ export function draggable(el, opts = {}) {
       if (ev.pointerId !== state.id) return;
       const x = ev.clientX;
       const y = ev.clientY;
+      if (state.scrolling) { box.scrollTop = top0 - (y - state.startY); return; }
       if (!state.dragging) {
         if (Math.hypot(x - state.startX, y - state.startY) < threshold) return;
+        if (canScroll && Math.abs(y - state.startY) > Math.abs(x - state.startX)) {
+          state.scrolling = true;
+          el.classList.remove('is-pressed');
+          box.scrollTop = top0 - (y - state.startY);
+          return;
+        }
         state.dragging = true;
         const g = opts.ghost ? opts.ghost() : el.cloneNode(true);
         g.classList.add('drag-ghost');
@@ -108,6 +124,7 @@ export function draggable(el, opts = {}) {
         if (state.dragging) opts.onCancel?.();
         return;
       }
+      if (state.scrolling) return; // a swipe that scrolled the box: neither a tap nor a drop
       if (state.dragging) {
         const x = ev.clientX;
         const y = ev.clientY;

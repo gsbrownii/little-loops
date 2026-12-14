@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:little-loops:schema:school-pictures:1",
+  "title": "Little Loops - Loop School picture bank (school-pictures/1)",
+  "description": "data/school/pictures.json: the pictures Loop School questions use. kind 'counter' = an object to count (needs plural: 'How many apples?'); kind 'shape' = a shape to name ('Which one is a triangle?'). The id is a key only; name is the SPOKEN name (lowercase plain words), separate from the id, so hyphenated ids never get read out. A picture is drawn EITHER from a Loop Machine picture token (token: 'apple', 'fish', 'circle-red', ... see js/modules/machine/tokens.js) OR from shapes: a small list of whitelisted primitives (circle, ellipse, rect, polygon) inside a 100 x 100 box with #RRGGBB fills, drawn with the app's chunky dark outline (js/modules/school/pictures.js; numbers are coerced and colors checked at runtime too). fact = an optional short spoken line said after a shape question is answered. Original art only: no text, emoji, logos or characters. Spoken text is read aloud: short, US English, numbers as words, never scolding. Rules a schema cannot express are checked by node tools/validate-school.mjs (also run by tools/validate.mjs).",
+  "type": "object",
+  "required": ["schema", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string", "description": "Optional editor hint (\"../../schemas/school-pictures.schema.json\"). Ignored by the app." },
+    "schema": { "const": "school-pictures/1", "description": "Format identifier and version. Must be exactly \"school-pictures/1\"." },
+    "items": { "type": "array", "minItems": 1, "maxItems": 80, "items": { "$ref": "#/$defs/picture" } }
+  },
+  "$defs": {
+    "coord": { "type": "number", "minimum": 0, "maximum": 100 },
+    "fill": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "word": { "type": "string", "pattern": "^[a-z][a-z ]{0,23}$" },
+    "picture": {
+      "type": "object",
+      "required": ["id", "kind", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "maxLength": 24, "description": "Referenced by skills (objects, shapes)." },
+        "kind": { "enum": ["counter", "shape"] },
+        "name": { "$ref": "#/$defs/word", "description": "Spoken singular name, lowercase: \"apple\"." },
+        "plural": { "$ref": "#/$defs/word", "description": "Spoken plural, lowercase: \"apples\" (\"fish\" stays \"fish\"). Required for counters." },
+        "fact": { "type": "string", "minLength": 1, "maxLength": 110, "description": "Optional spoken line said after the answer (shapes)." },
+        "token": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)?$", "description": "A Loop Machine picture token to draw. Use token OR shapes." },
+        "shapes": { "type": "array", "minItems": 1, "maxItems": 12, "items": { "$ref": "#/$defs/shape" }, "description": "The drawing, back to front. Use token OR shapes." }
+      }
+    },
+    "shape": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["circle", "ellipse", "rect", "polygon"] },
+        "cx": { "$ref": "#/$defs/coord" }, "cy": { "$ref": "#/$defs/coord" },
+        "r": { "type": "number", "minimum": 1, "maximum": 50 },
+        "rx": { "type": "number", "minimum": 0, "maximum": 50 }, "ry": { "type": "number", "minimum": 1, "maximum": 50 },
+        "x": { "$ref": "#/$defs/coord" }, "y": { "$ref": "#/$defs/coord" },
+        "width": { "type": "number", "minimum": 1, "maximum": 100 }, "height": { "type": "number", "minimum": 1, "maximum": 100 },
+        "points": { "type": "array", "minItems": 3, "maxItems": 16, "items": { "type": "array", "prefixItems": [{ "$ref": "#/$defs/coord" }, { "$ref": "#/$defs/coord" }], "minItems": 2, "maxItems": 2 } },
+        "fill": { "$ref": "#/$defs/fill" }
+      }
+    }
+  }
+}

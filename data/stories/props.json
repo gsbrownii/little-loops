@@ -1,0 +1,122 @@
+{
+  "$schema": "../../schemas/coloring-parts.schema.json",
+  "schema": "coloring-parts/1",
+  "kind": "prop",
+  "items": [
+    {
+      "id": "ball",
+      "name": "Ball",
+      "say": "A bouncy ball!",
+      "shapes": [
+        { "type": "circle", "kind": "region", "id": "ball", "cx": 0, "cy": -32, "r": 32 },
+        { "type": "path", "kind": "region", "id": "stripe", "d": "M-10 -62 Q-24 -32 -10 -2 L10 -2 Q24 -32 10 -62 Z" },
+        { "type": "circle", "kind": "white", "cx": -17, "cy": -46, "r": 5 }
+      ]
+    },
+    {
+      "id": "disc",
+      "name": "Flying disc",
+      "say": "A flying disc!",
+      "shapes": [
+        { "type": "ellipse", "kind": "region", "id": "rim", "cx": 0, "cy": -14, "rx": 44, "ry": 14 },
+        { "type": "ellipse", "kind": "region", "id": "disc", "cx": 0, "cy": -24, "rx": 44, "ry": 14 },
+        { "type": "ellipse", "kind": "region", "id": "ring", "cx": 0, "cy": -24, "rx": 26, "ry": 9 }
+      ]
+    },
+    {
+      "id": "kite",
+      "name": "Kite",
+      "say": "A flying kite!",
+      "shapes": [
+        { "type": "path", "kind": "line", "d": "M0 -50 Q14 -40 0 -30 Q-14 -20 0 -10 Q8 -5 0 0", "w": 0.8 },
+        { "type": "polygon", "kind": "region", "id": "panel-top-right", "points": "0,-150 44,-108 0,-108" },
+        { "type": "polygon", "kind": "region", "id": "panel-top-left", "points": "0,-150 0,-108 -44,-108" },
+        { "type": "polygon", "kind": "region", "id": "panel-bottom-left", "points": "-44,-108 0,-108 0,-50" },
+        { "type": "polygon", "kind": "region", "id": "panel-bottom-right", "points": "0,-108 44,-108 0,-50" },
+        { "type": "polygon", "kind": "region", "id": "bow-1", "points": "-19,-48 0,-39 -19,-30" },
+        { "type": "polygon", "kind": "region", "id": "bow-2", "points": "19,-48 0,-39 19,-30" },
+        { "type": "polygon", "kind": "region", "id": "bow-3", "points": "-19,-28 0,-19 -19,-10" },
+        { "type": "polygon", "kind": "region", "id": "bow-4", "points": "19,-28 0,-19 19,-10" }
+      ]
+    },
+    {
+      "id": "cake",
+      "name": "Birthday cake",
+      "say": "A yummy birthday cake!",
+      "shapes": [
+        { "type": "ellipse", "kind": "region", "id": "plate", "cx": 0, "cy": -10, "rx": 68, "ry": 10 },
+        { "type": "rect", "kind": "region", "id": "cake", "x": -52, "y": -72, "width": 104, "height": 62, "rx": 8 },
+        { "type": "path", "kind": "region", "id": "frosting", "d": "M-56 -72 Q-56 -86 -40 -86 L40 -86 Q56 -86 56 -72 Q48 -56 38 -68 Q28 -54 18 -68 Q8 -54 0 -68 Q-10 -54 -20 -68 Q-30 -54 -40 -68 Q-50 -56 -56 -72 Z" },
+        { "type": "path", "kind": "line", "d": "M-52 -36 Q0 -28 52 -36", "w": 0.8 },
+        { "type": "rect", "kind": "region", "id": "candle", "x": -8, "y": -124, "width": 16, "height": 40, "rx": 3 },
+        { "type": "path", "kind": "region", "id": "flame", "d": "M0 -156 Q16 -138 10 -130 Q0 -120 -10 -130 Q-16 -138 0 -156 Z" }
+      ]
+    },
+    {
+      "id": "present",
+      "name": "Present",
+      "say": "A surprise present!",
+      "shapes": [
+        { "type": "rect", "kind": "region", "id": "box", "x": -46, "y": -78, "width": 92, "height": 78, "rx": 4 },
+        { "type": "rect", "kind": "region", "id": "ribbon", "x": -10, "y": -78, "width": 20, "height": 78 },
+        { "type": "rect", "kind": "region", "id": "lid", "x": -54, "y": -98, "width": 108, "height": 24, "rx": 5 },
+        { "type": "rect", "kind": "region", "id": "ribbon-top", "x": -10, "y": -98, "width": 20, "height": 24 },
+        { "type": "path", "kind": "region", "id": "bow-left", "d": "M0 -98 C-14 -128 -48 -128 -42 -108 C-38 -98 -16 -98 0 -98 Z" },
+        { "type": "path", "kind": "region", "id": "bow-right", "d": "M0 -98 C14 -128 48 -128 42 -108 C38 -98 16 -98 0 -98 Z" }
+      ]
+    },
+    {
+      "id": "umbrella",
+      "name": "Umbrella",
+      "say": "A big umbrella!",
+      "shapes": [
+        { "type": "path", "kind": "line", "d": "M0 -166 L0 -16 Q0 0 -12 0 Q-24 0 -24 -12", "w": 1.4 },
+        { "type": "path", "kind": "region", "id": "panel-left", "d": "M-92 -160 Q-88 -224 0 -234 Q-32 -202 -30 -160 Q-60 -178 -92 -160 Z" },
+        { "type": "path", "kind": "region", "id": "panel-middle", "d": "M-30 -160 Q-32 -202 0 -234 Q32 -202 30 -160 Q0 -178 -30 -160 Z" },
+        { "type": "path", "kind": "region", "id": "panel-right", "d": "M30 -160 Q32 -202 0 -234 Q88 -224 92 -160 Q60 -178 30 -160 Z" },
+        { "type": "circle", "kind": "ink", "cx": 0, "cy": -238, "r": 5 }
+      ]
+    },
+    {
+      "id": "sled",
+      "name": "Sled",
+      "say": "A speedy sled!",
+      "shapes": [
+        { "type": "path", "kind": "line", "d": "M90 -40 Q120 -30 136 -6", "w": 0.8 },
+        { "type": "path", "kind": "line", "d": "M-50 -4 L-50 -26", "w": 1.3 },
+        { "type": "path", "kind": "line", "d": "M30 -4 L30 -26", "w": 1.3 },
+        { "type": "path", "kind": "line", "d": "M-86 -4 L68 -4 Q92 -4 90 -28", "w": 1.6 },
+        { "type": "rect", "kind": "region", "id": "seat", "x": -78, "y": -50, "width": 142, "height": 26, "rx": 8 },
+        { "type": "path", "kind": "region", "id": "front", "d": "M64 -50 Q94 -50 94 -24 L64 -24 Z" }
+      ]
+    },
+    {
+      "id": "rain-cloud",
+      "name": "Rain cloud",
+      "say": "A gray rain cloud!",
+      "shapes": [
+        { "type": "path", "kind": "region", "id": "drop-1", "d": "M-60 -64 Q-48 -48 -51 -42 Q-60 -34 -69 -42 Q-72 -48 -60 -64 Z" },
+        { "type": "path", "kind": "region", "id": "drop-2", "d": "M-20 -34 Q-8 -18 -11 -12 Q-20 -4 -29 -12 Q-32 -18 -20 -34 Z" },
+        { "type": "path", "kind": "region", "id": "drop-3", "d": "M22 -60 Q34 -44 31 -38 Q22 -30 13 -38 Q10 -44 22 -60 Z" },
+        { "type": "path", "kind": "region", "id": "drop-4", "d": "M62 -32 Q74 -16 71 -10 Q62 -2 53 -10 Q50 -16 62 -32 Z" },
+        { "type": "path", "kind": "region", "id": "cloud", "d": "M-104 -78 A30 30 0 0 1 -84 -132 A46 46 0 0 1 0 -154 A42 42 0 0 1 74 -130 A32 32 0 0 1 104 -78 Z" }
+      ]
+    },
+    {
+      "id": "basket",
+      "name": "Apple basket",
+      "say": "A basket of apples!",
+      "shapes": [
+        { "type": "path", "kind": "line", "d": "M-46 -52 Q0 -132 46 -52", "w": 1.8 },
+        { "type": "circle", "kind": "region", "id": "apple-1", "cx": -24, "cy": -64, "r": 17 },
+        { "type": "circle", "kind": "region", "id": "apple-2", "cx": 22, "cy": -66, "r": 17 },
+        { "type": "circle", "kind": "region", "id": "apple-3", "cx": 0, "cy": -72, "r": 17 },
+        { "type": "path", "kind": "region", "id": "basket", "d": "M-60 -52 L60 -52 L46 0 L-46 0 Z" },
+        { "type": "rect", "kind": "region", "id": "rim", "x": -66, "y": -62, "width": 132, "height": 18, "rx": 9 },
+        { "type": "path", "kind": "line", "d": "M-54 -26 L54 -26", "w": 0.7 },
+        { "type": "path", "kind": "line", "d": "M-20 -42 L-16 -4", "w": 0.7 },
+        { "type": "path", "kind": "line", "d": "M20 -42 L16 -4", "w": 0.7 }
+      ]
+    }
+  ]
+}

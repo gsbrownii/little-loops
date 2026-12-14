@@ -1,0 +1,422 @@
+/* Games — styles. Class prefixes: "gm-" (pickers), "ck-" (the board screens: the checkers game,
+   and the chess game, lessons and puzzles, which reuse its layout, panel and cards), "cs-" (chess
+   additions). Sizes from checkers/game.js and chess/board.js (layout): --bs board side, --ck-hop
+   hop time. */
+
+.mod-games { overflow: hidden; }
+
+/* ================= Game picker (#/games) ================= */
+
+.gm-games {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(2, minmax(96px, 1fr));
+  gap: clamp(12px, 2.6vmin, 24px);
+  padding: 4px var(--gutter) calc(var(--gutter) + 8px);
+  overflow-y: auto;
+}
+@media (orientation: landscape) {
+  .gm-games { grid-template-rows: minmax(0, 1fr); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.gm-game {
+  position: relative;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border-radius: 32px;
+  background: #3DDC97;
+  box-shadow: 0 8px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 5px var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px;
+  overflow: hidden;
+  color: var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.gm-game[data-game="chess"] { background: #B58CF5; }
+.gm-game:active, .gm-game.is-chosen {
+  transform: translateY(5px) scale(0.985);
+  box-shadow: 0 3px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 5px var(--ink);
+}
+.gm-game.is-locked { filter: saturate(0.45) brightness(1.02); }
+.gm-game.is-locked .gm-game-art { opacity: 0.75; }
+.gm-game-art { flex: 1 1 0; min-height: 0; width: 100%; display: grid; place-items: center; pointer-events: none; }
+.gm-game-art svg { height: 100%; width: auto; max-width: 100%; display: block; }
+.gm-game-label {
+  font-weight: 900;
+  font-size: clamp(18px, 3.6vmin, 32px);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.gm-lock {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 52px;
+  height: 52px;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 4px var(--ink);
+  pointer-events: none;
+}
+
+/* ================= Opponent picker (#/games/checkers) ================= */
+
+.gm-opps {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(110px, 1fr)) minmax(76px, 0.6fr);
+  gap: clamp(10px, 2.4vmin, 22px);
+  padding: 4px var(--gutter) calc(var(--gutter) + 8px);
+  overflow-y: auto;
+}
+.gm-friend { grid-column: 1 / -1; }
+@media (orientation: landscape) {
+  .gm-opps { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(120px, 1fr) minmax(72px, 0.5fr); }
+}
+
+.gm-opp {
+  --opp-c: #7FE0B5;
+  position: relative;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border-radius: 28px;
+  background: var(--opp-c);
+  box-shadow: 0 7px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 5px var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 10px 8px 12px;
+  overflow: hidden;
+  color: var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.gm-opp[data-index="1"] { --opp-c: #4CC9F0; }
+.gm-opp[data-index="2"] { --opp-c: #FFD166; }
+.gm-opp[data-index="3"] { --opp-c: #B58CF5; }
+.gm-friend { --opp-c: #FF8FAB; flex-direction: row; justify-content: center; gap: clamp(10px, 3vmin, 24px); padding: 8px 16px; }
+.gm-opp:active, .gm-opp.is-chosen {
+  transform: translateY(5px) scale(0.985);
+  box-shadow: 0 2px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 5px var(--ink);
+}
+.gm-opp-art {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+.gm-opp-robot { width: auto; object-fit: contain; object-position: 50% 100%; display: block; animation: gm-idle 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.gm-opp[data-index="1"] .gm-opp-robot { animation-delay: -0.7s; }
+.gm-opp[data-index="2"] .gm-opp-robot { animation-delay: -1.4s; }
+.gm-opp[data-index="3"] .gm-opp-robot { animation-delay: -2.1s; }
+.gm-opp.is-chosen .gm-opp-robot { animation: gm-jump 0.3s ease-out; }
+@keyframes gm-idle { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4%) rotate(-2deg); } }
+@keyframes gm-jump { 0%, 100% { transform: none; } 50% { transform: translateY(-14%) scale(1.06); } }
+.gm-friend .gm-opp-art { flex: 0 1 auto; width: auto; height: 100%; aspect-ratio: 1; align-items: center; }
+.gm-friend .gm-opp-art svg { width: 100%; height: 100%; display: block; }
+
+.gm-opp-info { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; pointer-events: none; }
+.gm-opp-stars { display: flex; gap: 2px; }
+.gm-star { width: clamp(18px, 4.2vmin, 34px); height: clamp(18px, 4.2vmin, 34px); color: #FFD166; }
+.gm-star polygon { stroke: var(--ink); stroke-width: 3.5; }
+.gm-opp-name {
+  font-weight: 900;
+  font-size: clamp(14px, 2.9vmin, 26px);
+  line-height: 1.15;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2px 12px;
+  border-radius: 999px;
+  max-width: 100%;
+}
+.gm-opp-ages { font-weight: 700; font-size: clamp(11px, 1.9vmin, 16px); opacity: 0.85; white-space: nowrap; }
+.gm-saved {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  padding: 9px 7px 9px 11px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--green-d);
+  box-shadow: inset 0 0 0 3px var(--ink);
+  pointer-events: none;
+}
+
+/* ================= Checkers game ================= */
+
+.ck-game {
+  --bs: 300px;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 8px;
+}
+/* Board on top (portrait) or on the left (landscape); the panel fills the rest, so the end card
+   has the most room there (game.js placeCard). */
+.ck-game.is-side { flex-direction: row; }
+
+.ck-board-wrap {
+  flex: 0 0 auto;
+  width: var(--bs);
+  height: var(--bs);
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--ink);
+  box-shadow: 0 6px 0 rgba(43, 45, 66, 0.22);
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.ck-board { position: relative; width: 100%; height: 100%; border-radius: 9px; overflow: hidden; }
+.ck-squares { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); }
+.ck-sq { position: relative; background: #FFF3D6; }
+.ck-sq.is-dark { background: #3A86C8; }
+.ck-sq.is-last { box-shadow: inset 0 0 0 4px #FFD166; }
+.ck-sq.is-dark.is-last { background: #5DA2DA; }
+/* Legal landing squares: a big glowing dot. */
+.ck-sq.is-target::after, .ck-sq.is-hint::after {
+  content: "";
+  position: absolute;
+  inset: 28%;
+  border-radius: 50%;
+  background: #FFD166;
+  box-shadow: 0 0 0 3px var(--ink), 0 0 12px 4px rgba(255, 241, 194, 0.9);
+  animation: ck-dot 1.1s ease-in-out infinite;
+}
+.ck-sq.is-hint::after { inset: 32%; background: #3DDC97; box-shadow: 0 0 0 3px var(--ink), 0 0 14px 6px rgba(255, 255, 255, 0.9); }
+.ck-sq.is-target.is-hint::after { background: #3DDC97; }
+@keyframes ck-dot { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+.ck-pieces { position: absolute; inset: 0; pointer-events: none; }
+.ck-piece {
+  position: absolute;
+  width: 12.5%;
+  height: 12.5%;
+  display: grid;
+  place-items: center;
+  transition: left var(--ck-hop, 260ms) ease-in-out, top var(--ck-hop, 260ms) ease-in-out, opacity 0.25s, transform 0.15s;
+}
+.ck-piece svg { width: 86%; height: 86%; display: block; position: relative; z-index: 1; }
+.ck-piece::before {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  opacity: 0;
+}
+.ck-piece.is-movable::before {
+  opacity: 1;
+  box-shadow: 0 0 0 3px #FFD166, 0 0 12px 5px rgba(255, 209, 102, 0.95);
+  animation: ck-glow 1.2s ease-in-out infinite;
+}
+.ck-piece.is-lifted { z-index: 3; transform: translateY(-5%) scale(1.14); }
+.ck-piece.is-lifted::before { opacity: 1; box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 7px var(--ink), 0 0 16px 6px rgba(255, 209, 102, 0.95); }
+.ck-piece.is-hinted::before { opacity: 1; box-shadow: 0 0 0 4px #3DDC97, 0 0 16px 6px rgba(61, 220, 151, 0.95); animation: ck-glow 0.9s ease-in-out infinite; }
+.ck-piece.is-taken { opacity: 0.3; transform: scale(0.72); }
+@keyframes ck-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+/* Turn chip + Hint + New game: under the board (portrait) or beside it (landscape). */
+.ck-panel { flex: 1 1 auto; align-self: stretch; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 14px; }
+.ck-game.is-side .ck-panel { flex-direction: column; }
+.ck-panel.is-hidden { visibility: hidden; }
+.ck-turn {
+  position: relative;
+  width: var(--tap);
+  height: var(--tap);
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 4px var(--ink);
+  display: grid;
+  place-items: center;
+}
+.ck-turn[data-side="red"] { background: #FFE0E3; }
+.ck-turn[data-side="black"] { background: #DCDDE6; }
+.ck-turn-piece { width: 74%; height: 74%; display: block; }
+.ck-turn-piece svg { width: 100%; height: 100%; display: block; }
+.ck-turn.is-robot .ck-turn-piece { position: absolute; right: -6px; bottom: -6px; width: 34px; height: 34px; }
+.ck-turn-robot { width: 78%; height: 78%; object-fit: contain; }
+.ck-turn.is-thinking .ck-turn-robot { animation: bob 0.9s ease-in-out infinite; }
+.ck-hint { background: #FFF1C2; color: #E0A92E; }
+.ck-hint .icon polygon { stroke: var(--ink); stroke-width: 3; }
+.ck-new.is-armed { background: var(--yellow); animation: pulse 0.8s ease-in-out infinite; }
+.ck-undo.is-off, .ck-hint.is-off { opacity: 0.45; }
+
+/* End-of-game / do-over card: beside or under the board; over it only when there is no room. */
+.ck-card {
+  position: absolute;
+  z-index: 20;
+  transform: translate(-50%, -50%);
+  max-width: calc(100% - 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px 16px;
+  border-radius: 28px;
+  background: var(--paper);
+  box-shadow: 0 8px 0 rgba(43, 45, 66, 0.2), inset 0 0 0 5px var(--ink);
+  animation: ck-card-in 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.ck-card.is-compact { padding: 12px 16px 14px; }
+.ck-card.is-compact .ck-card-art { display: none; }
+.ck-card.is-over {box-shadow: 0 10px 24px rgba(43, 45, 66, 0.35), inset 0 0 0 5px var(--ink); }
+@keyframes ck-card-in { from { transform: translate(-50%, -50%) scale(0.6); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+.ck-card-art { display: flex; align-items: flex-end; justify-content: center; gap: 6px; }
+.ck-card-star { width: 44px; height: 44px; color: #FFD166; }
+.ck-card-star polygon { stroke: var(--ink); stroke-width: 3; }
+.ck-card-piece { width: 64px; height: 64px; display: block; }
+.ck-card-piece svg, .ck-card-friends svg { width: 100%; height: 100%; display: block; }
+.ck-card-friends { width: 84px; height: 84px; display: block; }
+.ck-card-robot { width: 76px; height: 76px; object-fit: contain; animation: bob 2.4s ease-in-out infinite; }
+.ck-card-btns { display: flex; align-items: center; gap: 14px; }
+.ck-card-go {
+  width: 84px;
+  height: 84px;
+  border-radius: 28px;
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 7px 0 var(--green-d), inset 0 0 0 5px var(--ink);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+.ck-card-go .icon { width: 58%; height: 58%; }
+.ck-card-go:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--green-d), inset 0 0 0 5px var(--ink); animation: none; }
+
+/* ================= Chess picker extras (#/games/chess): Lessons + Puzzles beside Play a friend ================= */
+
+.gm-opps.has-extra { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(100px, 1fr)) minmax(96px, 0.8fr); }
+.gm-opps.has-extra > .gm-opp { grid-column: span 3; }
+.gm-opps.has-extra > .gm-friend { grid-column: span 2; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 8px 6px 10px; }
+.gm-opps.has-extra > .gm-friend .gm-opp-art { flex: 1 1 0; width: 100%; height: auto; min-height: 0; aspect-ratio: auto; align-items: center; }
+.gm-opps.has-extra > .gm-friend .gm-opp-art svg { width: 100%; height: 100%; display: block; }
+@media (orientation: landscape) {
+  .gm-opps.has-extra { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(110px, 1fr) minmax(80px, 0.62fr); }
+  .gm-opps.has-extra > .gm-friend { grid-column: span 4; }
+}
+.gm-extra[data-mode="lesson"] { --opp-c: #FFB077; }
+.gm-extra[data-mode="puzzle"] { --opp-c: #A0E7E5; }
+
+/* ================= Chess lessons / puzzles lists ================= */
+
+.gm-items {
+  --cols: 3;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-rows: minmax(72px, 1fr);
+  gap: clamp(10px, 2.4vmin, 20px);
+  padding: 4px var(--gutter) calc(var(--gutter) + 8px);
+  overflow-y: auto;
+}
+.gm-items.is-lesson { --cols: 2; }
+@media (orientation: landscape) {
+  .gm-items.is-lesson { --cols: 3; }
+  .gm-items.is-puzzle { --cols: 6; }
+}
+.gm-item {
+  position: relative;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border-radius: 24px;
+  background: #A0E7E5;
+  box-shadow: 0 6px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 5px var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  overflow: hidden;
+  color: var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.gm-items.is-lesson .gm-item { background: #FFB077; }
+.gm-item:active, .gm-item.is-chosen { transform: translateY(5px) scale(0.985); box-shadow: 0 2px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 5px var(--ink); }
+.gm-item.is-next { box-shadow: 0 6px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 5px var(--ink), 0 0 0 5px #FFD166; }
+.gm-item-art { width: 100%; height: 100%; min-height: 0; display: grid; place-items: center; pointer-events: none; }
+.gm-item-art svg { height: 100%; width: auto; max-width: 100%; max-height: 140px; display: block; }
+.gm-item-num { font-weight: 900; font-size: clamp(26px, 6vmin, 44px); pointer-events: none; }
+.gm-item-star { position: absolute; top: 6px; right: 6px; width: 34px; height: 34px; color: #FFD166; pointer-events: none; }
+.gm-item.is-silver .gm-item-star { color: #D9DCE6; }
+.gm-item-star polygon { stroke: var(--ink); stroke-width: 3.5; }
+
+/* ================= Chess board screens (game, lesson, puzzle) ================= */
+
+.cs-board-wrap .ck-sq.is-dark { background: #5B9FD8; }
+.cs-board-wrap .ck-sq.is-dark.is-last { background: #7DB5E3; }
+.cs-piece svg { width: 96%; height: 96%; }
+/* A capture: a glowing ring around the piece that can be taken. */
+.ck-sq.is-capture::after {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  border: 5px solid #FFD166;
+  box-shadow: 0 0 0 2px var(--ink), 0 0 12px 4px rgba(255, 241, 194, 0.9);
+  animation: ck-dot 1.1s ease-in-out infinite;
+}
+.ck-sq.is-capture.is-hint::after { inset: 4%; background: none; border-color: #3DDC97; box-shadow: 0 0 0 2px var(--ink), 0 0 14px 6px rgba(255, 255, 255, 0.9); }
+/* The king in check: an orange (not red) glow under it. */
+.ck-sq.is-check { background: radial-gradient(circle, #FFC46B 0%, #FF9F1C 48%, rgba(255, 159, 28, 0.35) 72%) !important; }
+
+/* Lesson boards: stars to collect, rocks that block. */
+.cs-thing { position: absolute; display: grid; place-items: center; pointer-events: none; transition: transform 0.3s ease, opacity 0.3s ease; }
+.cs-thing svg { position: relative; width: 72%; height: 72%; display: block; }
+.cs-star svg { animation: ck-dot 1.6s ease-in-out infinite; }
+/* The star covers its square's landing / hint dot, so a ring glows around the star instead. */
+.cs-star.is-target::before, .cs-star.is-hint::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--ink), 0 0 12px 4px rgba(255, 241, 194, 0.9);
+  animation: ck-dot 1.1s ease-in-out infinite;
+}
+.cs-star.is-hint::before { background: rgba(61, 220, 151, 0.55); box-shadow: 0 0 0 4px #3DDC97, 0 0 0 7px var(--ink), 0 0 16px 6px rgba(61, 220, 151, 0.95); }
+.cs-star.is-collected { transform: scale(1.7); opacity: 0; }
+.cs-lesson .ck-sq.is-target::after { inset: 32%; }
+.cs-progress { display: flex; gap: 8px; align-items: center; justify-content: center; }
+.ck-game.is-side .cs-progress { flex-direction: column; }
+.cs-progress-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 3px var(--ink); }
+.cs-progress-dot.is-now { background: #FFD166; }
+.cs-progress-dot.is-done { background: var(--green); }
+.cs-win.is-silver .ck-card-star { color: #D9DCE6; }
+
+/* Promotion: four big piece buttons, queen first. */
+/* max-content: a wrapping row would otherwise shrink to one button per line (the card is absolutely
+   placed from its center); the card's max-width still wraps it to two rows when space is short. */
+.cs-promo { width: max-content; }
+.cs-promo .ck-card-btns { flex-wrap: wrap; justify-content: center; gap: 10px; }
+.cs-promo-btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: #DCEBFA;
+  box-shadow: 0 5px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 4px var(--ink);
+}
+.cs-promo-btn svg { width: 82%; height: 82%; display: block; pointer-events: none; }
+.cs-promo-btn:first-child { background: #FFF1C2; }
+.cs-promo-btn.is-hint { box-shadow: 0 5px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 4px var(--ink), 0 0 0 5px #3DDC97; }
+.cs-promo-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 4px var(--ink); }

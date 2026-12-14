@@ -290,6 +290,11 @@
   "file": "98d5ada5aa65.mp3"
  },
  {
+  "key": "a basket of apples!",
+  "text": "A basket of apples!",
+  "file": "20471918595a.mp3"
+ },
+ {
   "key": "a big balloon!",
   "text": "A big balloon!",
   "file": "6669420b33a2.mp3"
@@ -300,9 +305,39 @@
   "file": "41a9611236c5.mp3"
  },
  {
+  "key": "a big umbrella!",
+  "text": "A big umbrella!",
+  "file": "aa977965d968.mp3"
+ },
+ {
+  "key": "a bouncy ball!",
+  "text": "A bouncy ball!",
+  "file": "95995ae12a61.mp3"
+ },
+ {
+  "key": "a bunny with a balloon in outer space!",
+  "text": "A bunny with a balloon in outer space!",
+  "file": "dad3d08cadc1.mp3"
+ },
+ {
+  "key": "a circle is round. it has no corners!",
+  "text": "A circle is round. It has no corners!",
+  "file": "6b2f0471c85f.mp3"
+ },
+ {
+  "key": "a cool puppy at the beach!",
+  "text": "A cool puppy at the beach!",
+  "file": "cf2e09e389c4.mp3"
+ },
+ {
   "key": "a cute kitty cat!",
   "text": "A cute kitty cat!",
   "file": "e6bb5e5af97d.mp3"
+ },
+ {
+  "key": "a dinosaur with ice cream on the farm!",
+  "text": "A dinosaur with ice cream on the farm!",
+  "file": "0c47270a9666.mp3"
  },
  {
   "key": "a fancy bow tie!",
@@ -315,9 +350,24 @@
   "file": "f5309d0022e5.mp3"
  },
  {
+  "key": "a flying disc!",
+  "text": "A flying disc!",
+  "file": "e2c4394e4b7d.mp3"
+ },
+ {
+  "key": "a flying kite!",
+  "text": "A flying kite!",
+  "file": "cb4834a2f06d.mp3"
+ },
+ {
   "key": "a friendly dinosaur!",
   "text": "A friendly dinosaur!",
   "file": "3cb13909129e.mp3"
+ },
+ {
+  "key": "a gray rain cloud!",
+  "text": "A gray rain cloud!",
+  "file": "2eb1786d2d67.mp3"
  },
  {
   "key": "a happy farm!",
@@ -330,14 +380,29 @@
   "file": "90d46c87e632.mp3"
  },
  {
+  "key": "a hexagon has six sides!",
+  "text": "A hexagon has six sides!",
+  "file": "584f2b96bf8c.mp3"
+ },
+ {
   "key": "a kitten grows up to be a cat!",
   "text": "A kitten grows up to be a cat!",
   "file": "495270dfec6c.mp3"
  },
  {
+  "key": "a kitty cat at a party in the meadow!",
+  "text": "A kitty cat at a party in the meadow!",
+  "file": "f5ab172f3dbe.mp3"
+ },
+ {
   "key": "a little penguin!",
   "text": "A little penguin!",
   "file": "edc7663d6adf.mp3"
+ },
+ {
+  "key": "a long bar is ten. then count the ones!",
+  "text": "A long bar is ten. Then count the ones!",
+  "file": "f9734841ac60.mp3"
  },
  {
   "key": "a long trip! count the steps to the star.",
@@ -360,6 +425,11 @@
   "file": "8d06cafdccc7.mp3"
  },
  {
+  "key": "a penguin with a crown under the sea!",
+  "text": "A penguin with a crown under the sea!",
+  "file": "770b2b5718f4.mp3"
+ },
+ {
   "key": "a puppy grows into a dog. what does a kitten grow into?",
   "text": "A puppy grows into a dog. What does a kitten grow into?",
   "file": "e4ba78ef32eb.mp3"
@@ -368,6 +438,16 @@
   "key": "a question ends with a question mark.",
   "text": "A question ends with a question mark.",
   "file": "7513cc2a4b93.mp3"
+ },
+ {
+  "key": "a rectangle has four sides. two are long and two are short!",
+  "text": "A rectangle has four sides. Two are long and two are short!",
+  "file": "b524c8db21ec.mp3"
+ },
+ {
+  "key": "a rock is in the way. step around it!",
+  "text": "A rock is in the way. Step around it!",
+  "file": "2b7a69d4d373.mp3"
  },
  {
   "key": "a sandy beach!",
@@ -380,9 +460,54 @@
   "file": "59cb99ce4a28.mp3"
  },
  {
+  "key": "a sneaky pawn capture!",
+  "text": "A sneaky pawn capture!",
+  "file": "851e28461334.mp3"
+ },
+ {
   "key": "a snowy day!",
   "text": "A snowy day!",
   "file": "99f92942448e.mp3"
+ },
+ {
+  "key": "a speedy sled!",
+  "text": "A speedy sled!",
+  "file": "06fcf1f136a2.mp3"
+ },
+ {
+  "key": "a square has four sides, all the same size!",
+  "text": "A square has four sides, all the same size!",
+  "file": "766aff587bd0.mp3"
+ },
+ {
+  "key": "a story about a birthday on the moon!",
+  "text": "A story about a birthday on the moon!",
+  "file": "68a863fbacd9.mp3"
+ },
+ {
+  "key": "a story about a box under the sea!",
+  "text": "A story about a box under the sea!",
+  "file": "ea2bc2d13738.mp3"
+ },
+ {
+  "key": "a story about a flying disc at the beach!",
+  "text": "A story about a flying disc at the beach!",
+  "file": "e3831630db11.mp3"
+ },
+ {
+  "key": "a story about a kite in a tree!",
+  "text": "A story about a kite in a tree!",
+  "file": "32568180ad46.mp3"
+ },
+ {
+  "key": "a story about a rainy day on the farm!",
+  "text": "A story about a rainy day on the farm!",
+  "file": "4eb91448aa88.mp3"
+ },
+ {
+  "key": "a story about a sled in the snow!",
+  "text": "A story about a sled in the snow!",
+  "file": "a98282a53892.mp3"
  },
  {
   "key": "a sunny meadow!",
@@ -390,14 +515,34 @@
   "file": "21ad1ea7427a.mp3"
  },
  {
+  "key": "a surprise present!",
+  "text": "A surprise present!",
+  "file": "e3f54a320e9f.mp3"
+ },
+ {
   "key": "a teacher is a person who teaches!",
   "text": "A teacher is a person who teaches!",
   "file": "5e501561ead9.mp3"
  },
  {
+  "key": "a teddy bear on a snowy day!",
+  "text": "A teddy bear on a snowy day!",
+  "file": "4f58f179871a.mp3"
+ },
+ {
   "key": "a timid kitten hides when visitors come over.",
   "text": "A timid kitten hides when visitors come over.",
   "file": "4f55c31e880d.mp3"
+ },
+ {
+  "key": "a triangle has three sides and three corners!",
+  "text": "A triangle has three sides and three corners!",
+  "file": "d0f15b515d0b.mp3"
+ },
+ {
+  "key": "a yummy birthday cake!",
+  "text": "A yummy birthday cake!",
+  "file": "e31d20304ae6.mp3"
  },
  {
   "key": "a yummy ice cream!",
@@ -418,6 +563,11 @@
   "key": "accept means say yes. refuse means say no!",
   "text": "Accept means say yes. Refuse means say no!",
   "file": "28b086a76530.mp3"
+ },
+ {
+  "key": "add cards, then tap the green play button!",
+  "text": "Add cards, then tap the green play button!",
+  "file": "e405c87138fd.mp3"
  },
  {
   "key": "add each beginning to agree. which makes a real word?",
@@ -525,6 +675,16 @@
   "file": "790f4b1a5c35.mp3"
  },
  {
+  "key": "almost! the king can still get away. try another move!",
+  "text": "Almost! The king can still get away. Try another move!",
+  "file": "9adbd084f575.mp3"
+ },
+ {
+  "key": "almost! try another one.",
+  "text": "Almost! Try another one.",
+  "file": "d68a9ba021f6.mp3"
+ },
+ {
   "key": "although it was cold, we swam anyway.",
   "text": "Although it was cold, we swam anyway.",
   "file": "5565cb9adef9.mp3"
@@ -555,6 +715,11 @@
   "file": "83b6c2ad8046.mp3"
  },
  {
+  "key": "and then, one more place!",
+  "text": "And then, one more place!",
+  "file": "40328d8e85da.mp3"
+ },
+ {
   "key": "antique,",
   "text": "antique,",
   "file": "b7b0a60f3816.mp3"
@@ -568,6 +733,11 @@
   "key": "anyway.",
   "text": "anyway.",
   "file": "66623d62c46d.mp3"
+ },
+ {
+  "key": "apple!",
+  "text": "Apple!",
+  "file": "2efc61d149df.mp3"
  },
  {
   "key": "apple,",
@@ -638,6 +808,11 @@
   "key": "awesome!",
   "text": "Awesome!",
   "file": "58ebf30d2efd.mp3"
+ },
+ {
+  "key": "balloon!",
+  "text": "Balloon!",
+  "file": "7ec258a1b862.mp3"
  },
  {
   "key": "balloon,",
@@ -735,6 +910,16 @@
   "file": "aff19d926fc6.mp3"
  },
  {
+  "key": "big grid! four pictures.",
+  "text": "Big grid! Four pictures.",
+  "file": "deb6d557797b.mp3"
+ },
+ {
+  "key": "big jigsaw! nine pieces.",
+  "text": "Big jigsaw! Nine pieces.",
+  "file": "309a7b9c0152.mp3"
+ },
+ {
   "key": "big machine! number and word puzzles.",
   "text": "Big machine! Number and word puzzles.",
   "file": "85d596b9f5ea.mp3"
@@ -743,6 +928,16 @@
   "key": "big machine! numbers and words, let's go!",
   "text": "Big machine! Numbers and words, let's go!",
   "file": "a8f4dcea37fa.mp3"
+ },
+ {
+  "key": "big maze! a longer path.",
+  "text": "Big maze! A longer path.",
+  "file": "c54c90caad74.mp3"
+ },
+ {
+  "key": "big slide! eight tiles.",
+  "text": "Big slide! Eight tiles.",
+  "file": "1d27f3b53e0e.mp3"
  },
  {
   "key": "bike,",
@@ -775,6 +970,31 @@
   "file": "9dea882fba3d.mp3"
  },
  {
+  "key": "bishop!",
+  "text": "Bishop!",
+  "file": "67a2c50e0955.mp3"
+ },
+ {
+  "key": "bishops always stay on the same color.",
+  "text": "Bishops always stay on the same color.",
+  "file": "b37c9f0f62bf.mp3"
+ },
+ {
+  "key": "black wins! great game!",
+  "text": "Black wins! Great game!",
+  "file": "419edfab74d0.mp3"
+ },
+ {
+  "key": "black's turn!",
+  "text": "Black’s turn!",
+  "file": "c670418c30c3.mp3"
+ },
+ {
+  "key": "blank,",
+  "text": "blank,",
+  "file": "6823b0912f8a.mp3"
+ },
+ {
   "key": "blue circle,",
   "text": "blue circle,",
   "file": "cb3ad0670a52.mp3"
@@ -783,6 +1003,11 @@
   "key": "blue heart,",
   "text": "blue heart,",
   "file": "b0883daa62cc.mp3"
+ },
+ {
+  "key": "blue square!",
+  "text": "Blue square!",
+  "file": "58758469a0bb.mp3"
  },
  {
   "key": "blue square,",
@@ -803,6 +1028,11 @@
   "key": "blue!",
   "text": "Blue!",
   "file": "fce90039a4b2.mp3"
+ },
+ {
+  "key": "bo the bear had a brand new sled.",
+  "text": "Bo the bear had a brand new sled.",
+  "file": "e61349d02dce.mp3"
  },
  {
   "key": "boat,",
@@ -915,11 +1145,6 @@
   "file": "279ae06c7ff3.mp3"
  },
  {
-  "key": "builder is coming soon!",
-  "text": "Builder is coming soon!",
-  "file": "0a030fc010af.mp3"
- },
- {
   "key": "built,",
   "text": "built,",
   "file": "92a8d495928f.mp3"
@@ -928,6 +1153,21 @@
   "key": "built.",
   "text": "built.",
   "file": "f3a5f90c0354.mp3"
+ },
+ {
+  "key": "bump! that is a wall. try another way.",
+  "text": "Bump! That is a wall. Try another way.",
+  "file": "1388a582da12.mp3"
+ },
+ {
+  "key": "but the sled was stuck in the deep snow.",
+  "text": "But the sled was stuck in the deep snow.",
+  "file": "7ce171d6edfe.mp3"
+ },
+ {
+  "key": "but wait! there was no birthday cake.",
+  "text": "But wait! There was no birthday cake.",
+  "file": "3f560c2776df.mp3"
  },
  {
   "key": "butter plus fly makes butterfly!",
@@ -945,9 +1185,24 @@
   "file": "9d162c955a3d.mp3"
  },
  {
+  "key": "bye bye! see you soon!",
+  "text": "Bye bye! See you soon!",
+  "file": "015e9d1ccf3d.mp3"
+ },
+ {
   "key": "cake and lake rhyme. they sound the same at the end!",
   "text": "Cake and lake rhyme. They sound the same at the end!",
   "file": "a24e8c85f722.mp3"
+ },
+ {
+  "key": "can you checkmate the king in one move?",
+  "text": "Can you checkmate the king in one move?",
+  "file": "6b56527abea5.mp3"
+ },
+ {
+  "key": "can you help me?",
+  "text": "Can you help me?",
+  "file": "eb476e59de58.mp3"
  },
  {
   "key": "can you see the moon?",
@@ -990,6 +1245,11 @@
   "file": "81787c387fb7.mp3"
  },
  {
+  "key": "castling! the rook hops over the king.",
+  "text": "Castling! The rook hops over the king.",
+  "file": "ff3b900a1332.mp3"
+ },
+ {
   "key": "cat,",
   "text": "cat,",
   "file": "10e97890d80a.mp3"
@@ -1000,9 +1260,19 @@
   "file": "1e77fddb26ce.mp3"
  },
  {
+  "key": "catch me if you can!",
+  "text": "Catch me if you can!",
+  "file": "041b8c6dbd11.mp3"
+ },
+ {
   "key": "chair,",
   "text": "chair,",
   "file": "b1587b94ad86.mp3"
+ },
+ {
+  "key": "change the cards and play again!",
+  "text": "Change the cards and play again!",
+  "file": "ee3aa3c115d2.mp3"
  },
  {
   "key": "check every word. is each one an animal?",
@@ -1015,14 +1285,59 @@
   "file": "b56625b3de76.mp3"
  },
  {
+  "key": "check!",
+  "text": "Check!",
+  "file": "525bc6511a28.mp3"
+ },
+ {
+  "key": "check! keep your king safe!",
+  "text": "Check! Keep your king safe!",
+  "file": "1d922de757aa.mp3"
+ },
+ {
+  "key": "checkmate! black wins! great game!",
+  "text": "Checkmate! Black wins! Great game!",
+  "file": "adea27bc9a19.mp3"
+ },
+ {
+  "key": "checkmate! white wins! great game!",
+  "text": "Checkmate! White wins! Great game!",
+  "file": "b252a2157873.mp3"
+ },
+ {
+  "key": "checkmate! you did it!",
+  "text": "Checkmate! You did it!",
+  "file": "53f50f274ccd.mp3"
+ },
+ {
+  "key": "checkmate! you won! great game!",
+  "text": "Checkmate! You won! Great game!",
+  "file": "3c6ab8479bea.mp3"
+ },
+ {
   "key": "cheerful,",
   "text": "cheerful,",
   "file": "90e671919ffa.mp3"
  },
  {
+  "key": "circle!",
+  "text": "Circle!",
+  "file": "3ff16e8f1768.mp3"
+ },
+ {
+  "key": "circle,",
+  "text": "circle,",
+  "file": "90dc05487397.mp3"
+ },
+ {
   "key": "circle, triangle, square, again and again!",
   "text": "Circle, triangle, square, again and again!",
   "file": "3d66ea7b4a9e.mp3"
+ },
+ {
+  "key": "cloud!",
+  "text": "Cloud!",
+  "file": "32769ee57f63.mp3"
  },
  {
   "key": "cloud,",
@@ -1215,6 +1530,21 @@
   "file": "f43eb2366b95.mp3"
  },
  {
+  "key": "count the dots! fewer dots is smaller.",
+  "text": "Count the dots! Fewer dots is smaller.",
+  "file": "ab189dcf04b7.mp3"
+ },
+ {
+  "key": "count the dots! more dots is bigger.",
+  "text": "Count the dots! More dots is bigger.",
+  "file": "8ea9978eaca6.mp3"
+ },
+ {
+  "key": "count the empty spots!",
+  "text": "Count the empty spots!",
+  "file": "c11b408a2923.mp3"
+ },
+ {
   "key": "count the fish before each ladybug.",
   "text": "Count the fish before each ladybug.",
   "file": "47f33180b051.mp3"
@@ -1228,6 +1558,11 @@
   "key": "count the green circles. what comes after two greens?",
   "text": "Count the green circles. What comes after two greens?",
   "file": "eb1508c87022.mp3"
+ },
+ {
+  "key": "count the jumps from zero!",
+  "text": "Count the jumps from zero!",
+  "file": "8ff1cd06fa4c.mp3"
  },
  {
   "key": "count the purple hearts before each green one.",
@@ -1265,6 +1600,11 @@
   "file": "f67b8304f21e.mp3"
  },
  {
+  "key": "count up, one at a time!",
+  "text": "Count up, one at a time!",
+  "file": "65814f026540.mp3"
+ },
+ {
   "key": "courage is a noun too, even though you cannot touch it!",
   "text": "Courage is a noun too, even though you cannot touch it!",
   "file": "dcdbc8a73e2e.mp3"
@@ -1278,6 +1618,11 @@
   "key": "cup, cow, owl,",
   "text": "cup, cow, owl,",
   "file": "8451b2ca70c4.mp3"
+ },
+ {
+  "key": "cupcake!",
+  "text": "Cupcake!",
+  "file": "2037e60730bc.mp3"
  },
  {
   "key": "cupcake,",
@@ -1360,6 +1705,11 @@
   "file": "3cb86ef2f337.mp3"
  },
  {
+  "key": "do you want to play?",
+  "text": "Do you want to play?",
+  "file": "416ec92d972e.mp3"
+ },
+ {
   "key": "dog,",
   "text": "dog,",
   "file": "bcdddce18764.mp3"
@@ -1378,6 +1728,11 @@
   "key": "dog, cow, owl,",
   "text": "dog, cow, owl,",
   "file": "b48229aa2a43.mp3"
+ },
+ {
+  "key": "dot the dinosaur lives on the moon.",
+  "text": "Dot the dinosaur lives on the moon.",
+  "file": "8f132bcd2a7d.mp3"
  },
  {
   "key": "double means add the number to itself.",
@@ -1410,9 +1765,19 @@
   "file": "13ae1470a4be.mp3"
  },
  {
+  "key": "drag it along the path, or tap the next spot.",
+  "text": "Drag it along the path, or tap the next spot.",
+  "file": "4591993c4cf0.mp3"
+ },
+ {
   "key": "drag the arrow into the box, then press the green play button!",
   "text": "Drag the arrow into the box, then press the green play button!",
   "file": "760666c7b65d.mp3"
+ },
+ {
+  "key": "drag the pieces to make the picture!",
+  "text": "Drag the pieces to make the picture!",
+  "file": "93fbf5c6efe3.mp3"
  },
  {
   "key": "dragon,",
@@ -1455,6 +1820,21 @@
   "file": "79a17db42212.mp3"
  },
  {
+  "key": "each row and column needs one of each picture.",
+  "text": "Each row and column needs one of each picture.",
+  "file": "897c8839dc6a.mp3"
+ },
+ {
+  "key": "each row needs one of each picture.",
+  "text": "Each row needs one of each picture.",
+  "file": "38706c028f73.mp3"
+ },
+ {
+  "key": "each row, column and box needs one of each!",
+  "text": "Each row, column and box needs one of each!",
+  "file": "571e7b4e72c1.mp3"
+ },
+ {
   "key": "eagle, jet, bee,",
   "text": "eagle, jet, bee,",
   "file": "cbb487bd2ef8.mp3"
@@ -1480,9 +1860,19 @@
   "file": "615cb8498512.mp3"
  },
  {
+  "key": "eight and one make nine!",
+  "text": "Eight and one make nine!",
+  "file": "b966b37b80b4.mp3"
+ },
+ {
   "key": "eight and plate rhyme!",
   "text": "Eight and plate rhyme!",
   "file": "39e4504f2b85.mp3"
+ },
+ {
+  "key": "eight and two make ten!",
+  "text": "Eight and two make ten!",
+  "file": "9365649cf575.mp3"
  },
  {
   "key": "eight is the number. ate is eating. eighth is a place in line!",
@@ -1495,9 +1885,64 @@
   "file": "ee0e2222648e.mp3"
  },
  {
+  "key": "eight take away eight is zero!",
+  "text": "Eight take away eight is zero!",
+  "file": "3787e01efe36.mp3"
+ },
+ {
+  "key": "eight take away five is three!",
+  "text": "Eight take away five is three!",
+  "file": "8baa4d9beea1.mp3"
+ },
+ {
+  "key": "eight take away four is four!",
+  "text": "Eight take away four is four!",
+  "file": "e225a4be6369.mp3"
+ },
+ {
+  "key": "eight take away one is seven!",
+  "text": "Eight take away one is seven!",
+  "file": "f4085be5a3b9.mp3"
+ },
+ {
+  "key": "eight take away seven is one!",
+  "text": "Eight take away seven is one!",
+  "file": "339ce319790e.mp3"
+ },
+ {
+  "key": "eight take away six is two!",
+  "text": "Eight take away six is two!",
+  "file": "5894e1c21430.mp3"
+ },
+ {
+  "key": "eight take away three is five!",
+  "text": "Eight take away three is five!",
+  "file": "c1ced0f76f5a.mp3"
+ },
+ {
+  "key": "eight take away two is six!",
+  "text": "Eight take away two is six!",
+  "file": "aa1c295d1c34.mp3"
+ },
+ {
+  "key": "eight!",
+  "text": "Eight!",
+  "file": "84a7cddade7b.mp3"
+ },
+ {
   "key": "eight,",
   "text": "eight,",
   "file": "9f3924bcf25d.mp3"
+ },
+ {
+  "key": "eighteen!",
+  "text": "Eighteen!",
+  "file": "27a6a44a5899.mp3"
+ },
+ {
+  "key": "eighteen,",
+  "text": "eighteen,",
+  "file": "706bd4ac9a46.mp3"
  },
  {
   "key": "eighth,",
@@ -1518,6 +1963,16 @@
   "key": "elderly,",
   "text": "elderly,",
   "file": "ac765cd58190.mp3"
+ },
+ {
+  "key": "eleven!",
+  "text": "Eleven!",
+  "file": "786aa201b223.mp3"
+ },
+ {
+  "key": "eleven,",
+  "text": "eleven,",
+  "file": "8656d23df2dc.mp3"
  },
  {
   "key": "er,",
@@ -1553,6 +2008,16 @@
   "key": "fantastic!",
   "text": "Fantastic!",
   "file": "97e3c3113c3b.mp3"
+ },
+ {
+  "key": "fifteen!",
+  "text": "Fifteen!",
+  "file": "a4493f5a1525.mp3"
+ },
+ {
+  "key": "fifteen,",
+  "text": "fifteen,",
+  "file": "d38d1332f1b7.mp3"
  },
  {
   "key": "find another cupcake. what comes right after it?",
@@ -1605,6 +2070,11 @@
   "file": "d29a4e69f265.mp3"
  },
  {
+  "key": "fish!",
+  "text": "Fish!",
+  "file": "88eba7270fcb.mp3"
+ },
+ {
   "key": "fish,",
   "text": "fish,",
   "file": "4aaf01593821.mp3"
@@ -1613,6 +2083,31 @@
   "key": "fish, fish, ladybug. two fish every time!",
   "text": "Fish, fish, ladybug. Two fish every time!",
   "file": "135bf265f9f3.mp3"
+ },
+ {
+  "key": "five and five make ten!",
+  "text": "Five and five make ten!",
+  "file": "7f5a1a900240.mp3"
+ },
+ {
+  "key": "five and four make nine!",
+  "text": "Five and four make nine!",
+  "file": "b626f57209ae.mp3"
+ },
+ {
+  "key": "five and one make six!",
+  "text": "Five and one make six!",
+  "file": "13a5ce3d8092.mp3"
+ },
+ {
+  "key": "five and three make eight!",
+  "text": "Five and three make eight!",
+  "file": "08e8f820fc15.mp3"
+ },
+ {
+  "key": "five and two make seven!",
+  "text": "Five and two make seven!",
+  "file": "6b8022acc9ac.mp3"
  },
  {
   "key": "five apples is more than two!",
@@ -1645,9 +2140,44 @@
   "file": "537483429474.mp3"
  },
  {
+  "key": "five take away five is zero!",
+  "text": "Five take away five is zero!",
+  "file": "a21502414cc6.mp3"
+ },
+ {
+  "key": "five take away four is one!",
+  "text": "Five take away four is one!",
+  "file": "6d7e65f3b244.mp3"
+ },
+ {
+  "key": "five take away one is four!",
+  "text": "Five take away one is four!",
+  "file": "072f6573e425.mp3"
+ },
+ {
+  "key": "five take away three is two!",
+  "text": "Five take away three is two!",
+  "file": "54212bb30909.mp3"
+ },
+ {
+  "key": "five take away two is three!",
+  "text": "Five take away two is three!",
+  "file": "9faaa000cf19.mp3"
+ },
+ {
   "key": "five times five is twenty-five!",
   "text": "Five times five is twenty-five!",
   "file": "afaf203a3062.mp3"
+ },
+ {
+  "key": "five!",
+  "text": "Five!",
+  "file": "cb12ead1bbef.mp3"
+ },
+ {
+  "key": "five,",
+  "text": "five,",
+  "file": "b39ac520f013.mp3"
  },
  {
   "key": "five, ten, fifteen, twenty. up by five!",
@@ -1660,9 +2190,29 @@
   "file": "a253fab328f8.mp3"
  },
  {
+  "key": "flower!",
+  "text": "Flower!",
+  "file": "9b99668208b3.mp3"
+ },
+ {
   "key": "flower,",
   "text": "flower,",
   "file": "2f066cf0fe87.mp3"
+ },
+ {
+  "key": "flying kites is more fun with a friend!",
+  "text": "Flying kites is more fun with a friend!",
+  "file": "1b10caa6f20a.mp3"
+ },
+ {
+  "key": "follow me!",
+  "text": "Follow me!",
+  "file": "718149340f77.mp3"
+ },
+ {
+  "key": "follow the glowing path!",
+  "text": "Follow the glowing path!",
+  "file": "48ba837bcc7f.mp3"
  },
  {
   "key": "follow the sparkly dots. use one arrow for each step!",
@@ -1705,6 +2255,36 @@
   "file": "735094a2ea7a.mp3"
  },
  {
+  "key": "four and five make nine!",
+  "text": "Four and five make nine!",
+  "file": "b85a5367c73d.mp3"
+ },
+ {
+  "key": "four and four make eight!",
+  "text": "Four and four make eight!",
+  "file": "4b7bc411d3fa.mp3"
+ },
+ {
+  "key": "four and one make five!",
+  "text": "Four and one make five!",
+  "file": "08c87a895db8.mp3"
+ },
+ {
+  "key": "four and six make ten!",
+  "text": "Four and six make ten!",
+  "file": "4ab648ee759e.mp3"
+ },
+ {
+  "key": "four and three make seven!",
+  "text": "Four and three make seven!",
+  "file": "bff52025a7f5.mp3"
+ },
+ {
+  "key": "four and two make six!",
+  "text": "Four and two make six!",
+  "file": "8288ce80a8a7.mp3"
+ },
+ {
   "key": "four fish swimming by!",
   "text": "Four fish swimming by!",
   "file": "d59ea939d6ef.mp3"
@@ -1740,14 +2320,54 @@
   "file": "757bfdae618a.mp3"
  },
  {
+  "key": "four take away four is zero!",
+  "text": "Four take away four is zero!",
+  "file": "a5c0473451ea.mp3"
+ },
+ {
+  "key": "four take away one is three!",
+  "text": "Four take away one is three!",
+  "file": "a3c2487f62f8.mp3"
+ },
+ {
+  "key": "four take away three is one!",
+  "text": "Four take away three is one!",
+  "file": "aae244295846.mp3"
+ },
+ {
+  "key": "four take away two is two!",
+  "text": "Four take away two is two!",
+  "file": "037031326db0.mp3"
+ },
+ {
   "key": "four times four times four is sixty-four!",
   "text": "Four times four times four is sixty-four!",
   "file": "8ffd8f151f53.mp3"
  },
  {
+  "key": "four!",
+  "text": "Four!",
+  "file": "7f337e6f4aa7.mp3"
+ },
+ {
+  "key": "four,",
+  "text": "four,",
+  "file": "dc4c105c3723.mp3"
+ },
+ {
   "key": "four, five, six, seven!",
   "text": "Four, five, six, seven!",
   "file": "2d40fcb056c6.mp3"
+ },
+ {
+  "key": "fourteen!",
+  "text": "Fourteen!",
+  "file": "4d5fb86d8ecf.mp3"
+ },
+ {
+  "key": "fourteen,",
+  "text": "fourteen,",
+  "file": "6292a995a0ed.mp3"
  },
  {
   "key": "fourteen, fifteen, sixteen, seventeen, eighteen!",
@@ -1773,6 +2393,11 @@
   "key": "frantic,",
   "text": "frantic,",
   "file": "0d54353b4467.mp3"
+ },
+ {
+  "key": "friends help each other!",
+  "text": "Friends help each other!",
+  "file": "2954fc36e2f8.mp3"
  },
  {
   "key": "fruits are sweet and grow on trees, bushes or vines.",
@@ -1830,6 +2455,16 @@
   "file": "2a6074efb796.mp3"
  },
  {
+  "key": "good game!",
+  "text": "Good game!",
+  "file": "b5c6235fc5c3.mp3"
+ },
+ {
+  "key": "good morning!",
+  "text": "Good morning!",
+  "file": "bfba329febe2.mp3"
+ },
+ {
   "key": "good try! here comes another word.",
   "text": "Good try! Here comes another word.",
   "file": "b5581d60d3b2.mp3"
@@ -1875,6 +2510,11 @@
   "file": "32de1fb62013.mp3"
  },
  {
+  "key": "green triangle!",
+  "text": "Green triangle!",
+  "file": "4963c1fcc30a.mp3"
+ },
+ {
   "key": "green triangle,",
   "text": "green triangle,",
   "file": "9d38035219d0.mp3"
@@ -1903,6 +2543,16 @@
   "key": "half of twelve is six!",
   "text": "Half of twelve is six!",
   "file": "93fc39cbd363.mp3"
+ },
+ {
+  "key": "happy birthday!",
+  "text": "Happy birthday!",
+  "file": "ac0a7f087abe.mp3"
+ },
+ {
+  "key": "happy birthday, dot! i came to your party!",
+  "text": "Happy birthday, Dot! I came to your party!",
+  "file": "2148d695cc96.mp3"
  },
  {
   "key": "happy, climb, explore,",
@@ -1940,6 +2590,16 @@
   "file": "cb4b83753926.mp3"
  },
  {
+  "key": "hello, friend!",
+  "text": "Hello, friend!",
+  "file": "835f91d095d0.mp3"
+ },
+ {
+  "key": "help the animal get to the treat!",
+  "text": "Help the animal get to the treat!",
+  "file": "9ae06fdbc136.mp3"
+ },
+ {
   "key": "help the robot reach the star!",
   "text": "Help the robot reach the star!",
   "file": "0df6aec15a5a.mp3"
@@ -1975,14 +2635,39 @@
   "file": "2eaf91bbeff8.mp3"
  },
  {
+  "key": "here's a hint! move the glowing piece to the green spot.",
+  "text": "Here’s a hint! Move the glowing piece to the green spot.",
+  "file": "ac3930a42454.mp3"
+ },
+ {
   "key": "here's a hint! see how the numbers change.",
   "text": "Here’s a hint! See how the numbers change.",
   "file": "b61f3fb87321.mp3"
  },
  {
+  "key": "here's a hint! tap the green spot.",
+  "text": "Here’s a hint! Tap the green spot.",
+  "file": "6e2291307e43.mp3"
+ },
+ {
   "key": "here's a hint! watch the next word hop in.",
   "text": "Here’s a hint! Watch the next word hop in.",
   "file": "da9a4c1a1672.mp3"
+ },
+ {
+  "key": "hexagon!",
+  "text": "Hexagon!",
+  "file": "4acfddfae06c.mp3"
+ },
+ {
+  "key": "hexagon,",
+  "text": "hexagon,",
+  "file": "ed89099264f1.mp3"
+ },
+ {
+  "key": "hi there! nice to see you!",
+  "text": "Hi there! Nice to see you!",
+  "file": "92ff9564890f.mp3"
  },
  {
   "key": "hi! let's play and learn together.",
@@ -2040,6 +2725,11 @@
   "file": "13a87e0aced3.mp3"
  },
  {
+  "key": "hop on my shoulders, lulu!",
+  "text": "Hop on my shoulders, Lulu!",
+  "file": "374bb8c59bc0.mp3"
+ },
+ {
   "key": "hop, mop, top and pop. same ending, same family!",
   "text": "Hop, mop, top and pop. Same ending, same family!",
   "file": "6a2d71240fb7.mp3"
@@ -2048,6 +2738,21 @@
   "key": "hot and cold are opposites!",
   "text": "Hot and cold are opposites!",
   "file": "8a106c0aa070.mp3"
+ },
+ {
+  "key": "how many apples?",
+  "text": "How many apples?",
+  "file": "574672a52faa.mp3"
+ },
+ {
+  "key": "how many are left?",
+  "text": "How many are left?",
+  "file": "b7de58d28b58.mp3"
+ },
+ {
+  "key": "how many balloons?",
+  "text": "How many balloons?",
+  "file": "989e518d4924.mp3"
  },
  {
   "key": "how many balloons? only count the balloons!",
@@ -2060,6 +2765,26 @@
   "file": "55a42da214e1.mp3"
  },
  {
+  "key": "how many clouds?",
+  "text": "How many clouds?",
+  "file": "8bf48c19f5d8.mp3"
+ },
+ {
+  "key": "how many cubes in all?",
+  "text": "How many cubes in all?",
+  "file": "203fcc9114e0.mp3"
+ },
+ {
+  "key": "how many cupcakes?",
+  "text": "How many cupcakes?",
+  "file": "1f424d9aa594.mp3"
+ },
+ {
+  "key": "how many fish?",
+  "text": "How many fish?",
+  "file": "1bd6d4d0e2e0.mp3"
+ },
+ {
   "key": "how many fish? only count the fish!",
   "text": "How many fish? Only count the fish!",
   "file": "a8965ea93851.mp3"
@@ -2068,6 +2793,21 @@
   "key": "how many fish? only count the fish, nothing else!",
   "text": "How many fish? Only count the fish, nothing else!",
   "file": "8d61b92326ea.mp3"
+ },
+ {
+  "key": "how many flowers?",
+  "text": "How many flowers?",
+  "file": "caf662528b4a.mp3"
+ },
+ {
+  "key": "how many in all?",
+  "text": "How many in all?",
+  "file": "c4f4c91a361d.mp3"
+ },
+ {
+  "key": "how many ladybugs?",
+  "text": "How many ladybugs?",
+  "file": "d5e4018916a4.mp3"
  },
  {
   "key": "how many ladybugs? count them, then tap the number.",
@@ -2080,6 +2820,16 @@
   "file": "5111d31d3908.mp3"
  },
  {
+  "key": "how many moons?",
+  "text": "How many moons?",
+  "file": "5903a830387f.mp3"
+ },
+ {
+  "key": "how many more make ten?",
+  "text": "How many more make ten?",
+  "file": "32f6196fa401.mp3"
+ },
+ {
   "key": "how many red hearts? check the shape and the color!",
   "text": "How many red hearts? Check the shape and the color!",
   "file": "be6fee1a8e12.mp3"
@@ -2088,6 +2838,71 @@
   "key": "how much bigger is each number than the one before?",
   "text": "How much bigger is each number than the one before?",
   "file": "af846dc43fe7.mp3"
+ },
+ {
+  "key": "i am big and strong. i can help!",
+  "text": "I am big and strong. I can help!",
+  "file": "c5fc69069814.mp3"
+ },
+ {
+  "key": "i am sleepy. good night!",
+  "text": "I am sleepy. Good night!",
+  "file": "2700518fe9df.mp3"
+ },
+ {
+  "key": "i am so hungry!",
+  "text": "I am so hungry!",
+  "file": "065490b0defb.mp3"
+ },
+ {
+  "key": "i brought you a present!",
+  "text": "I brought you a present!",
+  "file": "d7c039899153.mp3"
+ },
+ {
+  "key": "i can help you!",
+  "text": "I can help you!",
+  "file": "4e2c5f692f9d.mp3"
+ },
+ {
+  "key": "i can reach it now!",
+  "text": "I can reach it now!",
+  "file": "9fd73d93004e.mp3"
+ },
+ {
+  "key": "i cannot reach it!",
+  "text": "I cannot reach it!",
+  "file": "4f8807abbf0c.mp3"
+ },
+ {
+  "key": "i did it!",
+  "text": "I did it!",
+  "file": "ace442514914.mp3"
+ },
+ {
+  "key": "i got it! thank you, bo!",
+  "text": "I got it! Thank you, Bo!",
+  "file": "2b7e0edb1fa8.mp3"
+ },
+ {
+  "key": "i have an umbrella. come close, lulu!",
+  "text": "I have an umbrella. Come close, Lulu!",
+  "file": "c8c34b542509.mp3"
+ },
+ {
+  "key": "i love to swim! i will get it.",
+  "text": "I love to swim! I will get it.",
+  "file": "97c08ca2db43.mp3"
+ },
+ {
+  "key": "i love you!",
+  "text": "I love you!",
+  "file": "0a87d68e9048.mp3"
+ },
+ {
+  "key": "i wish a friend could come to my party.",
+  "text": "I wish a friend could come to my party.",
+  "file": "36e5cd6f56d6.mp3"
  },
  {
   "key": "i,",
@@ -2105,6 +2920,11 @@
   "file": "5e26b679cf76.mp3"
  },
  {
+  "key": "inside was a bouncy ball for everyone to share!",
+  "text": "Inside was a bouncy ball for everyone to share!",
+  "file": "8aace4112643.mp3"
+ },
+ {
   "key": "into,",
   "text": "into,",
   "file": "337135bf3700.mp3"
@@ -2120,9 +2940,34 @@
   "file": "02b52b38de95.mp3"
  },
  {
+  "key": "it moved! hooray!",
+  "text": "It moved! Hooray!",
+  "file": "4595fa15ec69.mp3"
+ },
+ {
   "key": "it must be red and a heart. check each one.",
   "text": "It must be red and a heart. Check each one.",
   "file": "6a19990d12b2.mp3"
+ },
+ {
+  "key": "it snowed all night long!",
+  "text": "It snowed all night long!",
+  "file": "509e5f319d74.mp3"
+ },
+ {
+  "key": "it will not move at all!",
+  "text": "It will not move at all!",
+  "file": "1b79d8ec37b1.mp3"
+ },
+ {
+  "key": "it will not move! i need help.",
+  "text": "It will not move! I need help.",
+  "file": "4e5c7a9a65ad.mp3"
+ },
+ {
+  "key": "it's a tie! great game!",
+  "text": "It’s a tie! Great game!",
+  "file": "aa2bb2dfa321.mp3"
  },
  {
   "key": "it,",
@@ -2133,6 +2978,11 @@
   "key": "it.",
   "text": "it.",
   "file": "7ab962e80665.mp3"
+ },
+ {
+  "key": "jigsaw!",
+  "text": "Jigsaw!",
+  "file": "6655c946bc95.mp3"
  },
  {
   "key": "jolly, cheerful, glum,",
@@ -2160,6 +3010,31 @@
   "file": "d5ca48e89e5c.mp3"
  },
  {
+  "key": "jump again!",
+  "text": "Jump again!",
+  "file": "25c64ec43019.mp3"
+ },
+ {
+  "key": "jump!",
+  "text": "Jump!",
+  "file": "1ef01ac0ff32.mp3"
+ },
+ {
+  "key": "just one step at a time!",
+  "text": "Just one step at a time!",
+  "file": "688bcec225bc.mp3"
+ },
+ {
+  "key": "keep jumping! tap a glowing spot.",
+  "text": "Keep jumping! Tap a glowing spot.",
+  "file": "d87b7f3bfb68.mp3"
+ },
+ {
+  "key": "keep your king safe! tap a glowing piece.",
+  "text": "Keep your king safe! Tap a glowing piece.",
+  "file": "b4f2c230f6e4.mp3"
+ },
+ {
   "key": "kind,",
   "text": "kind,",
   "file": "8ffae5beabfa.mp3"
@@ -2168,6 +3043,31 @@
   "key": "kindness is a noun. you can show kindness!",
   "text": "Kindness is a noun. You can show kindness!",
   "file": "d134b5e89fee.mp3"
+ },
+ {
+  "key": "king me!",
+  "text": "King me!",
+  "file": "b89db624a002.mp3"
+ },
+ {
+  "key": "kings can move backward too!",
+  "text": "Kings can move backward too!",
+  "file": "e6e4bb49162c.mp3"
+ },
+ {
+  "key": "knight!",
+  "text": "Knight!",
+  "file": "913162e01dd5.mp3"
+ },
+ {
+  "key": "la la la! i love to sing!",
+  "text": "La la la! I love to sing!",
+  "file": "6658a580aba3.mp3"
+ },
+ {
+  "key": "ladybug!",
+  "text": "Ladybug!",
+  "file": "0492a3bf0187.mp3"
  },
  {
   "key": "ladybug,",
@@ -2195,6 +3095,121 @@
   "file": "62c64e16e4cf.mp3"
  },
  {
+  "key": "let's add!",
+  "text": "Let's add!",
+  "file": "b4bc313deed3.mp3"
+ },
+ {
+  "key": "let's compare numbers!",
+  "text": "Let's compare numbers!",
+  "file": "3f348c09046d.mp3"
+ },
+ {
+  "key": "let's count on!",
+  "text": "Let's count on!",
+  "file": "e1e13d54219b.mp3"
+ },
+ {
+  "key": "let's count some more! tap each one.",
+  "text": "Let's count some more! Tap each one.",
+  "file": "9cb6abcb8a92.mp3"
+ },
+ {
+  "key": "let's count tens and ones!",
+  "text": "Let's count tens and ones!",
+  "file": "d50b0d779047.mp3"
+ },
+ {
+  "key": "let's count the ones that stay!",
+  "text": "Let's count the ones that stay!",
+  "file": "4c51f11d8b23.mp3"
+ },
+ {
+  "key": "let's count them all together!",
+  "text": "Let's count them all together!",
+  "file": "3e0d74e25982.mp3"
+ },
+ {
+  "key": "let's count! tap each one as you count.",
+  "text": "Let's count! Tap each one as you count.",
+  "file": "d933b12ea98c.mp3"
+ },
+ {
+  "key": "let's dance!",
+  "text": "Let's dance!",
+  "file": "f85898fedc87.mp3"
+ },
+ {
+  "key": "let's fill the ten-frame!",
+  "text": "Let's fill the ten-frame!",
+  "file": "74b70fa12f4f.mp3"
+ },
+ {
+  "key": "let's find numbers on the line!",
+  "text": "Let's find numbers on the line!",
+  "file": "87365294b3f8.mp3"
+ },
+ {
+  "key": "let's find shapes!",
+  "text": "Let's find shapes!",
+  "file": "36af76e26968.mp3"
+ },
+ {
+  "key": "let's find the pattern!",
+  "text": "Let's find the pattern!",
+  "file": "8f9cef734df2.mp3"
+ },
+ {
+  "key": "let's go sledding, kit!",
+  "text": "Let's go sledding, Kit!",
+  "file": "7447759b53a9.mp3"
+ },
+ {
+  "key": "let's have a race!",
+  "text": "Let's have a race!",
+  "file": "3f890a1db99f.mp3"
+ },
+ {
+  "key": "let's keep playing!",
+  "text": "Let’s keep playing!",
+  "file": "5fb4be29d957.mp3"
+ },
+ {
+  "key": "let's look again!",
+  "text": "Let's look again!",
+  "file": "702bd390c34f.mp3"
+ },
+ {
+  "key": "let's look at two groups!",
+  "text": "Let's look at two groups!",
+  "file": "3bb10987e918.mp3"
+ },
+ {
+  "key": "let's play catch again!",
+  "text": "Let's play catch again!",
+  "file": "468946e786b5.mp3"
+ },
+ {
+  "key": "let's play together!",
+  "text": "Let's play together!",
+  "file": "9af2e6944305.mp3"
+ },
+ {
+  "key": "let's push it together!",
+  "text": "Let's push it together!",
+  "file": "14d603ebcf93.mp3"
+ },
+ {
+  "key": "let's put two groups together!",
+  "text": "Let's put two groups together!",
+  "file": "abd563f8b944.mp3"
+ },
+ {
+  "key": "let's share!",
+  "text": "Let's share!",
+  "file": "3e6144284f94.mp3"
+ },
+ {
   "key": "light blue!",
   "text": "Light blue!",
   "file": "30bb49f122b3.mp3"
@@ -2205,6 +3220,16 @@
   "file": "a18834947e40.mp3"
  },
  {
+  "key": "little grid! three pictures.",
+  "text": "Little grid! Three pictures.",
+  "file": "4c18614e8e6b.mp3"
+ },
+ {
+  "key": "little jigsaw! six big pieces.",
+  "text": "Little jigsaw! Six big pieces.",
+  "file": "777c91990eb7.mp3"
+ },
+ {
   "key": "little machine! beep boop, picture puzzles!",
   "text": "Little machine! Beep boop, picture puzzles!",
   "file": "0c31f1461c60.mp3"
@@ -2213,6 +3238,16 @@
   "key": "little machine! easy puzzles.",
   "text": "Little machine! Easy puzzles.",
   "file": "10564591cdfe.mp3"
+ },
+ {
+  "key": "little maze! a short walk.",
+  "text": "Little maze! A short walk.",
+  "file": "c4c9e0677f5f.mp3"
+ },
+ {
+  "key": "little slide! three tiles.",
+  "text": "Little slide! Three tiles.",
+  "file": "da4317a9fca0.mp3"
  },
  {
   "key": "lived,",
@@ -2270,6 +3305,11 @@
   "file": "25394c0470b5.mp3"
  },
  {
+  "key": "look at the top row!",
+  "text": "Look at the top row!",
+  "file": "df7c216db409.mp3"
+ },
+ {
   "key": "look at three numbers in a row. how are they linked?",
   "text": "Look at three numbers in a row. How are they linked?",
   "file": "1bbabe73a501.mp3"
@@ -2283,6 +3323,21 @@
   "key": "look for pairs. two of each!",
   "text": "Look for pairs. Two of each!",
   "file": "9cf0dc28acb8.mp3"
+ },
+ {
+  "key": "look for the glowing spot!",
+  "text": "Look for the glowing spot!",
+  "file": "bc39fec7bba9.mp3"
+ },
+ {
+  "key": "look how high i can jump!",
+  "text": "Look how high I can jump!",
+  "file": "b561385aff2d.mp3"
+ },
+ {
+  "key": "look how high my kite can fly!",
+  "text": "Look how high my kite can fly!",
+  "file": "f95582c4c3f1.mp3"
  },
  {
   "key": "look where the star is. go left, then down!",
@@ -2300,9 +3355,24 @@
   "file": "50679c1265a4.mp3"
  },
  {
+  "key": "loop school!",
+  "text": "Loop School!",
+  "file": "c8ee96e59b63.mp3"
+ },
+ {
   "key": "loud,",
   "text": "loud,",
   "file": "83eb2f1cae13.mp3"
+ },
+ {
+  "key": "lulu and bo flew the kite together.",
+  "text": "Lulu and Bo flew the kite together.",
+  "file": "d7ca1bd6bb51.mp3"
+ },
+ {
+  "key": "lulu the bunny had a bright new kite.",
+  "text": "Lulu the bunny had a bright new kite.",
+  "file": "572027b99680.mp3"
  },
  {
   "key": "ly,",
@@ -2313,6 +3383,11 @@
   "key": "make a long sentence about the beach!",
   "text": "Make a long sentence about the beach!",
   "file": "2a66e07235e2.mp3"
+ },
+ {
+  "key": "make a new movie, or pick one of yours!",
+  "text": "Make a new movie, or pick one of yours!",
+  "file": "6380f9b79737.mp3"
  },
  {
   "key": "make a sentence about dinosaurs!",
@@ -2330,6 +3405,11 @@
   "file": "d9e86285ea4c.mp3"
  },
  {
+  "key": "make a wish, dot!",
+  "text": "Make a wish, Dot!",
+  "file": "acf975745a7a.mp3"
+ },
+ {
   "key": "make an excited sentence. watch the comma!",
   "text": "Make an excited sentence. Watch the comma!",
   "file": "b57d5abd01e4.mp3"
@@ -2343,6 +3423,46 @@
   "key": "map,",
   "text": "map,",
   "file": "7bbfc0aca67b.mp3"
+ },
+ {
+  "key": "match them up! the group that runs out has fewer.",
+  "text": "Match them up! The group that runs out has fewer.",
+  "file": "9ae83404f186.mp3"
+ },
+ {
+  "key": "match them up! the group with extras has more.",
+  "text": "Match them up! The group with extras has more.",
+  "file": "c4f705fbe399.mp3"
+ },
+ {
+  "key": "math!",
+  "text": "Math!",
+  "file": "40c7d7c4e3fd.mp3"
+ },
+ {
+  "key": "max and lulu picked apples on the farm.",
+  "text": "Max and Lulu picked apples on the farm.",
+  "file": "de8da6021645.mp3"
+ },
+ {
+  "key": "max and lulu shared the big umbrella.",
+  "text": "Max and Lulu shared the big umbrella.",
+  "file": "5c60eae14a08.mp3"
+ },
+ {
+  "key": "max the dog and pip the penguin went to the beach.",
+  "text": "Max the dog and Pip the penguin went to the beach.",
+  "file": "ebcffb861972.mp3"
+ },
+ {
+  "key": "max threw the disc really, really far.",
+  "text": "Max threw the disc really, really far.",
+  "file": "4ec98dfca425.mp3"
+ },
+ {
+  "key": "mazes!",
+  "text": "Mazes!",
+  "file": "4833a2560e72.mp3"
  },
  {
   "key": "mice,",
@@ -2388,6 +3508,11 @@
   "key": "modern,",
   "text": "modern,",
   "file": "a11fa2f87e73.mp3"
+ },
+ {
+  "key": "moon!",
+  "text": "Moon!",
+  "file": "dc0adb37d6a0.mp3"
  },
  {
   "key": "moon,",
@@ -2440,6 +3565,21 @@
   "file": "56d104e906d5.mp3"
  },
  {
+  "key": "my painting!",
+  "text": "My painting!",
+  "file": "65790dcc7966.mp3"
+ },
+ {
+  "key": "my very own movie!",
+  "text": "My very own movie!",
+  "file": "71a34b37415f.mp3"
+ },
+ {
+  "key": "my wish came true. you are here!",
+  "text": "My wish came true. You are here!",
+  "file": "340c005745b1.mp3"
+ },
+ {
   "key": "my,",
   "text": "My,",
   "file": "d2e5312f92a9.mp3"
@@ -2485,9 +3625,79 @@
   "file": "70192537ba01.mp3"
  },
  {
+  "key": "nine and one make ten!",
+  "text": "Nine and one make ten!",
+  "file": "d3e30a1d06eb.mp3"
+ },
+ {
+  "key": "nine take away eight is one!",
+  "text": "Nine take away eight is one!",
+  "file": "93bfd892e9fb.mp3"
+ },
+ {
+  "key": "nine take away five is four!",
+  "text": "Nine take away five is four!",
+  "file": "19bc46f64c64.mp3"
+ },
+ {
+  "key": "nine take away four is five!",
+  "text": "Nine take away four is five!",
+  "file": "b4f8e134b9d5.mp3"
+ },
+ {
+  "key": "nine take away nine is zero!",
+  "text": "Nine take away nine is zero!",
+  "file": "125dfbe95700.mp3"
+ },
+ {
+  "key": "nine take away one is eight!",
+  "text": "Nine take away one is eight!",
+  "file": "51142a303918.mp3"
+ },
+ {
+  "key": "nine take away seven is two!",
+  "text": "Nine take away seven is two!",
+  "file": "e4b8980a7402.mp3"
+ },
+ {
+  "key": "nine take away six is three!",
+  "text": "Nine take away six is three!",
+  "file": "5ebaa333a7fb.mp3"
+ },
+ {
+  "key": "nine take away three is six!",
+  "text": "Nine take away three is six!",
+  "file": "a7743de190a0.mp3"
+ },
+ {
+  "key": "nine take away two is seven!",
+  "text": "Nine take away two is seven!",
+  "file": "5fe799f6e0d8.mp3"
+ },
+ {
+  "key": "nine!",
+  "text": "Nine!",
+  "file": "ed6cee1a18f3.mp3"
+ },
+ {
+  "key": "nine,",
+  "text": "nine,",
+  "file": "11f8c54b0102.mp3"
+ },
+ {
   "key": "nine, then ten. ten is all your fingers!",
   "text": "Nine, then ten. Ten is all your fingers!",
   "file": "fda39a8034b1.mp3"
+ },
+ {
+  "key": "nineteen!",
+  "text": "Nineteen!",
+  "file": "c8f76a4dccda.mp3"
+ },
+ {
+  "key": "nineteen,",
+  "text": "nineteen,",
+  "file": "bf2d7eec9030.mp3"
  },
  {
   "key": "nineteen, then twenty. two tens!",
@@ -2495,9 +3705,34 @@
   "file": "608a4b41372e.mp3"
  },
  {
+  "key": "no room for a new movie. ask a grown-up!",
+  "text": "No room for a new movie. Ask a grown-up!",
+  "file": "ae062c81b29b.mp3"
+ },
+ {
+  "key": "nobody took a piece for a long time.",
+  "text": "Nobody took a piece for a long time.",
+  "file": "93286039157e.mp3"
+ },
+ {
   "key": "not quite. you can do it!",
   "text": "Not quite. You can do it!",
   "file": "3af603acf7ec.mp3"
+ },
+ {
+  "key": "not that one here. try another picture!",
+  "text": "Not that one here. Try another picture!",
+  "file": "79eb9ff8f1ad.mp3"
+ },
+ {
+  "key": "nothing to wear!",
+  "text": "Nothing to wear!",
+  "file": "e6e82d8741dc.mp3"
+ },
+ {
+  "key": "now catch these stars!",
+  "text": "Now catch these stars!",
+  "file": "387bd12be16e.mp3"
  },
  {
   "key": "now mix two kinds of arrows to reach the star!",
@@ -2505,9 +3740,19 @@
   "file": "9c029181842b.mp3"
  },
  {
+  "key": "now tap where it should go!",
+  "text": "Now tap where it should go!",
+  "file": "0103213c05ef.mp3"
+ },
+ {
   "key": "now the machine cuts each number in half. what comes next?",
   "text": "Now the machine cuts each number in half. What comes next?",
   "file": "8a4198403a2f.mp3"
+ },
+ {
+  "key": "now we are nice and dry!",
+  "text": "Now we are nice and dry!",
+  "file": "9987e5760d9d.mp3"
  },
  {
   "key": "now you have all four arrows! which ones does the robot need?",
@@ -2523,6 +3768,26 @@
   "key": "o,",
   "text": "o,",
   "file": "4537df470b53.mp3"
+ },
+ {
+  "key": "oh no! a party needs a cake.",
+  "text": "Oh no! A party needs a cake.",
+  "file": "60ea5f6a77f6.mp3"
+ },
+ {
+  "key": "oh no! drip, drop! it is raining!",
+  "text": "Oh no! Drip, drop! It is raining!",
+  "file": "b4d662a323d6.mp3"
+ },
+ {
+  "key": "oh no! i cannot swim that far.",
+  "text": "Oh no! I cannot swim that far.",
+  "file": "105875cfb567.mp3"
+ },
+ {
+  "key": "oh no! my kite is stuck up there.",
+  "text": "Oh no! My kite is stuck up there.",
+  "file": "5bf0db478ba4.mp3"
  },
  {
   "key": "oh no, a gap in the loop! which picture fills it?",
@@ -2550,6 +3815,61 @@
   "file": "6c6ccf153fa6.mp3"
  },
  {
+  "key": "once upon a time!",
+  "text": "Once upon a time!",
+  "file": "0a486d374260.mp3"
+ },
+ {
+  "key": "one after the other!",
+  "text": "One after the other!",
+  "file": "4ee75e427f71.mp3"
+ },
+ {
+  "key": "one and eight make nine!",
+  "text": "One and eight make nine!",
+  "file": "7d08faf4b241.mp3"
+ },
+ {
+  "key": "one and five make six!",
+  "text": "One and five make six!",
+  "file": "39fcadeca793.mp3"
+ },
+ {
+  "key": "one and four make five!",
+  "text": "One and four make five!",
+  "file": "1066a9ce2939.mp3"
+ },
+ {
+  "key": "one and nine make ten!",
+  "text": "One and nine make ten!",
+  "file": "a6b38762dbeb.mp3"
+ },
+ {
+  "key": "one and one make two!",
+  "text": "One and one make two!",
+  "file": "a38c3b224f76.mp3"
+ },
+ {
+  "key": "one and seven make eight!",
+  "text": "One and seven make eight!",
+  "file": "921ee390b78d.mp3"
+ },
+ {
+  "key": "one and six make seven!",
+  "text": "One and six make seven!",
+  "file": "634cec910140.mp3"
+ },
+ {
+  "key": "one and three make four!",
+  "text": "One and three make four!",
+  "file": "57939387aa6e.mp3"
+ },
+ {
+  "key": "one and two make three!",
+  "text": "One and two make three!",
+  "file": "28beeeb876dc.mp3"
+ },
+ {
   "key": "one balloon, then two, then three. it grows!",
   "text": "One balloon, then two, then three. It grows!",
   "file": "dac2b06ca975.mp3"
@@ -2563,6 +3883,11 @@
   "key": "one box, two what? pick the right spelling.",
   "text": "One box, two what? Pick the right spelling.",
   "file": "5b1f81d180e5.mp3"
+ },
+ {
+  "key": "one day, pip found a big box!",
+  "text": "One day, Pip found a big box!",
+  "file": "413ca23f1552.mp3"
  },
  {
   "key": "one diamond, then count the hearts.",
@@ -2600,6 +3925,11 @@
   "file": "b9101e3c2903.mp3"
  },
  {
+  "key": "one rook guards a row. the other one gives check!",
+  "text": "One rook guards a row. The other one gives check!",
+  "file": "99a78d7ad3c2.mp3"
+ },
+ {
   "key": "one sheep, two sheep. it does not change!",
   "text": "One sheep, two sheep. It does not change!",
   "file": "ed0945f9022e.mp3"
@@ -2620,6 +3950,21 @@
   "file": "aaa2003e765f.mp3"
  },
  {
+  "key": "one windy day, she took it to the meadow.",
+  "text": "One windy day, she took it to the meadow.",
+  "file": "fe6d983c042d.mp3"
+ },
+ {
+  "key": "one!",
+  "text": "One!",
+  "file": "bc61c414f24f.mp3"
+ },
+ {
+  "key": "one,",
+  "text": "one,",
+  "file": "9708503d67d0.mp3"
+ },
+ {
   "key": "one, two, three, four balloons!",
   "text": "One, two, three, four balloons!",
   "file": "f5e394fecb1f.mp3"
@@ -2635,6 +3980,11 @@
   "file": "15db8e025b5a.mp3"
  },
  {
+  "key": "one, two, three, push!",
+  "text": "One, two, three, push!",
+  "file": "1d858c8bfee6.mp3"
+ },
+ {
   "key": "one, two, three. three ladybugs!",
   "text": "One, two, three. Three ladybugs!",
   "file": "c26f750820a4.mp3"
@@ -2643,6 +3993,16 @@
   "key": "one, two. two moons!",
   "text": "One, two. Two moons!",
   "file": "2c0a22a100e9.mp3"
+ },
+ {
+  "key": "only a tile next to the empty spot can slide.",
+  "text": "Only a tile next to the empty spot can slide.",
+  "file": "0166e1e25bd3.mp3"
+ },
+ {
+  "key": "only one picture fits here!",
+  "text": "Only one picture fits here!",
+  "file": "60580fe93f8f.mp3"
  },
  {
   "key": "ooh, so close! try a different one.",
@@ -2658,6 +4018,11 @@
   "key": "oops! tap to try again.",
   "text": "Oops! Tap to try again.",
   "file": "e6122d8f659a.mp3"
+ },
+ {
+  "key": "oops! the disc went into the sea.",
+  "text": "Oops! The disc went into the sea.",
+  "file": "02666c37110a.mp3"
  },
  {
   "key": "oops, bump! can you fix the arrows?",
@@ -3160,6 +4525,11 @@
   "file": "7535834df3f2.mp3"
  },
  {
+  "key": "or circle?",
+  "text": "or circle?",
+  "file": "5509a2578eec.mp3"
+ },
+ {
   "key": "or cloud?",
   "text": "or cloud?",
   "file": "ed6859ecc874.mp3"
@@ -3250,6 +4620,11 @@
   "file": "9f07d250b48b.mp3"
  },
  {
+  "key": "or eighteen?",
+  "text": "or eighteen?",
+  "file": "d6981305abaa.mp3"
+ },
+ {
   "key": "or eighth?",
   "text": "or eighth?",
   "file": "27b93a8f5cde.mp3"
@@ -3263,6 +4638,11 @@
   "key": "or elderly?",
   "text": "or elderly?",
   "file": "cc43b994d0ec.mp3"
+ },
+ {
+  "key": "or eleven?",
+  "text": "or eleven?",
+  "file": "40040d21c932.mp3"
  },
  {
   "key": "or er?",
@@ -3285,9 +4665,19 @@
   "file": "026881fb4104.mp3"
  },
  {
+  "key": "or fifteen?",
+  "text": "or fifteen?",
+  "file": "2d596945d48a.mp3"
+ },
+ {
   "key": "or fish?",
   "text": "or fish?",
   "file": "714dab370388.mp3"
+ },
+ {
+  "key": "or five?",
+  "text": "or five?",
+  "file": "45bc034a5dc0.mp3"
  },
  {
   "key": "or flower?",
@@ -3308,6 +4698,16 @@
   "key": "or footprint?",
   "text": "or footprint?",
   "file": "4e4c4d2ad060.mp3"
+ },
+ {
+  "key": "or four?",
+  "text": "or four?",
+  "file": "bcb036a9a2c0.mp3"
+ },
+ {
+  "key": "or fourteen?",
+  "text": "or fourteen?",
+  "file": "7c13f63da7cd.mp3"
  },
  {
   "key": "or fragrant?",
@@ -3380,6 +4780,11 @@
   "file": "70b66f305b9c.mp3"
  },
  {
+  "key": "or hexagon?",
+  "text": "or hexagon?",
+  "file": "f9ad88842b75.mp3"
+ },
+ {
   "key": "or high?",
   "text": "or high?",
   "file": "bc2699cb9ef9.mp3"
@@ -3448,6 +4853,11 @@
   "key": "or lake?",
   "text": "or lake?",
   "file": "4ed2ec96a5ba.mp3"
+ },
+ {
+  "key": "or learn the pieces and try puzzles!",
+  "text": "Or learn the pieces and try puzzles!",
+  "file": "02be8e745336.mp3"
  },
  {
   "key": "or less?",
@@ -3525,9 +4935,24 @@
   "file": "6f7980153292.mp3"
  },
  {
+  "key": "or nine?",
+  "text": "or nine?",
+  "file": "c1a20c92656f.mp3"
+ },
+ {
+  "key": "or nineteen?",
+  "text": "or nineteen?",
+  "file": "feac4acfc54f.mp3"
+ },
+ {
   "key": "or o?",
   "text": "or o?",
   "file": "2fecb81cc1df.mp3"
+ },
+ {
+  "key": "or one?",
+  "text": "or one?",
+  "file": "73e6406c6752.mp3"
  },
  {
   "key": "or orange circle?",
@@ -3670,6 +5095,11 @@
   "file": "2dcb7661ac4c.mp3"
  },
  {
+  "key": "or rectangle?",
+  "text": "or rectangle?",
+  "file": "776f02d1059d.mp3"
+ },
+ {
   "key": "or red circle?",
   "text": "or red circle?",
   "file": "de94751b5d9d.mp3"
@@ -3715,6 +5145,16 @@
   "file": "b28135b04708.mp3"
  },
  {
+  "key": "or seven?",
+  "text": "or seven?",
+  "file": "ccff1be1f135.mp3"
+ },
+ {
+  "key": "or seventeen?",
+  "text": "or seventeen?",
+  "file": "ca767c1f35ec.mp3"
+ },
+ {
   "key": "or sheep?",
   "text": "or sheep?",
   "file": "9f0ef9565730.mp3"
@@ -3743,6 +5183,16 @@
   "key": "or sink?",
   "text": "or sink?",
   "file": "fc210c20f5d7.mp3"
+ },
+ {
+  "key": "or six?",
+  "text": "or six?",
+  "file": "36caf78d299b.mp3"
+ },
+ {
+  "key": "or sixteen?",
+  "text": "or sixteen?",
+  "file": "6cbffcd5d1c4.mp3"
  },
  {
   "key": "or sled, bus, wagon?",
@@ -3780,6 +5230,11 @@
   "file": "a33137954cf7.mp3"
  },
  {
+  "key": "or square?",
+  "text": "or square?",
+  "file": "c9a8ae1fb722.mp3"
+ },
+ {
   "key": "or stage?",
   "text": "or stage?",
   "file": "02df3ecc0441.mp3"
@@ -3815,6 +5270,11 @@
   "file": "45b7ce950516.mp3"
  },
  {
+  "key": "or tap a piece, then tap its spot.",
+  "text": "Or tap a piece, then tap its spot.",
+  "file": "6bc3b964d11e.mp3"
+ },
+ {
   "key": "or teeth?",
   "text": "or teeth?",
   "file": "83d03cd0a389.mp3"
@@ -3823,6 +5283,11 @@
   "key": "or teeths?",
   "text": "or teeths?",
   "file": "9daed42ea898.mp3"
+ },
+ {
+  "key": "or ten?",
+  "text": "or ten?",
+  "file": "01bac575d15c.mp3"
  },
  {
   "key": "or their?",
@@ -3838,6 +5303,16 @@
   "key": "or they're?",
   "text": "or they're?",
   "file": "2f953017d0f6.mp3"
+ },
+ {
+  "key": "or thirteen?",
+  "text": "or thirteen?",
+  "file": "a3ec3cd84361.mp3"
+ },
+ {
+  "key": "or three?",
+  "text": "or three?",
+  "file": "8d57df9b6f57.mp3"
  },
  {
   "key": "or timed?",
@@ -3878,6 +5353,21 @@
   "key": "or top?",
   "text": "or top?",
   "file": "984efb64c0dc.mp3"
+ },
+ {
+  "key": "or triangle?",
+  "text": "or triangle?",
+  "file": "132a60505c53.mp3"
+ },
+ {
+  "key": "or twelve?",
+  "text": "or twelve?",
+  "file": "0524a4a0c300.mp3"
+ },
+ {
+  "key": "or twenty?",
+  "text": "or twenty?",
+  "file": "587904139523.mp3"
  },
  {
   "key": "or two?",
@@ -3995,9 +5485,19 @@
   "file": "39dbdc673537.mp3"
  },
  {
+  "key": "or zero?",
+  "text": "or zero?",
+  "file": "043d58cbd4d4.mp3"
+ },
+ {
   "key": "orange circle,",
   "text": "orange circle,",
   "file": "fad32925e7fa.mp3"
+ },
+ {
+  "key": "orange diamond!",
+  "text": "Orange diamond!",
+  "file": "2b77c4343b24.mp3"
  },
  {
   "key": "orange diamond,",
@@ -4045,6 +5545,16 @@
   "file": "c36cf4495a14.mp3"
  },
  {
+  "key": "pawns march straight ahead. the first step can be two!",
+  "text": "Pawns march straight ahead. The first step can be two!",
+  "file": "7dc369b04f7f.mp3"
+ },
+ {
+  "key": "pawns only go forward.",
+  "text": "Pawns only go forward.",
+  "file": "b727819f9ebd.mp3"
+ },
+ {
   "key": "peach!",
   "text": "Peach!",
   "file": "4f4b7338a31a.mp3"
@@ -4085,9 +5595,39 @@
   "file": "7f25067100a0.mp3"
  },
  {
+  "key": "pick a game to play!",
+  "text": "Pick a game to play!",
+  "file": "9f6cab53e9c9.mp3"
+ },
+ {
   "key": "pick a game! tap a picture.",
   "text": "Pick a game! Tap a picture.",
   "file": "f58ad93d8e04.mp3"
+ },
+ {
+  "key": "pick a new piece!",
+  "text": "Pick a new piece!",
+  "file": "270bc3af3769.mp3"
+ },
+ {
+  "key": "pick a part, or add a new place!",
+  "text": "Pick a part, or add a new place!",
+  "file": "53e4fde5a910.mp3"
+ },
+ {
+  "key": "pick a picture!",
+  "text": "Pick a picture!",
+  "file": "86b78edafbba.mp3"
+ },
+ {
+  "key": "pick a piece to learn!",
+  "text": "Pick a piece to learn!",
+  "file": "6872c7a2a641.mp3"
+ },
+ {
+  "key": "pick a place for the next part!",
+  "text": "Pick a place for the next part!",
+  "file": "1f8c08657bd1.mp3"
  },
  {
   "key": "pick a place!",
@@ -4095,14 +5635,54 @@
   "file": "663f9120ed8f.mp3"
  },
  {
+  "key": "pick a plant! the seed is easier. the sprout is trickier.",
+  "text": "Pick a plant! The seed is easier. The sprout is trickier.",
+  "file": "e1db189f367e.mp3"
+ },
+ {
   "key": "pick a puzzle!",
   "text": "Pick a puzzle!",
   "file": "cb3e618ba024.mp3"
  },
  {
+  "key": "pick a robot, or play with a friend!",
+  "text": "Pick a robot, or play with a friend!",
+  "file": "b209e0501dc6.mp3"
+ },
+ {
+  "key": "pick a size! one star is easy. three stars is tricky!",
+  "text": "Pick a size! One star is easy. Three stars is tricky!",
+  "file": "93f75aa16cf2.mp3"
+ },
+ {
+  "key": "pick a story to watch!",
+  "text": "Pick a story to watch!",
+  "file": "7196a3d32157.mp3"
+ },
+ {
+  "key": "pick a subject!",
+  "text": "Pick a subject!",
+  "file": "23b8c0462478.mp3"
+ },
+ {
   "key": "pick an animal!",
   "text": "Pick an animal!",
   "file": "df091ab54875.mp3"
+ },
+ {
+  "key": "pick another animal, or tap the green arrow!",
+  "text": "Pick another animal, or tap the green arrow!",
+  "file": "ca6b4facb9cd.mp3"
+ },
+ {
+  "key": "pick something to learn!",
+  "text": "Pick something to learn!",
+  "file": "292aaaba591b.mp3"
+ },
+ {
+  "key": "pick something to say!",
+  "text": "Pick something to say!",
+  "file": "145884deb3fd.mp3"
  },
  {
   "key": "pick something to wear!",
@@ -4135,6 +5715,11 @@
   "file": "a0a8b63f20a7.mp3"
  },
  {
+  "key": "picture sudoku!",
+  "text": "Picture sudoku!",
+  "file": "3c1c514f8be4.mp3"
+ },
+ {
   "key": "picture where each animal lives.",
   "text": "Picture where each animal lives.",
   "file": "0645b383e75c.mp3"
@@ -4143,6 +5728,31 @@
   "key": "pink!",
   "text": "Pink!",
   "file": "f566e156e506.mp3"
+ },
+ {
+  "key": "pip and dot pushed the box together.",
+  "text": "Pip and Dot pushed the box together.",
+  "file": "93eb963921fc.mp3"
+ },
+ {
+  "key": "pip brought the disc back to max.",
+  "text": "Pip brought the disc back to Max.",
+  "file": "06e4b98c893e.mp3"
+ },
+ {
+  "key": "pip had a great idea.",
+  "text": "Pip had a great idea.",
+  "file": "ce3459db20ed.mp3"
+ },
+ {
+  "key": "pip the penguin loves to swim under the sea.",
+  "text": "Pip the penguin loves to swim under the sea.",
+  "file": "8d1b0e8ef404.mp3"
+ },
+ {
+  "key": "pip tried to push the box, but it was too heavy.",
+  "text": "Pip tried to push the box, but it was too heavy.",
+  "file": "66189799c4db.mp3"
  },
  {
   "key": "planet, courage, river,",
@@ -4168,6 +5778,11 @@
   "key": "play again, or pick a machine.",
   "text": "Play again, or pick a machine.",
   "file": "b52258b26cdb.mp3"
+ },
+ {
+  "key": "play again?",
+  "text": "Play again?",
+  "file": "dbd0af8881c0.mp3"
  },
  {
   "key": "play,",
@@ -4270,6 +5885,11 @@
   "file": "4f0912cd53b0.mp3"
  },
  {
+  "key": "purple heart!",
+  "text": "Purple heart!",
+  "file": "d93509d4d78f.mp3"
+ },
+ {
   "key": "purple heart,",
   "text": "purple heart,",
   "file": "9aaeeae52605.mp3"
@@ -4293,6 +5913,11 @@
   "key": "purple, purple, green. two purple every time!",
   "text": "Purple, purple, green. Two purple every time!",
   "file": "cccc496157cb.mp3"
+ },
+ {
+  "key": "put a card in the strip first!",
+  "text": "Put a card in the strip first!",
+  "file": "21119428b229.mp3"
  },
  {
   "key": "put an arrow inside the repeat card!",
@@ -4338,6 +5963,11 @@
   "key": "put the words in order. watch the comma!",
   "text": "Put the words in order. Watch the comma!",
   "file": "05414cacab64.mp3"
+ },
+ {
+  "key": "queen!",
+  "text": "Queen!",
+  "file": "22b92a097a45.mp3"
  },
  {
   "key": "questions end with a question mark!",
@@ -4400,6 +6030,21 @@
   "file": "76fc36b9a2c5.mp3"
  },
  {
+  "key": "rectangle!",
+  "text": "Rectangle!",
+  "file": "f08446fe6f0a.mp3"
+ },
+ {
+  "key": "rectangle,",
+  "text": "rectangle,",
+  "file": "9604e8c54fed.mp3"
+ },
+ {
+  "key": "red circle!",
+  "text": "Red circle!",
+  "file": "5b61b1708287.mp3"
+ },
+ {
   "key": "red circle,",
   "text": "red circle,",
   "file": "b5e121b5ed7f.mp3"
@@ -4413,6 +6058,11 @@
   "key": "red diamond,",
   "text": "red diamond,",
   "file": "2840a5a13fad.mp3"
+ },
+ {
+  "key": "red goes first!",
+  "text": "Red goes first!",
+  "file": "816536fe88f3.mp3"
  },
  {
   "key": "red heart,",
@@ -4435,9 +6085,19 @@
   "file": "72308a65f7b0.mp3"
  },
  {
+  "key": "red wins! great game!",
+  "text": "Red wins! Great game!",
+  "file": "d10b2d12a56a.mp3"
+ },
+ {
   "key": "red!",
   "text": "Red!",
   "file": "c2dfa3f0efab.mp3"
+ },
+ {
+  "key": "red's turn!",
+  "text": "Red’s turn!",
+  "file": "b6dce2c365c5.mp3"
  },
  {
   "key": "red, yellow, green, blue. a loop of four colors!",
@@ -4515,6 +6175,21 @@
   "file": "09c17555c613.mp3"
  },
  {
+  "key": "rocks block the rook. go around them!",
+  "text": "Rocks block the rook. Go around them!",
+  "file": "65c2670e29f2.mp3"
+ },
+ {
+  "key": "rook!",
+  "text": "Rook!",
+  "file": "1d4795ca226f.mp3"
+ },
+ {
+  "key": "rooks go up, down, left and right.",
+  "text": "Rooks go up, down, left and right.",
+  "file": "4be08706efd6.mp3"
+ },
+ {
   "key": "sandcastles,",
   "text": "sandcastles,",
   "file": "0637624c9bba.mp3"
@@ -4580,6 +6255,11 @@
   "file": "538b55cddd0b.mp3"
  },
  {
+  "key": "say the pattern with me!",
+  "text": "Say the pattern with me!",
+  "file": "ab0cfb6b2d15.mp3"
+ },
+ {
   "key": "say the shapes as you point. circle, triangle...",
   "text": "Say the shapes as you point. Circle, triangle...",
   "file": "83cbceda5b69.mp3"
@@ -4605,6 +6285,11 @@
   "file": "5d26e83e9277.mp3"
  },
  {
+  "key": "seed! for little learners.",
+  "text": "Seed! For little learners.",
+  "file": "ee55c8bab9eb.mp3"
+ },
+ {
   "key": "selfish,",
   "text": "selfish,",
   "file": "5967fd50cfa8.mp3"
@@ -4613,6 +6298,21 @@
   "key": "settings for grown-ups.",
   "text": "Settings for grown-ups.",
   "file": "92277c044fc9.mp3"
+ },
+ {
+  "key": "seven and one make eight!",
+  "text": "Seven and one make eight!",
+  "file": "bf0690a41260.mp3"
+ },
+ {
+  "key": "seven and three make ten!",
+  "text": "Seven and three make ten!",
+  "file": "870754e2700a.mp3"
+ },
+ {
+  "key": "seven and two make nine!",
+  "text": "Seven and two make nine!",
+  "file": "6dcacd4f9b5e.mp3"
  },
  {
   "key": "seven flowers in the garden!",
@@ -4625,14 +6325,69 @@
   "file": "6ed82a69b0ce.mp3"
  },
  {
+  "key": "seven take away five is two!",
+  "text": "Seven take away five is two!",
+  "file": "65b0ec691f2b.mp3"
+ },
+ {
+  "key": "seven take away four is three!",
+  "text": "Seven take away four is three!",
+  "file": "18412cc5b11e.mp3"
+ },
+ {
+  "key": "seven take away one is six!",
+  "text": "Seven take away one is six!",
+  "file": "38a21c9d85e4.mp3"
+ },
+ {
+  "key": "seven take away seven is zero!",
+  "text": "Seven take away seven is zero!",
+  "file": "2996b445e181.mp3"
+ },
+ {
+  "key": "seven take away six is one!",
+  "text": "Seven take away six is one!",
+  "file": "caff09623aac.mp3"
+ },
+ {
+  "key": "seven take away three is four!",
+  "text": "Seven take away three is four!",
+  "file": "62b95a2af135.mp3"
+ },
+ {
+  "key": "seven take away two is five!",
+  "text": "Seven take away two is five!",
+  "file": "e9aa5f7f2923.mp3"
+ },
+ {
   "key": "seven times seven is forty-nine!",
   "text": "Seven times seven is forty-nine!",
   "file": "d904fbf813bd.mp3"
  },
  {
+  "key": "seven!",
+  "text": "Seven!",
+  "file": "0eb9affe7839.mp3"
+ },
+ {
+  "key": "seven,",
+  "text": "seven,",
+  "file": "9bcec90e206d.mp3"
+ },
+ {
   "key": "seven, fourteen, twenty-one, twenty-eight!",
   "text": "Seven, fourteen, twenty-one, twenty-eight!",
   "file": "ce0c48ab20f0.mp3"
+ },
+ {
+  "key": "seventeen!",
+  "text": "Seventeen!",
+  "file": "6df734fc8916.mp3"
+ },
+ {
+  "key": "seventeen,",
+  "text": "seventeen,",
+  "file": "86ee9c5e25f1.mp3"
  },
  {
   "key": "seventy-nine minus seven is seventy-two!",
@@ -4653,6 +6408,11 @@
   "key": "shapes repeat every two. colors repeat every three!",
   "text": "Shapes repeat every two. Colors repeat every three!",
   "file": "0d197c209e34.mp3"
+ },
+ {
+  "key": "sharing is the best!",
+  "text": "Sharing is the best!",
+  "file": "e096e6f0fade.mp3"
  },
  {
   "key": "sheep,",
@@ -4690,6 +6450,26 @@
   "file": "29a335a25955.mp3"
  },
  {
+  "key": "six and four make ten!",
+  "text": "Six and four make ten!",
+  "file": "ca6b7a1d0c79.mp3"
+ },
+ {
+  "key": "six and one make seven!",
+  "text": "Six and one make seven!",
+  "file": "0a3c75bf5032.mp3"
+ },
+ {
+  "key": "six and three make nine!",
+  "text": "Six and three make nine!",
+  "file": "3ed4dbbe618b.mp3"
+ },
+ {
+  "key": "six and two make eight!",
+  "text": "Six and two make eight!",
+  "file": "103728d22acc.mp3"
+ },
+ {
   "key": "six balloons floating up high!",
   "text": "Six balloons floating up high!",
   "file": "c92e17a03386.mp3"
@@ -4700,9 +6480,49 @@
   "file": "a293934ee128.mp3"
  },
  {
+  "key": "six take away five is one!",
+  "text": "Six take away five is one!",
+  "file": "c94e20eb6d1a.mp3"
+ },
+ {
+  "key": "six take away four is two!",
+  "text": "Six take away four is two!",
+  "file": "97d72a6b6b9c.mp3"
+ },
+ {
+  "key": "six take away one is five!",
+  "text": "Six take away one is five!",
+  "file": "65aa4e563763.mp3"
+ },
+ {
+  "key": "six take away six is zero!",
+  "text": "Six take away six is zero!",
+  "file": "42952ca87d05.mp3"
+ },
+ {
+  "key": "six take away three is three!",
+  "text": "Six take away three is three!",
+  "file": "ac61003a72db.mp3"
+ },
+ {
+  "key": "six take away two is four!",
+  "text": "Six take away two is four!",
+  "file": "1beb4e66e68b.mp3"
+ },
+ {
   "key": "six twinkly stars!",
   "text": "Six twinkly stars!",
   "file": "e3ebedfa9269.mp3"
+ },
+ {
+  "key": "six!",
+  "text": "Six!",
+  "file": "136d1a7b8577.mp3"
+ },
+ {
+  "key": "six,",
+  "text": "six,",
+  "file": "6cb638198277.mp3"
  },
  {
   "key": "six, seven, eight, nine, ten!",
@@ -4710,9 +6530,24 @@
   "file": "9b45d9f2f880.mp3"
  },
  {
+  "key": "sixteen!",
+  "text": "Sixteen!",
+  "file": "c06b26f81c4b.mp3"
+ },
+ {
+  "key": "sixteen,",
+  "text": "sixteen,",
+  "file": "765991f2fece.mp3"
+ },
+ {
   "key": "sled, bus, wagon,",
   "text": "sled, bus, wagon,",
   "file": "7388252c3c5d.mp3"
+ },
+ {
+  "key": "sledding is more fun with a friend!",
+  "text": "Sledding is more fun with a friend!",
+  "file": "0200e3854b8c.mp3"
  },
  {
   "key": "sleeps,",
@@ -4723,6 +6558,21 @@
   "key": "sleeps.",
   "text": "sleeps.",
   "file": "58dddee60d64.mp3"
+ },
+ {
+  "key": "slide the glowing tile!",
+  "text": "Slide the glowing tile!",
+  "file": "0155e675d5e0.mp3"
+ },
+ {
+  "key": "slide the tiles to make the picture!",
+  "text": "Slide the tiles to make the picture!",
+  "file": "b116b5627471.mp3"
+ },
+ {
+  "key": "sliding tiles!",
+  "text": "Sliding tiles!",
+  "file": "fb6a78dd4882.mp3"
  },
  {
   "key": "slowly, lovely, bravely,",
@@ -4765,6 +6615,11 @@
   "file": "d0316c42f8d6.mp3"
  },
  {
+  "key": "some go away! let's take away.",
+  "text": "Some go away! Let's take away.",
+  "file": "0b998710adf9.mp3"
+ },
+ {
   "key": "some words change in a special way, like goose and geese.",
   "text": "Some words change in a special way, like goose and geese.",
   "file": "7d53222f5376.mp3"
@@ -4783,6 +6638,16 @@
   "key": "song,",
   "text": "song,",
   "file": "1a8cf44cd676.mp3"
+ },
+ {
+  "key": "soon the basket was full!",
+  "text": "Soon the basket was full!",
+  "file": "3a6849f60582.mp3"
+ },
+ {
+  "key": "soon the rain cloud floated away.",
+  "text": "Soon the rain cloud floated away.",
+  "file": "17622c6c1594.mp3"
  },
  {
   "key": "space,",
@@ -4810,6 +6675,21 @@
   "file": "121030e4ff71.mp3"
  },
  {
+  "key": "sprout! for growing learners.",
+  "text": "Sprout! For growing learners.",
+  "file": "7732137dc127.mp3"
+ },
+ {
+  "key": "square!",
+  "text": "Square!",
+  "file": "1a79cb31d220.mp3"
+ },
+ {
+  "key": "square,",
+  "text": "square,",
+  "file": "1cf337e84678.mp3"
+ },
+ {
   "key": "square, circle, triangle and blue, yellow. two loops!",
   "text": "Square, circle, triangle and blue, yellow. Two loops!",
   "file": "9e3ea4857992.mp3"
@@ -4833,6 +6713,11 @@
   "key": "start at twelve and count up. stop at the very first prime.",
   "text": "Start at twelve and count up. Stop at the very first prime.",
   "file": "a6a17aa07ab6.mp3"
+ },
+ {
+  "key": "start from the animal!",
+  "text": "Start from the animal!",
+  "file": "3295d25a8bcc.mp3"
  },
  {
   "key": "start with although. the comma ends the first part.",
@@ -4875,11 +6760,6 @@
   "file": "3ea682b6a4d7.mp3"
  },
  {
-  "key": "story movie is coming soon!",
-  "text": "Story Movie is coming soon!",
-  "file": "91b1377456c5.mp3"
- },
- {
   "key": "sturdy,",
   "text": "sturdy,",
   "file": "f14ba684ec3d.mp3"
@@ -4890,6 +6770,16 @@
   "file": "ae031c92fd51.mp3"
  },
  {
+  "key": "super grid! six pictures.",
+  "text": "Super grid! Six pictures.",
+  "file": "eda9f2d372df.mp3"
+ },
+ {
+  "key": "super jigsaw! sixteen tricky pieces.",
+  "text": "Super jigsaw! Sixteen tricky pieces.",
+  "file": "8c8319243f52.mp3"
+ },
+ {
   "key": "super machine! brain power, full blast!",
   "text": "Super machine! Brain power, full blast!",
   "file": "9ee879916e73.mp3"
@@ -4898,6 +6788,16 @@
   "key": "super machine! tricky puzzles.",
   "text": "Super machine! Tricky puzzles.",
   "file": "3823f24ffac9.mp3"
+ },
+ {
+  "key": "super maze! lots of twisty paths.",
+  "text": "Super maze! Lots of twisty paths.",
+  "file": "3f474fdaa67b.mp3"
+ },
+ {
+  "key": "super slide! fifteen tiles with numbers.",
+  "text": "Super slide! Fifteen tiles with numbers.",
+  "file": "9aab9d4c6df2.mp3"
  },
  {
   "key": "super thinking!",
@@ -4925,6 +6825,16 @@
   "file": "8af2db02cef9.mp3"
  },
  {
+  "key": "tag! you're it!",
+  "text": "Tag! You're it!",
+  "file": "ba10694ec834.mp3"
+ },
+ {
+  "key": "take one small step to catch the first star!",
+  "text": "Take one small step to catch the first star!",
+  "file": "18190efde533.mp3"
+ },
+ {
   "key": "take seven away from the last number.",
   "text": "Take seven away from the last number.",
   "file": "fc642053e049.mp3"
@@ -4940,14 +6850,129 @@
   "file": "38f97cf24bbf.mp3"
  },
  {
+  "key": "tap a glowing checker to move it!",
+  "text": "Tap a glowing checker to move it!",
+  "file": "b9e730d45c72.mp3"
+ },
+ {
+  "key": "tap a glowing piece to move it!",
+  "text": "Tap a glowing piece to move it!",
+  "file": "6e0507aec5d5.mp3"
+ },
+ {
+  "key": "tap a glowing spot to move!",
+  "text": "Tap a glowing spot to move!",
+  "file": "407afcf3f9a6.mp3"
+ },
+ {
+  "key": "tap a glowing spot!",
+  "text": "Tap a glowing spot!",
+  "file": "e86006bdc2f3.mp3"
+ },
+ {
+  "key": "tap a movie to delete it.",
+  "text": "Tap a movie to delete it.",
+  "file": "d67ca29822c3.mp3"
+ },
+ {
+  "key": "tap a picture first!",
+  "text": "Tap a picture first!",
+  "file": "eb3bb4af06be.mp3"
+ },
+ {
+  "key": "tap a picture, then tap an empty spot.",
+  "text": "Tap a picture, then tap an empty spot.",
+  "file": "a70fc2775b4c.mp3"
+ },
+ {
+  "key": "tap a piece first!",
+  "text": "Tap a piece first!",
+  "file": "289319664b9d.mp3"
+ },
+ {
+  "key": "tap a tile next to the empty spot.",
+  "text": "Tap a tile next to the empty spot.",
+  "file": "89d162fddd39.mp3"
+ },
+ {
+  "key": "tap again for a new game!",
+  "text": "Tap again for a new game!",
+  "file": "8410bc5a0331.mp3"
+ },
+ {
+  "key": "tap an animal to pick who moves!",
+  "text": "Tap an animal to pick who moves!",
+  "file": "85d743bac2b7.mp3"
+ },
+ {
+  "key": "tap the glowing card to change it!",
+  "text": "Tap the glowing card to change it!",
+  "file": "088eaa35c50c.mp3"
+ },
+ {
+  "key": "tap the glowing card, then the trash!",
+  "text": "Tap the glowing card, then the trash!",
+  "file": "e47b74be2aea.mp3"
+ },
+ {
+  "key": "tap the glowing one!",
+  "text": "Tap the glowing one!",
+  "file": "da72143a68c0.mp3"
+ },
+ {
+  "key": "tap the green arrow for a new puzzle!",
+  "text": "Tap the green arrow for a new puzzle!",
+  "file": "3c393868db48.mp3"
+ },
+ {
+  "key": "tap the green arrow for the next lesson!",
+  "text": "Tap the green arrow for the next lesson!",
+  "file": "5be3259cabde.mp3"
+ },
+ {
   "key": "tap the green arrow for the next puzzle!",
   "text": "Tap the green arrow for the next puzzle!",
   "file": "7d148f9fbd93.mp3"
  },
  {
+  "key": "tap the green arrow to keep learning!",
+  "text": "Tap the green arrow to keep learning!",
+  "file": "9a8b799bee6b.mp3"
+ },
+ {
+  "key": "tap the green button!",
+  "text": "Tap the green button!",
+  "file": "2a3ce1f6dac8.mp3"
+ },
+ {
+  "key": "tap the green check when you are done!",
+  "text": "Tap the green check when you are done!",
+  "file": "cdd39ef2d4ef.mp3"
+ },
+ {
+  "key": "tap the one you want!",
+  "text": "Tap the one you want!",
+  "file": "1297f368db2b.mp3"
+ },
+ {
   "key": "tap the printer to print!",
   "text": "Tap the printer to print!",
   "file": "8ec298bbceef.mp3"
+ },
+ {
+  "key": "tap the trash again to take this part out!",
+  "text": "Tap the trash again to take this part out!",
+  "file": "75704bd7ceaf.mp3"
+ },
+ {
+  "key": "tap the yellow button to play again!",
+  "text": "Tap the yellow button to play again!",
+  "file": "04af14a5664e.mp3"
+ },
+ {
+  "key": "tap where to walk!",
+  "text": "Tap where to walk!",
+  "file": "4a702edc2620.mp3"
  },
  {
   "key": "teeth,",
@@ -4965,6 +6990,116 @@
   "file": "e40142b956d1.mp3"
  },
  {
+  "key": "ten and eight make eighteen!",
+  "text": "Ten and eight make eighteen!",
+  "file": "2054d008d601.mp3"
+ },
+ {
+  "key": "ten and five make fifteen!",
+  "text": "Ten and five make fifteen!",
+  "file": "f1de86b93c69.mp3"
+ },
+ {
+  "key": "ten and four make fourteen!",
+  "text": "Ten and four make fourteen!",
+  "file": "a022d3b1779f.mp3"
+ },
+ {
+  "key": "ten and nine make nineteen!",
+  "text": "Ten and nine make nineteen!",
+  "file": "9123921f5f9f.mp3"
+ },
+ {
+  "key": "ten and one make eleven!",
+  "text": "Ten and one make eleven!",
+  "file": "ac5d75348143.mp3"
+ },
+ {
+  "key": "ten and seven make seventeen!",
+  "text": "Ten and seven make seventeen!",
+  "file": "d5d3d3c72c00.mp3"
+ },
+ {
+  "key": "ten and six make sixteen!",
+  "text": "Ten and six make sixteen!",
+  "file": "e89cf1ab4f2c.mp3"
+ },
+ {
+  "key": "ten and ten make twenty!",
+  "text": "Ten and ten make twenty!",
+  "file": "4ed444bc4577.mp3"
+ },
+ {
+  "key": "ten and three make thirteen!",
+  "text": "Ten and three make thirteen!",
+  "file": "00559149faf7.mp3"
+ },
+ {
+  "key": "ten and two make twelve!",
+  "text": "Ten and two make twelve!",
+  "file": "c7f87b9ae2e4.mp3"
+ },
+ {
+  "key": "ten take away eight is two!",
+  "text": "Ten take away eight is two!",
+  "file": "59637eb92e0b.mp3"
+ },
+ {
+  "key": "ten take away five is five!",
+  "text": "Ten take away five is five!",
+  "file": "d92bf2486b46.mp3"
+ },
+ {
+  "key": "ten take away four is six!",
+  "text": "Ten take away four is six!",
+  "file": "cac69946f85e.mp3"
+ },
+ {
+  "key": "ten take away nine is one!",
+  "text": "Ten take away nine is one!",
+  "file": "c94710aa6ad0.mp3"
+ },
+ {
+  "key": "ten take away one is nine!",
+  "text": "Ten take away one is nine!",
+  "file": "7a8480b117d1.mp3"
+ },
+ {
+  "key": "ten take away seven is three!",
+  "text": "Ten take away seven is three!",
+  "file": "7907f33bd92a.mp3"
+ },
+ {
+  "key": "ten take away six is four!",
+  "text": "Ten take away six is four!",
+  "file": "a5c3d776b1fd.mp3"
+ },
+ {
+  "key": "ten take away ten is zero!",
+  "text": "Ten take away ten is zero!",
+  "file": "5c64b61e3ff8.mp3"
+ },
+ {
+  "key": "ten take away three is seven!",
+  "text": "Ten take away three is seven!",
+  "file": "a1be350ee364.mp3"
+ },
+ {
+  "key": "ten take away two is eight!",
+  "text": "Ten take away two is eight!",
+  "file": "160d40d5330d.mp3"
+ },
+ {
+  "key": "ten!",
+  "text": "Ten!",
+  "file": "f92c5bd33092.mp3"
+ },
+ {
+  "key": "ten,",
+  "text": "ten,",
+  "file": "290ba91c352f.mp3"
+ },
+ {
   "key": "ten, nine, eight, seven, six. counting down!",
   "text": "Ten, nine, eight, seven, six. Counting down!",
   "file": "88a85b8f676e.mp3"
@@ -4973,6 +7108,91 @@
   "key": "ten, twenty, thirty, forty, fifty!",
   "text": "Ten, twenty, thirty, forty, fifty!",
   "file": "fa6c4f2e79cc.mp3"
+ },
+ {
+  "key": "thank you for sharing, max!",
+  "text": "Thank you for sharing, Max!",
+  "file": "a3ea93357941.mp3"
+ },
+ {
+  "key": "thank you so much!",
+  "text": "Thank you so much!",
+  "file": "b6df2659f4bc.mp3"
+ },
+ {
+  "key": "thank you, pip! you swim so fast!",
+  "text": "Thank you, Pip! You swim so fast!",
+  "file": "5a7081f76f9c.mp3"
+ },
+ {
+  "key": "that checker can't move right now.",
+  "text": "That checker can’t move right now.",
+  "file": "a86610a5d924.mp3"
+ },
+ {
+  "key": "that is so silly!",
+  "text": "That is so silly!",
+  "file": "6442c07ffefe.mp3"
+ },
+ {
+  "key": "that is what friends do!",
+  "text": "That is what friends do!",
+  "file": "fa0f13807d47.mp3"
+ },
+ {
+  "key": "that picture is already in this box.",
+  "text": "That picture is already in this box.",
+  "file": "5949ead44167.mp3"
+ },
+ {
+  "key": "that picture is already in this column.",
+  "text": "That picture is already in this column.",
+  "file": "5e0a8eedc869.mp3"
+ },
+ {
+  "key": "that picture is already in this row.",
+  "text": "That picture is already in this row.",
+  "file": "f12822d85e7b.mp3"
+ },
+ {
+  "key": "that piece can't move right now.",
+  "text": "That piece can’t move right now.",
+  "file": "0185e0504bc7.mp3"
+ },
+ {
+  "key": "that piece goes somewhere else!",
+  "text": "That piece goes somewhere else!",
+  "file": "8b36a01ff70f.mp3"
+ },
+ {
+  "key": "that's black's checker.",
+  "text": "That’s Black’s checker.",
+  "file": "424dfebdef72.mp3"
+ },
+ {
+  "key": "that's black's piece.",
+  "text": "That’s Black’s piece.",
+  "file": "c9483610cf04.mp3"
+ },
+ {
+  "key": "that's red's checker.",
+  "text": "That’s Red’s checker.",
+  "file": "025f24c03a4c.mp3"
+ },
+ {
+  "key": "that's the robot's checker.",
+  "text": "That’s the robot’s checker.",
+  "file": "b7f7ceb06bcd.mp3"
+ },
+ {
+  "key": "that's the robot's piece.",
+  "text": "That’s the robot’s piece.",
+  "file": "f05701e8cc76.mp3"
+ },
+ {
+  "key": "that's white's piece.",
+  "text": "That’s White’s piece.",
+  "file": "19cbfa118e2a.mp3"
  },
  {
   "key": "that's your best score ever!",
@@ -4988,6 +7208,26 @@
   "key": "that.",
   "text": "that.",
   "file": "6cd4c20c2d0d.mp3"
+ },
+ {
+  "key": "the bishop helps from far away!",
+  "text": "The bishop helps from far away!",
+  "file": "b9db795d82f7.mp3"
+ },
+ {
+  "key": "the bishop helps the queen take a pawn!",
+  "text": "The bishop helps the queen take a pawn!",
+  "file": "a18d794a40ec.mp3"
+ },
+ {
+  "key": "the bishop slides corner to corner. catch the stars!",
+  "text": "The bishop slides corner to corner. Catch the stars!",
+  "file": "833bc8becbcd.mp3"
+ },
+ {
+  "key": "the black pawns are in their own king's way!",
+  "text": "The black pawns are in their own king’s way!",
+  "file": "ac8da822c304.mp3"
  },
  {
   "key": "the bush is in the way! go up first. count the sparkly dots!",
@@ -5010,6 +7250,16 @@
   "file": "12def58d3863.mp3"
  },
  {
+  "key": "the end!",
+  "text": "The end!",
+  "file": "92f94611b413.mp3"
+ },
+ {
+  "key": "the end! watch it again, or pick another story!",
+  "text": "The end! Watch it again, or pick another story!",
+  "file": "fb48108be667.mp3"
+ },
+ {
   "key": "the first picture is missing! which one goes at the start?",
   "text": "The first picture is missing! Which one goes at the start?",
   "file": "e039dbf0f360.mp3"
@@ -5018,6 +7268,51 @@
   "key": "the green words are in the right spot! try the others.",
   "text": "The green words are in the right spot! Try the others.",
   "file": "65ccb74c59f8.mp3"
+ },
+ {
+  "key": "the king can't move, but it is not in check.",
+  "text": "The king can’t move, but it is not in check.",
+  "file": "889b82a9d6f9.mp3"
+ },
+ {
+  "key": "the king is stuck in the corner!",
+  "text": "The king is stuck in the corner!",
+  "file": "64f3359d9347.mp3"
+ },
+ {
+  "key": "the king takes one small step, any way.",
+  "text": "The king takes one small step, any way.",
+  "file": "128efc1d0785.mp3"
+ },
+ {
+  "key": "the kite flew into the tall tree!",
+  "text": "The kite flew into the tall tree!",
+  "file": "36d58831c343.mp3"
+ },
+ {
+  "key": "the knight can jump over rocks!",
+  "text": "The knight can jump over rocks!",
+  "file": "c1ce4e106d00.mp3"
+ },
+ {
+  "key": "the knight can jump where others cannot!",
+  "text": "The knight can jump where others cannot!",
+  "file": "bee82cd4642e.mp3"
+ },
+ {
+  "key": "the knight guards a square for the rook!",
+  "text": "The knight guards a square for the rook!",
+  "file": "bb9818d351a4.mp3"
+ },
+ {
+  "key": "the knight hops right over rocks!",
+  "text": "The knight hops right over rocks!",
+  "file": "33a8200f6308.mp3"
+ },
+ {
+  "key": "the knight jumps in an l. two steps, then one to the side.",
+  "text": "The knight jumps in an L. Two steps, then one to the side.",
+  "file": "2044fa67cc86.mp3"
  },
  {
   "key": "the machine counts back by threes. what comes after zero?",
@@ -5030,9 +7325,29 @@
   "file": "dd2e8efa67a8.mp3"
  },
  {
+  "key": "the pattern goes on and on!",
+  "text": "The pattern goes on and on!",
+  "file": "e8f29deb55e4.mp3"
+ },
+ {
+  "key": "the queen can go straight or corner to corner.",
+  "text": "The queen can go straight or corner to corner.",
+  "file": "bdf3e981116a.mp3"
+ },
+ {
+  "key": "the queen moves like a rook and a bishop together!",
+  "text": "The queen moves like a rook and a bishop together!",
+  "file": "5949d5c6585b.mp3"
+ },
+ {
   "key": "the robot can dance.",
   "text": "The robot can dance.",
   "file": "dc8ecb5cc66c.mp3"
+ },
+ {
+  "key": "the robot is thinking.",
+  "text": "The robot is thinking.",
+  "file": "bed75d1e9e7a.mp3"
  },
  {
   "key": "the rock is in the way. try going down first!",
@@ -5043,6 +7358,21 @@
   "key": "the rocket zooms into space.",
   "text": "The rocket zooms into space.",
   "file": "1b7e9dfe96b3.mp3"
+ },
+ {
+  "key": "the rook and the king work together!",
+  "text": "The rook and the king work together!",
+  "file": "fd9cf9f3eaff.mp3"
+ },
+ {
+  "key": "the rook slides in straight lines. catch the stars!",
+  "text": "The rook slides in straight lines. Catch the stars!",
+  "file": "b80667b6d2d8.mp3"
+ },
+ {
+  "key": "the same moves keep coming back.",
+  "text": "The same moves keep coming back.",
+  "file": "8ee39b8150d4.mp3"
  },
  {
   "key": "the star is farther now. how many arrows does the robot need?",
@@ -5058,6 +7388,11 @@
   "key": "the strip is full!",
   "text": "The strip is full!",
   "file": "7780b563a4df.mp3"
+ },
+ {
+  "key": "the white king can help the queen!",
+  "text": "The white king can help the queen!",
+  "file": "ea814e64771f.mp3"
  },
  {
   "key": "the word with a capital letter goes first.",
@@ -5090,6 +7425,31 @@
   "file": "e8c3dd68a6ae.mp3"
  },
  {
+  "key": "then a big gray cloud came.",
+  "text": "Then a big gray cloud came.",
+  "file": "101629540d23.mp3"
+ },
+ {
+  "key": "then a little rocket landed with a bump!",
+  "text": "Then a little rocket landed with a bump!",
+  "file": "bb6d484b7e66.mp3"
+ },
+ {
+  "key": "then bo the bear came by.",
+  "text": "Then Bo the bear came by.",
+  "file": "560c36e44a22.mp3"
+ },
+ {
+  "key": "then they went to a new place!",
+  "text": "Then they went to a new place!",
+  "file": "67bb3e044bf6.mp3"
+ },
+ {
+  "key": "there are not enough pieces left to win.",
+  "text": "There are not enough pieces left to win.",
+  "file": "fffb7ba835a2.mp3"
+ },
+ {
   "key": "there,",
   "text": "there,",
   "file": "7f66e5a31b6d.mp3"
@@ -5103,6 +7463,21 @@
   "key": "these are square numbers. what comes next?",
   "text": "These are square numbers. What comes next?",
   "file": "22a6dfd926ba.mp3"
+ },
+ {
+  "key": "these puzzles are resting. try another one!",
+  "text": "These puzzles are resting. Try another one!",
+  "file": "9cc0b4ed36dc.mp3"
+ },
+ {
+  "key": "they played catch with a red flying disc.",
+  "text": "They played catch with a red flying disc.",
+  "file": "b4e3064363d4.mp3"
+ },
+ {
+  "key": "they sang a happy song under the stars.",
+  "text": "They sang a happy song under the stars.",
+  "file": "27630d6c7fc7.mp3"
  },
  {
   "key": "they're is short for they are!",
@@ -5150,14 +7525,44 @@
   "file": "4edd0c1868f6.mp3"
  },
  {
+  "key": "thirteen!",
+  "text": "Thirteen!",
+  "file": "13679fba4db3.mp3"
+ },
+ {
+  "key": "thirteen,",
+  "text": "thirteen,",
+  "file": "adac940729a0.mp3"
+ },
+ {
   "key": "thirteen, then fourteen. up by one!",
   "text": "Thirteen, then fourteen. Up by one!",
   "file": "30453be1c3a2.mp3"
  },
  {
+  "key": "this group has fewer!",
+  "text": "This group has fewer!",
+  "file": "b6158c954001.mp3"
+ },
+ {
+  "key": "this group has more!",
+  "text": "This group has more!",
+  "file": "b8070777d180.mp3"
+ },
+ {
   "key": "this is how fast i talk.",
   "text": "This is how fast I talk.",
   "file": "8ce2b3ce4f8f.mp3"
+ },
+ {
+  "key": "this is so much fun!",
+  "text": "This is so much fun!",
+  "file": "09f3af820a8c.mp3"
+ },
+ {
+  "key": "this is the best snow day ever!",
+  "text": "This is the best snow day ever!",
+  "file": "c93a3bc8fe33.mp3"
  },
  {
   "key": "this loop grows! which picture fills the gap?",
@@ -5180,6 +7585,41 @@
   "file": "64b70b688221.mp3"
  },
  {
+  "key": "three and five make eight!",
+  "text": "Three and five make eight!",
+  "file": "4b0a773920e2.mp3"
+ },
+ {
+  "key": "three and four make seven!",
+  "text": "Three and four make seven!",
+  "file": "054ed07679d1.mp3"
+ },
+ {
+  "key": "three and one make four!",
+  "text": "Three and one make four!",
+  "file": "008a97efd425.mp3"
+ },
+ {
+  "key": "three and seven make ten!",
+  "text": "Three and seven make ten!",
+  "file": "8ad2224b9aee.mp3"
+ },
+ {
+  "key": "three and six make nine!",
+  "text": "Three and six make nine!",
+  "file": "2d87791c4387.mp3"
+ },
+ {
+  "key": "three and three make six!",
+  "text": "Three and three make six!",
+  "file": "b4b8b7789f42.mp3"
+ },
+ {
+  "key": "three and two make five!",
+  "text": "Three and two make five!",
+  "file": "07dddd422e0c.mp3"
+ },
+ {
   "key": "three fish is more than two fish!",
   "text": "Three fish is more than two fish!",
   "file": "d4b3f950fd41.mp3"
@@ -5193,6 +7633,26 @@
   "key": "three pictures take turns. what comes next?",
   "text": "Three pictures take turns. What comes next?",
   "file": "a6b9057888fc.mp3"
+ },
+ {
+  "key": "three take away one is two!",
+  "text": "Three take away one is two!",
+  "file": "9923e30373f6.mp3"
+ },
+ {
+  "key": "three take away two is one!",
+  "text": "Three take away two is one!",
+  "file": "62fd8730daed.mp3"
+ },
+ {
+  "key": "three!",
+  "text": "Three!",
+  "file": "2037a893bbf5.mp3"
+ },
+ {
+  "key": "three,",
+  "text": "three,",
+  "file": "1cef34a66350.mp3"
  },
  {
   "key": "three, six, nine, twelve. up by three!",
@@ -5245,6 +7705,16 @@
   "file": "60986b789e7b.mp3"
  },
  {
+  "key": "today is dot's birthday!",
+  "text": "Today is Dot's birthday!",
+  "file": "4c5fe9cd224a.mp3"
+ },
+ {
+  "key": "together!",
+  "text": "Together!",
+  "file": "204cb8cca770.mp3"
+ },
+ {
   "key": "together,",
   "text": "together,",
   "file": "95d517c73b45.mp3"
@@ -5253,6 +7723,11 @@
   "key": "together.",
   "text": "together.",
   "file": "2f03061cc850.mp3"
+ },
+ {
+  "key": "too many moves! make the repeat smaller.",
+  "text": "Too many moves! Make the repeat smaller.",
+  "file": "ef12f337bcc8.mp3"
  },
  {
   "key": "too means very. the soup is too hot to eat!",
@@ -5280,6 +7755,16 @@
   "file": "22eee4b12b33.mp3"
  },
  {
+  "key": "triangle!",
+  "text": "Triangle!",
+  "file": "79d678997641.mp3"
+ },
+ {
+  "key": "triangle,",
+  "text": "triangle,",
+  "file": "198284ca478d.mp3"
+ },
+ {
   "key": "triangle, heart, star for shapes. orange, purple for colors!",
   "text": "Triangle, heart, star for shapes. Orange, purple for colors!",
   "file": "a0c1942522f3.mp3"
@@ -5305,9 +7790,39 @@
   "file": "c3a417ef4d05.mp3"
  },
  {
+  "key": "try this one!",
+  "text": "Try this one!",
+  "file": "87f1ab6cff77.mp3"
+ },
+ {
+  "key": "try this! tap the glowing card.",
+  "text": "Try this! Tap the glowing card.",
+  "file": "0a80b49edc39.mp3"
+ },
+ {
+  "key": "twelve!",
+  "text": "Twelve!",
+  "file": "a135eb902b48.mp3"
+ },
+ {
+  "key": "twelve,",
+  "text": "twelve,",
+  "file": "bb55257d1f2b.mp3"
+ },
+ {
   "key": "twelve, thirteen, fourteen, fifteen!",
   "text": "Twelve, thirteen, fourteen, fifteen!",
   "file": "a1541e495fcc.mp3"
+ },
+ {
+  "key": "twenty!",
+  "text": "Twenty!",
+  "file": "47b4fbc41760.mp3"
+ },
+ {
+  "key": "twenty,",
+  "text": "twenty,",
+  "file": "78d9c2da33c7.mp3"
  },
  {
   "key": "twenty, eighteen, sixteen, fourteen, twelve!",
@@ -5318,6 +7833,46 @@
   "key": "twenty-four plus twenty-four is forty-eight!",
   "text": "Twenty-four plus twenty-four is forty-eight!",
   "file": "4fdc38431731.mp3"
+ },
+ {
+  "key": "two and eight make ten!",
+  "text": "Two and eight make ten!",
+  "file": "fbf5623620b2.mp3"
+ },
+ {
+  "key": "two and five make seven!",
+  "text": "Two and five make seven!",
+  "file": "1a2c6ca78921.mp3"
+ },
+ {
+  "key": "two and four make six!",
+  "text": "Two and four make six!",
+  "file": "b697c34d188b.mp3"
+ },
+ {
+  "key": "two and one make three!",
+  "text": "Two and one make three!",
+  "file": "ecdca669e13d.mp3"
+ },
+ {
+  "key": "two and seven make nine!",
+  "text": "Two and seven make nine!",
+  "file": "b2f2831b648f.mp3"
+ },
+ {
+  "key": "two and six make eight!",
+  "text": "Two and six make eight!",
+  "file": "fc0020cc4e2c.mp3"
+ },
+ {
+  "key": "two and three make five!",
+  "text": "Two and three make five!",
+  "file": "a50f3f7ea529.mp3"
+ },
+ {
+  "key": "two and two make four!",
+  "text": "Two and two make four!",
+  "file": "4974e7d67167.mp3"
  },
  {
   "key": "two circles, two stars, again and again!",
@@ -5355,9 +7910,19 @@
   "file": "0de8cc4adaac.mp3"
  },
  {
+  "key": "two take away one is one!",
+  "text": "Two take away one is one!",
+  "file": "c82d1b50554d.mp3"
+ },
+ {
   "key": "two triangles, two hearts. pairs!",
   "text": "Two triangles, two hearts. Pairs!",
   "file": "2793c4e30315.mp3"
+ },
+ {
+  "key": "two!",
+  "text": "Two!",
+  "file": "ae73cad70489.mp3"
  },
  {
   "key": "two,",
@@ -5425,6 +7990,11 @@
   "file": "6b5c827f4e59.mp3"
  },
  {
+  "key": "use the long straight line!",
+  "text": "Use the long straight line!",
+  "file": "85de92ef3536.mp3"
+ },
+ {
   "key": "visited,",
   "text": "visited,",
   "file": "b698a86e7da8.mp3"
@@ -5433,6 +8003,11 @@
   "key": "visited.",
   "text": "visited.",
   "file": "7ab3f4247990.mp3"
+ },
+ {
+  "key": "wait!",
+  "text": "Wait!",
+  "file": "249f8290e044.mp3"
  },
  {
   "key": "warm,",
@@ -5458,6 +8033,21 @@
   "key": "watch out for a word that only looks similar!",
   "text": "Watch out for a word that only looks similar!",
   "file": "c0d13088c43f.mp3"
+ },
+ {
+  "key": "wave!",
+  "text": "Wave!",
+  "file": "b202c054da51.mp3"
+ },
+ {
+  "key": "we can make one together!",
+  "text": "We can make one together!",
+  "file": "0910bd97bf12.mp3"
+ },
+ {
+  "key": "we did it! let's open it!",
+  "text": "We did it! Let's open it!",
+  "file": "d55d8955b33d.mp3"
  },
  {
   "key": "we play at the beach.",
@@ -5565,6 +8155,11 @@
   "file": "ae33d0f280e5.mp3"
  },
  {
+  "key": "what comes next in the pattern?",
+  "text": "What comes next in the pattern?",
+  "file": "cd71101e11b3.mp3"
+ },
+ {
   "key": "what comes next? look at the colors.",
   "text": "What comes next? Look at the colors.",
   "file": "4df15a549ffc.mp3"
@@ -5578,6 +8173,16 @@
   "key": "what do your ears do when a friend talks to you?",
   "text": "What do your ears do when a friend talks to you?",
   "file": "936635b69b62.mp3"
+ },
+ {
+  "key": "what is in this box?",
+  "text": "What is in this box?",
+  "file": "cb3629a901bf.mp3"
+ },
+ {
+  "key": "what is that?",
+  "text": "What is that?",
+  "file": "79c9151cf0e5.mp3"
  },
  {
   "key": "what is the opposite of float?",
@@ -5600,9 +8205,124 @@
   "file": "71b0e9bc0005.mp3"
  },
  {
+  "key": "what number comes before?",
+  "text": "What number comes before?",
+  "file": "f0b2bd5ab6b5.mp3"
+ },
+ {
+  "key": "what number comes next?",
+  "text": "What number comes next?",
+  "file": "687f7a49e7ec.mp3"
+ },
+ {
+  "key": "what number is missing?",
+  "text": "What number is missing?",
+  "file": "7e1936482576.mp3"
+ },
+ {
   "key": "what rule is the machine using? what comes next?",
   "text": "What rule is the machine using? What comes next?",
   "file": "403883b1c13b.mp3"
+ },
+ {
+  "key": "wheee! down the hill they went!",
+  "text": "Wheee! Down the hill they went!",
+  "file": "1b93c9f304c3.mp3"
+ },
+ {
+  "key": "where are we going?",
+  "text": "Where are we going?",
+  "file": "83f4d7b7fd6e.mp3"
+ },
+ {
+  "key": "where does eight go?",
+  "text": "Where does eight go?",
+  "file": "7bbb2dd9d30f.mp3"
+ },
+ {
+  "key": "where does eighteen go?",
+  "text": "Where does eighteen go?",
+  "file": "ec7a8f7d93d1.mp3"
+ },
+ {
+  "key": "where does eleven go?",
+  "text": "Where does eleven go?",
+  "file": "78c449ef6a41.mp3"
+ },
+ {
+  "key": "where does fifteen go?",
+  "text": "Where does fifteen go?",
+  "file": "8fa07e34e16a.mp3"
+ },
+ {
+  "key": "where does five go?",
+  "text": "Where does five go?",
+  "file": "efb3f2c8e64a.mp3"
+ },
+ {
+  "key": "where does four go?",
+  "text": "Where does four go?",
+  "file": "49799756db7c.mp3"
+ },
+ {
+  "key": "where does fourteen go?",
+  "text": "Where does fourteen go?",
+  "file": "5ef2747e0a1c.mp3"
+ },
+ {
+  "key": "where does nine go?",
+  "text": "Where does nine go?",
+  "file": "1a80cda5a5ec.mp3"
+ },
+ {
+  "key": "where does nineteen go?",
+  "text": "Where does nineteen go?",
+  "file": "fca817ec648f.mp3"
+ },
+ {
+  "key": "where does one go?",
+  "text": "Where does one go?",
+  "file": "898897501258.mp3"
+ },
+ {
+  "key": "where does seven go?",
+  "text": "Where does seven go?",
+  "file": "57723defb272.mp3"
+ },
+ {
+  "key": "where does seventeen go?",
+  "text": "Where does seventeen go?",
+  "file": "6a15109b5ab8.mp3"
+ },
+ {
+  "key": "where does six go?",
+  "text": "Where does six go?",
+  "file": "5b73bb0e3387.mp3"
+ },
+ {
+  "key": "where does sixteen go?",
+  "text": "Where does sixteen go?",
+  "file": "a5bac2c317e1.mp3"
+ },
+ {
+  "key": "where does thirteen go?",
+  "text": "Where does thirteen go?",
+  "file": "af582b94923f.mp3"
+ },
+ {
+  "key": "where does three go?",
+  "text": "Where does three go?",
+  "file": "9b6679816cc2.mp3"
+ },
+ {
+  "key": "where does twelve go?",
+  "text": "Where does twelve go?",
+  "file": "2f517cebe6a0.mp3"
+ },
+ {
+  "key": "where does two go?",
+  "text": "Where does two go?",
+  "file": "a92be33ac836.mp3"
  },
  {
   "key": "which beginning makes a word that means behave badly?",
@@ -5650,6 +8370,11 @@
   "file": "31e24dc90d63.mp3"
  },
  {
+  "key": "which group has fewer?",
+  "text": "Which group has fewer?",
+  "file": "cf008ee13bc9.mp3"
+ },
+ {
   "key": "which group has more apples?",
   "text": "Which group has more apples?",
   "file": "1489275effd8.mp3"
@@ -5663,6 +8388,11 @@
   "key": "which group has more stars?",
   "text": "Which group has more stars?",
   "file": "84ac517588f8.mp3"
+ },
+ {
+  "key": "which group has more?",
+  "text": "Which group has more?",
+  "file": "6be0a753c90d.mp3"
  },
  {
   "key": "which group has more? count carefully!",
@@ -5770,6 +8500,11 @@
   "file": "ca90297f4676.mp3"
  },
  {
+  "key": "which number is bigger?",
+  "text": "Which number is bigger?",
+  "file": "3856834473dd.mp3"
+ },
+ {
   "key": "which number is missing from the belt?",
   "text": "Which number is missing from the belt?",
   "file": "7909d5c9ede3.mp3"
@@ -5785,9 +8520,49 @@
   "file": "e64ee869a1b5.mp3"
  },
  {
+  "key": "which number is smaller?",
+  "text": "Which number is smaller?",
+  "file": "515b9150e250.mp3"
+ },
+ {
+  "key": "which number is the biggest?",
+  "text": "Which number is the biggest?",
+  "file": "40b0ad6175ae.mp3"
+ },
+ {
+  "key": "which number is the smallest?",
+  "text": "Which number is the smallest?",
+  "file": "4d20384dd890.mp3"
+ },
+ {
   "key": "which number times itself makes each one?",
   "text": "Which number times itself makes each one?",
   "file": "791af9b199df.mp3"
+ },
+ {
+  "key": "which one is a circle?",
+  "text": "Which one is a circle?",
+  "file": "703e03bac73a.mp3"
+ },
+ {
+  "key": "which one is a hexagon?",
+  "text": "Which one is a hexagon?",
+  "file": "8e198a09e6b0.mp3"
+ },
+ {
+  "key": "which one is a rectangle?",
+  "text": "Which one is a rectangle?",
+  "file": "2522f12e7a61.mp3"
+ },
+ {
+  "key": "which one is a square?",
+  "text": "Which one is a square?",
+  "file": "15e723d97ba4.mp3"
+ },
+ {
+  "key": "which one is a triangle?",
+  "text": "Which one is a triangle?",
+  "file": "733268d6908c.mp3"
  },
  {
   "key": "which picture is missing from the night sky loop?",
@@ -5905,14 +8680,34 @@
   "file": "df8d5a111fbe.mp3"
  },
  {
+  "key": "white goes first!",
+  "text": "White goes first!",
+  "file": "f8fd1be6b7fe.mp3"
+ },
+ {
   "key": "white!",
   "text": "White!",
   "file": "c8622899266b.mp3"
  },
  {
+  "key": "white's turn!",
+  "text": "White’s turn!",
+  "file": "7809d8be6e98.mp3"
+ },
+ {
   "key": "who is playing? start with that word.",
   "text": "Who is playing? Start with that word.",
   "file": "60a3ec8624d6.mp3"
+ },
+ {
+  "key": "whoops! let's try a different move.",
+  "text": "Whoops! Let’s try a different move.",
+  "file": "ba4776d64bdd.mp3"
+ },
+ {
+  "key": "whoosh! a big gust of wind blew.",
+  "text": "Whoosh! A big gust of wind blew.",
+  "file": "f3f2f7db0c96.mp3"
  },
  {
   "key": "whoosh! capital letter first, period last.",
@@ -5940,6 +8735,11 @@
   "file": "f8c6063e2aea.mp3"
  },
  {
+  "key": "wow! look at that!",
+  "text": "Wow! Look at that!",
+  "file": "03916c8c26c8.mp3"
+ },
+ {
   "key": "wow,",
   "text": "Wow,",
   "file": "ff372164f965.mp3"
@@ -5955,6 +8755,16 @@
   "file": "43fd850f708e.mp3"
  },
  {
+  "key": "yay! hooray!",
+  "text": "Yay! Hooray!",
+  "file": "4b44feebe272.mp3"
+ },
+ {
+  "key": "yay! i love the snow!",
+  "text": "Yay! I love the snow!",
+  "file": "f6df4280a8f5.mp3"
+ },
+ {
   "key": "yellow circle,",
   "text": "yellow circle,",
   "file": "d0e7e13b78fc.mp3"
@@ -5963,6 +8773,11 @@
   "key": "yellow square,",
   "text": "yellow square,",
   "file": "84edc2598d59.mp3"
+ },
+ {
+  "key": "yellow star!",
+  "text": "Yellow star!",
+  "file": "48e8a8f021c9.mp3"
  },
  {
   "key": "yellow star,",
@@ -5990,9 +8805,29 @@
   "file": "eff00ea68115.mp3"
  },
  {
+  "key": "you are my best friend!",
+  "text": "You are my best friend!",
+  "file": "f687b0c5ec0f.mp3"
+ },
+ {
+  "key": "you are red!",
+  "text": "You are red!",
+  "file": "3af26ee2deb6.mp3"
+ },
+ {
+  "key": "you are white!",
+  "text": "You are white!",
+  "file": "b812320cb677.mp3"
+ },
+ {
   "key": "you did it!",
   "text": "You did it!",
   "file": "47aa292776f3.mp3"
+ },
+ {
+  "key": "you did it! great job!",
+  "text": "You did it! Great job!",
+  "file": "5b8a011d78ee.mp3"
  },
  {
   "key": "you earned 1 gold star and 9 silver stars!",
@@ -6050,6 +8885,36 @@
   "file": "99b542b9f969.mp3"
  },
  {
+  "key": "you filled the jar! you earned a sticker!",
+  "text": "You filled the jar! You earned a sticker!",
+  "file": "d4b91dd5cfba.mp3"
+ },
+ {
+  "key": "you finished every lesson!",
+  "text": "You finished every lesson!",
+  "file": "f6505e6bee25.mp3"
+ },
+ {
+  "key": "you finished every picture!",
+  "text": "You finished every picture!",
+  "file": "207208a99fd7.mp3"
+ },
+ {
+  "key": "you finished the last lesson!",
+  "text": "You finished the last lesson!",
+  "file": "32139e39d39b.mp3"
+ },
+ {
+  "key": "you got them all!",
+  "text": "You got them all!",
+  "file": "570d1697ef39.mp3"
+ },
+ {
+  "key": "you have to jump! tap the glowing checker.",
+  "text": "You have to jump! Tap the glowing checker.",
+  "file": "7af2fb2549c2.mp3"
+ },
+ {
   "key": "you solved every puzzle!",
   "text": "You solved every puzzle!",
   "file": "ea6c00bb759c.mp3"
@@ -6065,6 +8930,11 @@
   "file": "e7d629db368c.mp3"
  },
  {
+  "key": "you won! great game!",
+  "text": "You won! Great game!",
+  "file": "d36f4fc0cab7.mp3"
+ },
+ {
   "key": "you,",
   "text": "you,",
   "file": "84574c52ac8d.mp3"
@@ -6073,6 +8943,86 @@
   "key": "you.",
   "text": "you.",
   "file": "7a8e355d6a6a.mp3"
+ },
+ {
+  "key": "your bear is in the movie!",
+  "text": "Your bear is in the movie!",
+  "file": "8c1183194191.mp3"
+ },
+ {
+  "key": "your bunny is in the movie!",
+  "text": "Your bunny is in the movie!",
+  "file": "29e4650c40be.mp3"
+ },
+ {
+  "key": "your cat is in the movie!",
+  "text": "Your cat is in the movie!",
+  "file": "a3f67c183b2c.mp3"
+ },
+ {
+  "key": "your dinosaur is in the movie!",
+  "text": "Your dinosaur is in the movie!",
+  "file": "ba65dd25d0d5.mp3"
+ },
+ {
+  "key": "your dog is in the movie!",
+  "text": "Your dog is in the movie!",
+  "file": "5396630d9cf1.mp3"
+ },
+ {
+  "key": "your jar is filling up! here come trickier ones.",
+  "text": "Your jar is filling up! Here come trickier ones.",
+  "file": "6adb0d76b81d.mp3"
+ },
+ {
+  "key": "your jar will grow more tomorrow!",
+  "text": "Your jar will grow more tomorrow!",
+  "file": "46d469d29022.mp3"
+ },
+ {
+  "key": "your pawn can become a queen!",
+  "text": "Your pawn can become a queen!",
+  "file": "bae6f11d3bfb.mp3"
+ },
+ {
+  "key": "your pawn reached the end!",
+  "text": "Your pawn reached the end!",
+  "file": "73f9a4c5ccfd.mp3"
+ },
+ {
+  "key": "your penguin is in the movie!",
+  "text": "Your penguin is in the movie!",
+  "file": "1c1f7883c3b0.mp3"
+ },
+ {
+  "key": "your turn!",
+  "text": "Your turn!",
+  "file": "0a624ef78366.mp3"
+ },
+ {
+  "key": "yum! apples are my favorite.",
+  "text": "Yum! Apples are my favorite.",
+  "file": "61a167e44ea6.mp3"
+ },
+ {
+  "key": "yum! you found the treat!",
+  "text": "Yum! You found the treat!",
+  "file": "b6c2e3c39dab.mp3"
+ },
+ {
+  "key": "yummy, yummy!",
+  "text": "Yummy, yummy!",
+  "file": "fbed961253fe.mp3"
+ },
+ {
+  "key": "zero!",
+  "text": "Zero!",
+  "file": "f1ba63c43b15.mp3"
+ },
+ {
+  "key": "zero,",
+  "text": "zero,",
+  "file": "d2b64249e52c.mp3"
  },
  {
   "key": "zooms,",

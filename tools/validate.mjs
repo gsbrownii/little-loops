@@ -12,28 +12,38 @@
 //   2. Registry        data/app.json: ids unique + valid, status ready|locked, files exist, paths relative
 //   3. Robot levels    tools/validate-levels.mjs (validateLevels) on data/robot/*.json + any robot-levels/1 file
 //   4. Loop Machine    tools/validate-machine.mjs (validateMachine) on data/machine/*.json + any machine-rounds/1 file
-//                      (3 and 4 come from RULE_VALIDATORS; a validator file that is absent is SKIPPED with a
+//   5. Chess           tools/validate-chess.mjs (validateChess) on data/games/chess.json (chess-content/1)
+//   5b. Puzzle Box     tools/validate-puzzles.mjs (validatePuzzles) on data/puzzles/puzzles.json (puzzles/1)
+//   5c. Loop School    tools/validate-school.mjs on data/school/index.json (school-index/1), pictures.json
+//                      (school-pictures/1) and every subject file such as math.json (school-skills/1)
+//   5d. Stories        tools/validate-story.mjs on every story/1 file (data/stories/stories.json):
+//                      cross-references to coloring and prop ids, timeline, prop and "with" rules,
+//                      scene count, running time; and on data/stories/colors.json (story-colors/1):
+//                      every coloring and prop region colored
+//   5e. Story Maker    tools/validate-maker.mjs on data/maker/lines.json (maker-lines/1): the say-line menu
+//                      and scene openers (the app's own js/modules/maker/lines.js checkLines)
+//                      (3-5e come from RULE_VALIDATORS; a validator file that is absent is SKIPPED with a
 //                      warning, one that exists but cannot be loaded is an ERROR)
-//   5. Coloring art    tools/validate-art.mjs (validateArt) on data/coloring/{animals,accessories,backgrounds}.json
-//   6. Stories         DRAFT format (story-draft/1): cross-references to coloring ids, timeline rules
-//   7. Schemas         schemas/*.schema.json are sound, and every data file conforms to the JSON Schema of
+//   6. Coloring art    tools/validate-art.mjs (validateArt) on data/coloring/{animals,accessories,backgrounds}.json,
+//                      plus Story Movie's props (validateProps) on data/stories/props.json
+//   8. Schemas         schemas/*.schema.json are sound, and every data file conforms to the JSON Schema of
 //                      its format (2020-12 subset checker below)
-//   8. Offline cache   sw.js precache list is up to date (warning only: run node tools/precache.mjs)
-//  10. Recorded voice  every line the app can speak has a clip in the voice pack (warning only:
-//                      a line without one is spoken by the device voice; run npm run voice)
-//   9. Spoken text     every say / hint / explain / lockedSay / story line in every content file:
+//   9. Offline cache   sw.js precache list is up to date (warning only: run node tools/precache.mjs)
+//  10. Spoken text     every say / hint / explain / lockedSay / story line in every content file:
 //                      emoji (and, for robot levels, < > { }) are ERRORS; scolding words and British
 //                      spellings are WARNINGS (see docs/CONTENT-FORMAT.md section 2)
+//  11. Recorded voice  every line the app can speak has a clip in the voice pack (warning only:
+//                      a line without one is spoken by the device voice; run npm run voice)
 //
 // A file's format comes from WHERE it is (CONTENT_PLACES: data/robot/ = robot-levels/1, ...), not
 // only from its "schema" field, so a typo there is an error and never switches the checks off.
 // Every section runs in its own guard: a crash inside one check FAILs that section, never the run.
 // Exit code 1 if there is any ERROR; warnings never fail.
-// Reusable: import { checkSchema, lintSchema, validateRegistry, validateStories, checkSpokenText, runAll } from './validate.mjs';
+// Reusable: import { checkSchema, lintSchema, validateRegistry, validateStories, validateStoryColors, checkSpokenText, runAll } from './validate.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { validateArt, formatArtReport } from './validate-art.mjs';
+import { validateArt, validateProps, formatArtReport } from './validate-art.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, '..');
@@ -263,7 +273,9 @@ const MODULE_ID = /^[a-z][a-z0-9-]*$/;
 const HEX = /^#[0-9a-fA-F]{6}$/;
 const PRECACHED_DIRS = ['css', 'js', 'data', 'art', 'icons', 'audio']; // see tools/precache.mjs
 /** Home screen capacity: big tiles for ready modules, a small "coming soon" row for locked ones. */
-export const HOME = { big: 4, soon: 4, max: 8 };
+// big: 8 since Story Movie became the 7th ready module (css/base.css lays 7-8 out as 4 rows of 2 in
+// portrait, 2 rows of 4 in landscape; tools/smoke-test.mjs testHome checks it at 8).
+export const HOME = { big: 8, soon: 4, max: 8 };
 
 /** Problem with a path in the registry, or null if it is a clean app-relative path. */
 export function relPathProblem(p) {
@@ -292,9 +304,10 @@ export function validateRegistry(doc, root) {
     errors.push('"modules" must be a non-empty array');
     return { errors, warnings, modules };
   }
-  // Home layout (js/app.js showHome): "ready" modules are big tiles (2 per row in portrait, an odd
-  // last one spanning the row; one row in landscape); "locked" ones sit in a smaller "coming soon"
-  // row underneath. Both groups are comfortable with up to HOME.big / HOME.soon tiles on a phone.
+  // Home layout (js/app.js showHome, css/base.css): "ready" modules are big tiles (2 per row in
+  // portrait, an odd last one spanning the row; in landscape one row for up to 4, 2 rows of 3 for
+  // 5-6, picture beside label on short phones); "locked" ones sit in a smaller "coming soon" row
+  // underneath. Both groups are comfortable with up to HOME.big / HOME.soon tiles on a 360x640 phone.
   const nReady = doc.modules.filter((m) => isObj(m) && m.status === 'ready').length;
   const nLocked = doc.modules.filter((m) => isObj(m) && m.status === 'locked').length;
   if (doc.modules.length > HOME.max) errors.push(`${doc.modules.length} modules; max ${HOME.max}`);
@@ -356,80 +369,10 @@ export function validateRegistry(doc, root) {
 }
 
 // =============================================================================================
-// Stories (DRAFT format story-draft/1) - cross-references the JSON Schema cannot express
-
-export const STORY_FORMAT = 'story-draft/1';
-
-/**
- * @param {object} doc parsed story file
- * @param {{animals: Set<string>, accessories: Set<string>, backgrounds: Set<string>}} ids coloring ids
- */
-export function validateStories(doc, ids) {
-  const errors = [];
-  const warnings = [];
-  let scenes = 0;
-  const shape = `story file must be { "schema": "${STORY_FORMAT}", "stories": [...] }`;
-  if (!isObj(doc)) return { errors: [shape], warnings, scenes, stories: 0 };
-  if (doc.schema !== STORY_FORMAT) errors.push(`"schema" must be "${STORY_FORMAT}" (the Story Movie format is a DRAFT), got ${JSON.stringify(doc.schema)}`);
-  if (!Array.isArray(doc.stories)) {
-    errors.push(`"stories" must be an array of stories (${shape})`);
-    return { errors, warnings, scenes, stories: 0 };
-  }
-  const given = isObj(ids) ? ids : {};
-  ids = Object.fromEntries(['animals', 'accessories', 'backgrounds'].map((k) => [k, given[k] instanceof Set ? given[k] : new Set()]));
-  const storyIds = new Set();
-  const speak = (txt, where) => {
-    if (typeof txt === 'string' && words(txt) > 15) warnings.push(`${where}: ${words(txt)} words; keep spoken lines to 15 or fewer`);
-  };
-  doc.stories.forEach((st, si) => {
-    if (!isObj(st)) return;
-    const sid = typeof st.id === 'string' ? st.id : `stories[${si}]`;
-    if (storyIds.has(st.id)) errors.push(`${sid}: duplicate story id`);
-    storyIds.add(st.id);
-    speak(st.say, `${sid} say`);
-    (Array.isArray(st.scenes) ? st.scenes : []).forEach((sc, ci) => {
-      if (!isObj(sc)) return;
-      scenes++;
-      const w = `${sid} scene ${ci + 1}`;
-      if (typeof sc.background === 'string' && !ids.backgrounds.has(sc.background)) errors.push(`${w}: background "${sc.background}" is not in data/coloring/backgrounds.json (have: ${[...ids.backgrounds].join(', ')})`);
-      const cast = new Map();
-      (Array.isArray(sc.characters) ? sc.characters : []).forEach((c, k) => {
-        if (!isObj(c)) return;
-        const cw = `${w} character "${c.id ?? k}"`;
-        if (cast.has(c.id)) errors.push(`${cw}: duplicate character id in this scene`);
-        cast.set(c.id, c);
-        if (typeof c.animal === 'string' && !ids.animals.has(c.animal)) errors.push(`${cw}: animal "${c.animal}" is not in data/coloring/animals.json (have: ${[...ids.animals].join(', ')})`);
-        if (c.accessory !== undefined && typeof c.accessory === 'string' && !ids.accessories.has(c.accessory)) errors.push(`${cw}: accessory "${c.accessory}" is not in data/coloring/accessories.json (have: ${[...ids.accessories].join(', ')})`);
-        const size = typeof c.size === 'number' ? c.size : 0.6;
-        if (typeof c.x === 'number' && typeof c.y === 'number') {
-          const half = 150 * size;
-          if (c.x - half < 0 || c.x + half > 600 || c.y - 300 * size < 0) warnings.push(`${cw}: its ${300 * size}-unit box at feet (${c.x},${c.y}) sticks out of the 600x600 scene`);
-        }
-      });
-      const acted = new Set();
-      const entered = new Set();
-      (Array.isArray(sc.timeline) ? sc.timeline : []).forEach((a, ai) => {
-        if (!isObj(a)) return;
-        const aw = `${w} timeline[${ai}] ${a.action}`;
-        if (a.action === 'wait') return;
-        if (!cast.has(a.who)) { errors.push(`${aw}: who "${a.who}" is not a character in this scene (have: ${[...cast.keys()].join(', ') || 'none'})`); return; }
-        if (a.action === 'enter') {
-          if (entered.has(a.who)) errors.push(`${aw}: "${a.who}" enters twice`);
-          else if (acted.has(a.who)) errors.push(`${aw}: "${a.who}" already acted on stage; enter must be its first action`);
-          entered.add(a.who);
-        }
-        acted.add(a.who);
-        if (a.action === 'say') speak(a.text, aw);
-        if (a.action === 'move-to' && typeof a.x === 'number') {
-          const half = 150 * (typeof cast.get(a.who).size === 'number' ? cast.get(a.who).size : 0.6);
-          if (a.x - half < 0 || a.x + half > 600) warnings.push(`${aw}: target x ${a.x} puts "${a.who}" partly outside the scene`);
-        }
-      });
-      (Array.isArray(sc.narration) ? sc.narration : []).forEach((n, k) => speak(n, `${w} narration[${k}]`));
-    });
-  });
-  return { errors, warnings, scenes, stories: doc.stories.length };
-}
+// Stories (story/1) and their default colors (story-colors/1): the rules live in
+// tools/validate-story.mjs (run below through RULE_VALIDATORS); re-exported here for older imports.
+import { STORY_FORMAT, STORY_COLORS_FORMAT } from './validate-story.mjs';
+export { STORY_FORMAT, STORY_COLORS_FORMAT, STORY_TIME, validateStories, validateStoryColors } from './validate-story.mjs';
 
 // =============================================================================================
 // Spoken text: the rules of docs/CONTENT-FORMAT.md section 2 for every line the app reads aloud,
@@ -488,6 +431,37 @@ export const SPOKEN_FIELDS = {
     ],
     words: (d) => arr(d.rounds).flatMap((r, i) => (isObj(r) ? strings([r.show, r.choices, r.answer, r.words]).map((text) => ({ where: nameOf(r, `rounds[${i}]`), text })) : [])),
   },
+  'chess-content/1': {
+    lines: (d) => [
+      ...arr(d.lessons).flatMap((l, i) => (isObj(l) ? [
+        ...['say', 'hint'].map((key) => ({ where: `lesson ${nameOf(l, i)}`, key, text: l[key] })),
+        ...arr(l.boards).map((b, k) => ({ where: `lesson ${nameOf(l, i)} board ${k + 1}`, key: 'say', text: isObj(b) ? b.say : undefined })),
+      ] : [])),
+      ...arr(d.puzzles).flatMap((p, i) => (isObj(p) ? ['say', 'hint'].map((key) => ({ where: `puzzle ${nameOf(p, i)}`, key, text: p[key] })) : [])),
+    ],
+  },
+  'puzzles/1': {
+    lines: (d) => [
+      // every kind block ({ tiers: [...] }: jigsaw, sudoku, and any kind added later)
+      ...Object.entries(d).filter(([, v]) => isObj(v) && Array.isArray(v.tiers)).flatMap(([kind, v]) => v.tiers.flatMap((t, i) => (isObj(t) ? [{ where: `${kind} tier ${nameOf(t, i)}`, key: 'say', text: t.say }] : []))),
+      ...arr(d.pictures).flatMap((p, i) => (isObj(p) ? [{ where: `picture ${nameOf(p, `pictures[${i}]`)}`, key: 'say', text: p.say }] : [])),
+    ],
+  },
+  // Loop School (tools/validate-school.mjs also checks these and every generated line, and makes
+  // a scolding word an ERROR there)
+  'school-index/1': {
+    lines: (d) => [
+      ...arr(d.bands).flatMap((b, i) => (isObj(b) ? [{ where: `band ${nameOf(b, i)}`, key: 'say', text: b.say }] : [])),
+      ...arr(d.subjects).flatMap((s, i) => (isObj(s) ? [{ where: `subject ${nameOf(s, i)}`, key: 'say', text: s.say }] : [])),
+    ],
+  },
+  'school-pictures/1': {
+    lines: (d) => arr(d.items).flatMap((p, i) => (isObj(p) ? [{ where: `picture ${nameOf(p, `items[${i}]`)}`, key: 'fact', text: p.fact }] : [])),
+    words: (d) => arr(d.items).flatMap((p, i) => (isObj(p) ? strings([p.name, p.plural]).map((text) => ({ where: `picture ${nameOf(p, `items[${i}]`)}`, text })) : [])),
+  },
+  'school-skills/1': {
+    lines: (d) => arr(d.skills).flatMap((s, i) => (isObj(s) ? [{ where: `skill ${nameOf(s, `skills[${i}]`)}`, key: 'say', text: s.say }] : [])),
+  },
   'coloring-parts/1': {
     lines: (d) => arr(d.items).flatMap((it, i) => (isObj(it) ? [{ where: `${typeof d.kind === 'string' ? d.kind : 'part'} ${nameOf(it, `items[${i}]`)}`, key: 'say', text: it.say }] : [])),
   },
@@ -503,6 +477,16 @@ export const SPOKEN_FIELDS = {
         ] : [])),
       ];
     }),
+  },
+  [STORY_COLORS_FORMAT]: {
+    lines: (d) => Object.entries(isObj(d.yours) ? d.yours : {}).map(([k, text]) => ({ where: `yours ${k}`, key: 'line', text })),
+  },
+  'maker-lines/1': {
+    lines: (d) => [
+      { where: 'movie', key: 'movie', text: d.movie },
+      ...arr(d.openers).map((text, i) => ({ where: `openers[${i}]`, key: 'opener', text })),
+      ...arr(d.lines).flatMap((l, i) => (isObj(l) ? [{ where: `line ${nameOf(l, `lines[${i}]`)}`, key: 'text', text: l.text }] : [])),
+    ],
   },
 };
 
@@ -591,16 +575,44 @@ function section(id, title) {
 // module), so it MUST have that place's format: its validator and JSON Schema are applied to it
 // whatever its "schema" field says, and a different or missing value is an ERROR. This way a typo
 // such as "robot-level/1" can never quietly switch the checks off.
-// `loaded` lists the files the app actually fetches (other files there get a warning);
-// null = no module reads this place yet.
+// `loaded` lists the files the app actually fetches (other files there get a warning), or is a
+// function (docs: Map of parsed data files) -> that list when content decides it; null = no module
+// reads this place yet.
 
 export const CONTENT_PLACES = [
   { path: 'data/app.json', format: REGISTRY_FORMAT, loaded: ['data/app.json'] },
   { path: 'data/robot/', format: 'robot-levels/1', loaded: ['data/robot/levels.json'] },
   { path: 'data/coloring/', format: 'coloring-parts/1', loaded: ['data/coloring/animals.json', 'data/coloring/accessories.json', 'data/coloring/backgrounds.json'] },
   { path: 'data/machine/', format: 'machine-rounds/1', loaded: ['data/machine/rounds.json'] },
-  { path: 'data/stories/', format: STORY_FORMAT, loaded: null },
+  { path: 'data/games/chess.json', format: 'chess-content/1', loaded: ['data/games/chess.json'] },
+  { path: 'data/puzzles/', format: 'puzzles/1', loaded: ['data/puzzles/puzzles.json'] },
+  // Loop School: the two exact files first (find() returns the first match), then the folder,
+  // where every other file is a subject's skills (school-skills/1).
+  { path: 'data/school/index.json', format: 'school-index/1', loaded: ['data/school/index.json'] },
+  { path: 'data/school/pictures.json', format: 'school-pictures/1', loaded: ['data/school/pictures.json'] },
+  // The subject files the app loads are the "ready" ones named in index.json (a hidden subject's
+  // file is checked but not loaded, so the warning is right for it).
+  { path: 'data/school/', format: 'school-skills/1', loaded: (docs) => schoolLoaded(docs.get('data/school/index.json')) },
+  // Story Movie: the default colors and the props first (find() returns the first match), then the
+  // folder, where every other file is stories (the app loads stories.json only).
+  { path: 'data/stories/colors.json', format: STORY_COLORS_FORMAT, loaded: ['data/stories/colors.json'] },
+  { path: 'data/stories/props.json', format: 'coloring-parts/1', loaded: ['data/stories/props.json'] },
+  { path: 'data/stories/', format: STORY_FORMAT, loaded: ['data/stories/stories.json'] },
+  // Story Maker (module id "builder"): the say-line menu and the scene openers.
+  { path: 'data/maker/', format: 'maker-lines/1', loaded: ['data/maker/lines.json'] },
 ];
+
+/** Loop School subject files the app loads: every "ready" subject's `file` in data/school/index.json. */
+export function schoolLoaded(index) {
+  const subjects = index && typeof index === 'object' && Array.isArray(index.subjects) ? index.subjects : [];
+  return subjects.filter((s) => s && s.status === 'ready' && typeof s.file === 'string').map((s) => s.file);
+}
+
+/** A place's `loaded` list (a function of the parsed data files for places whose list is content). */
+export function placeLoaded(place, docs) {
+  if (!place || !place.loaded) return null;
+  return typeof place.loaded === 'function' ? place.loaded(docs) : place.loaded;
+}
 
 /** The content place ({ path, format, loaded }) a data file such as "data/robot/levels.json" is in, or null. */
 export function contentPlace(file) {
@@ -632,6 +644,58 @@ export const RULE_VALIDATORS = [
     options: () => undefined,
     details: machineDetails,
     covered: emojiOnlyWarning, // emoji in spoken text: reported once, as an error, in 9. Spoken text
+  },
+  {
+    id: 'chess', title: 'Chess lessons and puzzles', format: 'chess-content/1', main: 'data/games/chess.json', module: 'games',
+    file: 'validate-chess.mjs', fn: 'validateChess', unit: 'lesson / puzzle',
+    options: () => undefined,
+    details: (res, doc, mod) => (typeof mod.formatChessReport === 'function' ? mod.formatChessReport(res) : []),
+  },
+  {
+    id: 'puzzles', title: 'Puzzle Box settings and pictures', format: 'puzzles/1', main: 'data/puzzles/puzzles.json', module: 'puzzles',
+    file: 'validate-puzzles.mjs', fn: 'validatePuzzles', unit: 'tier / picture',
+    options: (f, root) => ({ root }),
+    details: (res, doc, mod) => (typeof mod.formatPuzzlesReport === 'function' ? mod.formatPuzzlesReport(res) : []),
+  },
+  // Loop School: one entry per format; each validator loads its sibling files from `root` for the
+  // cross-file checks (bands, pictures and subject files named in index.json).
+  {
+    id: 'school-index', title: 'Loop School index', format: 'school-index/1', main: 'data/school/index.json', module: 'school',
+    file: 'validate-school.mjs', fn: 'validateSchoolIndex', unit: 'band / subject / jar row',
+    options: (f, root) => ({ root, file: f }),
+    details: (res, doc, mod) => (typeof mod.formatSchoolReport === 'function' ? mod.formatSchoolReport(res) : []),
+  },
+  {
+    id: 'school-pictures', title: 'Loop School pictures', format: 'school-pictures/1', main: 'data/school/pictures.json', module: 'school',
+    file: 'validate-school.mjs', fn: 'validateSchoolPictures', unit: 'picture',
+    options: (f, root) => ({ root, file: f }),
+    details: (res, doc, mod) => (typeof mod.formatSchoolReport === 'function' ? mod.formatSchoolReport(res) : []),
+  },
+  {
+    id: 'school-skills', title: 'Loop School skills', format: 'school-skills/1', main: 'data/school/math.json', module: 'school',
+    file: 'validate-school.mjs', fn: 'validateSchoolSkills', unit: 'skill',
+    options: (f, root) => ({ root, file: f }),
+    details: (res, doc, mod) => (typeof mod.formatSchoolReport === 'function' ? mod.formatSchoolReport(res) : []),
+  },
+  // Story Movie: both validators read their sibling files (Coloring parts, props) from `root`.
+  {
+    id: 'stories', title: 'Story Movie stories', format: STORY_FORMAT, main: 'data/stories/stories.json', module: 'story',
+    file: 'validate-story.mjs', fn: 'validateStoryFile', unit: 'story',
+    options: (f, root) => ({ root, file: f }),
+    details: (res, doc, mod) => (typeof mod.formatStoryReport === 'function' ? mod.formatStoryReport(res) : []),
+  },
+  {
+    id: 'story-colors', title: 'Story Movie default colors', format: STORY_COLORS_FORMAT, main: 'data/stories/colors.json', module: 'story',
+    file: 'validate-story.mjs', fn: 'validateStoryColorsFile', unit: 'colors file',
+    options: (f, root) => ({ root, file: f }),
+    details: (res) => (Array.isArray(res.rows) && res.rows[0] ? [`${res.rows[0].colored} of ${res.rows[0].regions} region(s) colored (animals, accessories, backgrounds, props)`] : []),
+  },
+  // Story Maker: the rules are the app's own (js/modules/maker/lines.js checkLines).
+  {
+    id: 'maker-lines', title: 'Story Maker say lines', format: 'maker-lines/1', main: 'data/maker/lines.json', module: 'builder',
+    file: 'validate-maker.mjs', fn: 'validateMakerLines', unit: 'say line',
+    options: () => undefined,
+    details: (res, doc, mod) => (typeof mod.formatMakerReport === 'function' ? mod.formatMakerReport(res) : []),
   },
 ];
 
@@ -713,8 +777,9 @@ export async function runAll({ root = REPO_ROOT } = {}) {
     }
     for (const f of jsonFiles) {
       const place = contentPlace(f);
-      if (place && place.loaded && !place.loaded.includes(f)) {
-        s.warnings.push(`${f}: the app only loads ${place.loaded.join(', ')}; this file is checked as "${place.format}" but not used`);
+      const loaded = placeLoaded(place, docs);
+      if (loaded && !loaded.includes(f)) {
+        s.warnings.push(`${f}: the app only loads ${loaded.join(', ') || 'nothing from here'}; this file is checked as "${place.format}" but not used`);
       }
     }
     s.summary = `${docs.size} of ${jsonFiles.length} JSON file(s) parse`;
@@ -761,7 +826,7 @@ export async function runAll({ root = REPO_ROOT } = {}) {
         const doc = docs.get(f);
         const pre = f === v.main ? '' : `${f}: `;
         try {
-          const res = loaded.mod[v.fn](doc, v.options(f));
+          const res = loaded.mod[v.fn](doc, v.options(f, root));
           if (!res || !Array.isArray(res.errors) || !Array.isArray(res.warnings)) throw new Error(`${v.fn}() did not return { errors, warnings, rows }`);
           s.errors.push(...res.errors.map((m) => pre + m));
           s.warnings.push(...res.warnings.filter((m) => !(v.covered && v.covered(m))).map((m) => pre + m));
@@ -775,11 +840,12 @@ export async function runAll({ root = REPO_ROOT } = {}) {
     });
   }
 
-  // coloring art ----------------------------------------------------------------------------
-  await run('art', 'Coloring art (data/coloring)', (s) => {
+  // coloring art (and Story Movie's props, the same line-art format) ------------------------
+  await run('art', 'Coloring art (data/coloring) and story props (data/stories/props.json)', (s) => {
     const names = { animals: 'animals.json', accessories: 'accessories.json', backgrounds: 'backgrounds.json' };
     const paths = Object.fromEntries(Object.entries(names).map(([k, n]) => [k, `data/coloring/${n}`]));
     const artDocs = Object.fromEntries(Object.entries(paths).map(([k, p]) => [k, docs.get(p)]));
+    const PROPS = 'data/stories/props.json';
     if (!Object.values(paths).some((p) => jsonFiles.includes(p)) && !readyModules().has('coloring')) {
       s.status = 'SKIP';
       s.summary = 'no coloring files';
@@ -792,33 +858,16 @@ export async function runAll({ root = REPO_ROOT } = {}) {
     s.errors.push(...art.errors.filter((e) => !broken.some((n) => e.startsWith(`${n}: missing`))));
     s.warnings.push(...art.warnings);
     s.details.push(...formatArtReport(art));
-    s.summary = `${art.rows.length} part(s), ${art.combos.checked} animal x accessory combo(s)`;
-  });
-
-  // stories (draft) -------------------------------------------------------------------------
-  await run('stories', 'Stories (DRAFT format, data/stories)', (s) => {
-    const files = [...docs.keys()].filter((f) => formatOf(f, docs.get(f)) === STORY_FORMAT);
-    if (!files.length) {
-      s.status = 'SKIP';
-      s.summary = 'no story files yet (draft format: schemas/story.schema.json)';
-      return;
-    }
-    // Ids straight from the coloring files (independent of the art section, which may have failed).
-    const idsOf = (p) => {
-      const d = docs.get(p);
-      return new Set(isObj(d) && Array.isArray(d.items) ? d.items.filter(isObj).map((x) => x.id) : []);
-    };
-    const colorIds = { animals: idsOf('data/coloring/animals.json'), accessories: idsOf('data/coloring/accessories.json'), backgrounds: idsOf('data/coloring/backgrounds.json') };
-    let n = 0;
-    let scenes = 0;
-    for (const f of files) {
-      const r = validateStories(docs.get(f), colorIds);
-      s.errors.push(...r.errors.map((m) => `${f}: ${m}`));
-      s.warnings.push(...r.warnings.map((m) => `${f}: ${m}`));
-      n += r.stories || 0;
-      scenes += r.scenes || 0;
-    }
-    s.summary = `${n} story(ies), ${scenes} scene(s) in ${files.length} file(s)`;
+    let props = 0;
+    if (unparsed(PROPS)) s.errors.push(`${PROPS} could not be parsed (see 1. Data files)`);
+    else if (docs.has(PROPS)) {
+      const r = validateProps(docs.get(PROPS), { file: PROPS });
+      s.errors.push(...r.errors);
+      s.warnings.push(...r.warnings);
+      s.details.push(...formatArtReport({ files: [{ file: PROPS, kind: 'prop', items: r.rows.length }], rows: r.rows, combos: { checked: 0 } }));
+      props = r.rows.length;
+    } else if (readyModules().has('story')) s.errors.push(`${PROPS} is missing, but the "story" module is ready and loads it`);
+    s.summary = `${art.rows.length} part(s), ${art.combos.checked} animal x accessory combo(s); ${props} story prop(s)`;
   });
 
   // schemas ---------------------------------------------------------------------------------

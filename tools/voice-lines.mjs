@@ -7,7 +7,11 @@
 //
 // Sources:
 //   1. content data: robot level say/hint, coloring item say, Loop Machine tier/round say/hint/explain,
-//      locked-game lines from data/app.json
+//      chess lesson / puzzle say/hint, Puzzle Box tier / picture say and sudoku symbol names,
+//      Loop School lines (engine.js allLines: SAY table, number words 0-20, facts, picture lines),
+//      locked-game lines from data/app.json, Story Movie story lines, prop lines and "Your cat is in
+//      the movie!" lines (data/stories/), Story Maker's say lines, scene openers and movie line
+//      (data/maker/lines.json)
 //   2. phrases written in the code (js/**/*.js): string literals that look like spoken sentences
 //      (start with a capital letter, end with . ! or ?) — over-collecting a few is harmless
 //   3. lines the code assembles: Loop Machine read-aloud parts (tokens.js choicesParts/wordsParts:
@@ -25,6 +29,10 @@ import { speechKey } from '../js/core/speech.js';
 import { choicesParts, wordsParts, isPicture } from '../js/modules/machine/tokens.js';
 import { sayOf } from '../js/modules/coloring/parts.js';
 import { prepareData } from '../js/modules/machine/rounds.js';
+import { symbolLine } from '../js/modules/puzzles/lines.js';
+import { prepareContent as prepareSchool } from '../js/modules/school/content.js';
+import { allLines as schoolLines } from '../js/modules/school/engine.js';
+import { linesToRecord as makerLines, LINES_FILE } from '../js/modules/maker/lines.js';
 
 const fileFor = (key) => `${crypto.createHash('sha1').update(key).digest('hex').slice(0, 12)}.mp3`;
 
@@ -81,6 +89,71 @@ for (const r of machine.rounds || []) {
     add('Is it', 'machine read-aloud');
   }
 }
+// Chess lessons and puzzles (data/games/chess.json): lesson / board / puzzle say and hint.
+const chess = read('data/games/chess.json');
+for (const l of chess.lessons || []) {
+  add(l.say, 'chess lessons'); add(l.hint, 'chess lessons');
+  for (const b of l.boards || []) add(b && b.say, 'chess lessons');
+}
+for (const p of chess.puzzles || []) { add(p.say, 'chess puzzles'); add(p.hint, 'chess puzzles'); }
+
+// Puzzle Box (data/puzzles/puzzles.json): every kind's tier say, picture say, and the sudoku
+// symbol names as the palette says them ("Red circle!", puzzles/common.js symbolLine).
+const puzzles = read('data/puzzles/puzzles.json');
+for (const block of Object.values(puzzles)) {
+  if (block && typeof block === 'object' && Array.isArray(block.tiers)) for (const t of block.tiers) add(t && t.say, 'puzzles tiers');
+}
+for (const p of puzzles.pictures || []) add(p && p.say, 'puzzles pictures');
+for (const s of (puzzles.sudoku && puzzles.sudoku.symbols) || []) add(symbolLine(s), 'puzzles symbols');
+
+// Loop School (data/school/*.json): every line every question can say, from the module's own
+// pure code (engine.js allLines): the SAY table, the number bank 0-20 as words ("Seven!",
+// "seven,", "or seven?"), band / subject / skill lines, picture names and questions, and each
+// skill's facts ("Two and three make five!") over every case of every step. Read only when
+// the index exists, so an app copy without Loop School still collects its lines.
+if (fs.existsSync(path.join(root, 'data/school/index.json'))) {
+  const index = read('data/school/index.json');
+  const subjects = {};
+  for (const s of index.subjects || []) {
+    if (s && s.status === 'ready' && typeof s.file === 'string' && fs.existsSync(path.join(root, s.file))) subjects[s.id] = read(s.file);
+  }
+  const content = prepareSchool({ index, pictures: read('data/school/pictures.json'), subjects });
+  for (const t of schoolLines(content)) add(t, 'school');
+}
+
+// Story Movie (data/stories/): every story's tile line, narration and character lines
+// (stories.json, story/1), and the "Your cat is in the movie!" lines (colors.json, story-colors/1).
+// Read only when the files exist, so an app copy without stories still collects its lines.
+const storyDir = path.join(root, 'data/stories');
+if (fs.existsSync(storyDir)) {
+  for (const f of fs.readdirSync(storyDir).filter((n) => n.endsWith('.json')).sort()) {
+    const doc = read(`data/stories/${f}`);
+    if (f === 'colors.json') {
+      for (const line of Object.values((doc && doc.yours) || {})) add(line, 'stories yours');
+      continue;
+    }
+    if (f === 'props.json') {
+      // a tap on a prop in a movie says its `say` (else "<name>!", parts.js sayOf)
+      for (const it of (doc && doc.items) || []) add(sayOf(it), 'stories props');
+      continue;
+    }
+    for (const st of (doc && doc.stories) || []) {
+      add(st && st.say, 'stories');
+      for (const sc of (st && st.scenes) || []) {
+        for (const line of (sc && sc.narration) || []) add(line, 'stories');
+        for (const a of (sc && sc.timeline) || []) if (a && a.action === 'say') add(a.text, 'stories');
+      }
+    }
+  }
+}
+
+// Story Maker (data/maker/lines.json, maker-lines/1): the say-line menu, the scene openers and the
+// saved-movie tile line (lines.js linesToRecord: exactly what a child's movie can say). Read only
+// when the file exists.
+if (fs.existsSync(path.join(root, LINES_FILE))) {
+  for (const t of makerLines(read(LINES_FILE))) add(t, 'maker lines');
+}
+
 // End-of-session star counts (session.js finish(): "You earned 8 gold stars and 2 silver stars!").
 // Every round of a session ends gold or silver, so golds + silvers = the session's length, which
 // buildSession() makes min(sessionLength, rounds in that tier). The same prepareData() as the game

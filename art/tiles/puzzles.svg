@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Home tile: Puzzle Box. An open toy box with two jigsaw pieces and a little picture grid
+       popping out. Original art for Little Loops. Transparent background (the tile color shows through). -->
+  <ellipse cx="100" cy="190" rx="80" ry="6" fill="#2B2D42" opacity="0.18"/>
+  <g stroke="#2B2D42" stroke-linecap="round" stroke-linejoin="round">
+    <!-- back flap of the box -->
+    <path d="M34 112 L22 74 L102 70 L100 112 Z" fill="#E0A92E" stroke-width="6"/>
+    <path d="M166 112 L182 76 L104 70 L100 112 Z" fill="#E0A92E" stroke-width="6"/>
+    <!-- picture grid card -->
+    <g transform="rotate(10 128 70)">
+      <rect x="100" y="36" width="58" height="58" rx="8" fill="#FFFFFF" stroke-width="5"/>
+      <path d="M119 38 V92 M139 38 V92 M102 55 H156 M102 75 H156" fill="none" stroke-width="3"/>
+      <circle cx="110" cy="46" r="6" fill="#FF4D4D" stroke-width="2.5"/>
+      <rect x="123" y="59" width="12" height="12" rx="2" fill="#3A7BFF" stroke-width="2.5"/>
+      <path d="M149 78 L155 89 L143 89 Z" fill="#2DBE60" stroke-width="2.5"/>
+    </g>
+    <!-- blue jigsaw piece -->
+    <g transform="translate(36 30) rotate(-14 30 30)">
+      <path d="M0 0 H22 C20 -14 40 -14 38 0 H60 V22 C74 20 74 40 60 38 V60 H38 C40 46 20 46 22 60 H0 Z" fill="#4CC9F0" stroke-width="5.5"/>
+      <path d="M8 10 Q12 6 18 6" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+    </g>
+    <!-- pink jigsaw piece -->
+    <g transform="translate(66 62) rotate(12 30 30)">
+      <path d="M0 0 H60 V22 C74 20 74 40 60 38 V60 H0 V38 C14 40 14 20 0 22 Z" fill="#FF8FAB" stroke-width="5.5"/>
+    </g>
+    <!-- front of the box -->
+    <path d="M28 108 H172 L164 178 H36 Z" fill="#FFD166" stroke-width="6"/>
+    <path d="M28 108 H172 L170 124 H30 Z" fill="#FF9F1C" stroke-width="5"/>
+    <!-- a star on the box -->
+    <polygon points="100,134 105.6,146 118.5,147 108.7,155.5 111.7,168 100,161.4 88.3,168 91.3,155.5 81.5,147 94.4,146" fill="#FFFFFF" stroke-width="4"/>
+  </g>
+</svg>

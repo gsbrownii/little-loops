@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schemas/chess-content.schema.json",
+  "schema": "chess-content/1",
+  "lessons": [
+    {
+      "id": "rook",
+      "piece": "rook",
+      "say": "The rook slides in straight lines. Catch the stars!",
+      "hint": "Rooks go up, down, left and right.",
+      "boards": [
+        { "size": 5, "start": "a1", "stars": ["a4", "d4"] },
+        { "size": 5, "start": "e1", "stars": ["b1", "b5", "e4"], "rocks": ["c5", "d3"], "say": "Rocks block the rook. Go around them!" }
+      ]
+    },
+    {
+      "id": "bishop",
+      "piece": "bishop",
+      "say": "The bishop slides corner to corner. Catch the stars!",
+      "hint": "Bishops always stay on the same color.",
+      "boards": [
+        { "size": 5, "start": "a1", "stars": ["c3", "b4"] },
+        { "size": 5, "start": "c1", "stars": ["a3", "e3", "c5"], "rocks": ["d4"] }
+      ]
+    },
+    {
+      "id": "queen",
+      "piece": "queen",
+      "say": "The queen moves like a rook and a bishop together!",
+      "hint": "The queen can go straight or corner to corner.",
+      "boards": [
+        { "size": 5, "start": "c1", "stars": ["c4", "a2", "e4"] },
+        { "size": 6, "start": "a1", "stars": ["f6", "a6", "d2", "f1"], "rocks": ["c3", "d4"] }
+      ]
+    },
+    {
+      "id": "king",
+      "piece": "king",
+      "say": "The king takes one small step, any way.",
+      "hint": "Just one step at a time!",
+      "boards": [
+        { "size": 4, "start": "a1", "stars": ["b2", "c2", "d3"] },
+        { "size": 5, "start": "c1", "stars": ["b3", "d3"], "rocks": ["c2"], "say": "A rock is in the way. Step around it!" }
+      ]
+    },
+    {
+      "id": "knight",
+      "piece": "knight",
+      "say": "The knight jumps in an L. Two steps, then one to the side.",
+      "hint": "The knight can jump over rocks!",
+      "boards": [
+        { "size": 5, "start": "a1", "stars": ["b3", "c5"] },
+        { "size": 5, "start": "c3", "stars": ["a2", "e4", "c1"], "rocks": ["b3", "c4", "d3", "c2"], "say": "The knight hops right over rocks!" }
+      ]
+    },
+    {
+      "id": "pawn",
+      "piece": "pawn",
+      "say": "Pawns march straight ahead. The first step can be two!",
+      "hint": "Pawns only go forward.",
+      "boards": [
+        { "size": 5, "start": "b2", "stars": ["b4", "b5"] },
+        { "size": 5, "start": "d1", "stars": ["d2", "d4"], "say": "Take one small step to catch the first star!" }
+      ]
+    }
+  ],
+  "puzzles": [
+    { "id": "mate-01", "fen": "4k3/8/4K3/8/8/8/8/R7 w - - 0 1", "solution": "a1a8", "hint": "The rook and the king work together!" },
+    { "id": "mate-02", "fen": "k7/8/1K6/8/8/8/7Q/8 w - - 0 1", "solution": "h2h8", "hint": "Use the long straight line!" },
+    { "id": "mate-03", "fen": "8/8/8/8/8/6K1/4Q3/7k w - - 0 1", "solution": "e2e1", "hint": "The king is stuck in the corner!" },
+    { "id": "mate-04", "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1", "solution": "d1d8", "hint": "The black pawns are in their own king’s way!" },
+    { "id": "mate-05", "fen": "1k6/ppp5/8/8/8/8/8/K2R4 w - - 0 1", "solution": "d1d8", "hint": "Look at the top row!" },
+    { "id": "mate-06", "fen": "7k/1Q6/6K1/8/8/8/8/8 w - - 0 1", "solution": "b7g7", "hint": "The white king can help the queen!" },
+    { "id": "mate-07", "fen": "k7/7R/8/8/8/8/8/6RK w - - 0 1", "solution": "g1g8", "hint": "One rook guards a row. The other one gives check!" },
+    { "id": "mate-08", "fen": "k7/2P5/1K6/8/8/8/8/8 w - - 0 1", "solution": "c7c8q", "hint": "Your pawn can become a queen!" },
+    { "id": "mate-09", "fen": "7k/R7/5N2/8/8/8/8/6K1 w - - 0 1", "solution": "a7h7", "hint": "The knight guards a square for the rook!" },
+    { "id": "mate-10", "fen": "5rk1/5p1p/6pQ/8/8/8/1B6/6K1 w - - 0 1", "solution": "h6g7", "hint": "The bishop helps from far away!" },
+    { "id": "mate-11", "fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1", "solution": "g5f7", "hint": "The knight can jump where others cannot!" },
+    { "id": "mate-12", "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 4 4", "solution": "f3f7", "hint": "The bishop helps the queen take a pawn!" }
+  ]
+}

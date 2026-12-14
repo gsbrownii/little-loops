@@ -1,0 +1,11 @@
+{
+  "schema": "school-index/1",
+  "jar": { "steps": [4, 7, 10], "daily": 6 },
+  "bands": [
+    { "id": "seed", "name": "Seed", "grades": "Pre-K and K", "ages": "4-5", "leaves": 1, "visit": 5, "say": "Seed! For little learners." },
+    { "id": "sprout", "name": "Sprout", "grades": "K and grade 1", "ages": "6-7", "leaves": 2, "visit": 6, "say": "Sprout! For growing learners." }
+  ],
+  "subjects": [
+    { "id": "math", "name": "Math", "status": "ready", "file": "data/school/math.json", "say": "Math!" }
+  ]
+}

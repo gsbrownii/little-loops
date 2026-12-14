@@ -19,7 +19,7 @@
       "type": "array",
       "minItems": 1,
       "maxItems": 8,
-      "description": "Home tiles in display order (js/app.js showHome). Ready modules become big picture tiles: 2 per row in portrait (an odd last tile spans the whole row), all in one row in landscape. Locked modules become smaller \"coming soon\" tiles in one row underneath. Each group keeps the order of this list. Designed for up to 4 ready and up to 4 locked modules (the validator warns above that; tiles get small on phones); at most 8 in total; at least one must be ready; ids must be unique.",
+      "description": "Home tiles in display order (js/app.js showHome). Ready modules become big picture tiles: 2 per row in portrait (an odd last tile spans the whole row); in landscape all in one row for up to 4, two rows of 3 for 5 or 6. Locked modules become smaller \"coming soon\" tiles in one row underneath. Each group keeps the order of this list. Designed for up to 6 ready and up to 4 locked modules (the validator warns above that; tiles get small on phones); at most 8 in total; at least one must be ready; ids must be unique.",
       "contains": { "type": "object", "required": ["status"], "properties": { "status": { "const": "ready" } } },
       "items": { "$ref": "#/$defs/module" }
     }

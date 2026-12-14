@@ -26,18 +26,44 @@
       "tile": { "art": "art/tiles/machine.svg", "color": "#FF9F1C" }
     },
     {
+      "id": "games",
+      "title": "Games",
+      "status": "ready",
+      "entry": "js/modules/games/games.js",
+      "css": "js/modules/games/games.css",
+      "tile": { "art": "art/tiles/games.svg", "color": "#3DDC97" }
+    },
+    {
+      "id": "puzzles",
+      "title": "Puzzle Box",
+      "status": "ready",
+      "entry": "js/modules/puzzles/puzzles.js",
+      "css": "js/modules/puzzles/puzzles.css",
+      "tile": { "art": "art/tiles/puzzles.svg", "color": "#B58CF5" }
+    },
+    {
+      "id": "school",
+      "title": "Loop School",
+      "status": "ready",
+      "entry": "js/modules/school/school.js",
+      "css": "js/modules/school/school.css",
+      "tile": { "art": "art/tiles/school.svg", "color": "#FFA07A" }
+    },
+    {
       "id": "story",
       "title": "Story Movie",
-      "status": "locked",
-      "lockedSay": "Story Movie is coming soon!",
+      "status": "ready",
+      "entry": "js/modules/story/story.js",
+      "css": "js/modules/story/story.css",
       "tile": { "art": "art/tiles/story.svg", "color": "#FFD166" }
     },
     {
       "id": "builder",
-      "title": "Builder",
-      "status": "locked",
-      "lockedSay": "Builder is coming soon!",
-      "tile": { "art": "art/tiles/builder.svg", "color": "#06D6A0" }
+      "title": "Story Maker",
+      "status": "ready",
+      "entry": "js/modules/builder/builder.js",
+      "css": "js/modules/maker/maker.css",
+      "tile": { "art": "art/tiles/maker.svg", "color": "#06D6A0" }
     }
   ]
 }
