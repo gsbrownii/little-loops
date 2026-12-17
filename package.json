@@ -25,7 +25,10 @@
     "validate:school": "node tools/validate-school.mjs",
     "test:school": "node tools/test-school.mjs",
     "test:story": "node tools/test-story.mjs",
-    "test:maker": "node tools/test-maker.mjs"
+    "test:maker": "node tools/test-maker.mjs",
+    "test:music": "node tools/test-music.mjs",
+    "test:players": "node tools/test-players.mjs",
+    "validate:music": "node tools/validate-music.mjs"
   },
   "engines": {
     "node": ">=22"

@@ -22,6 +22,8 @@
 //                      every coloring and prop region colored
 //   5e. Story Maker    tools/validate-maker.mjs on data/maker/lines.json (maker-lines/1): the say-line menu
 //                      and scene openers (the app's own js/modules/maker/lines.js checkLines)
+//   5f. Loop Band      tools/validate-music.mjs on data/music/band.json (music-band/1): the four instruments
+//                      and their patterns (the app's own js/modules/music/model.js checkBand)
 //                      (3-5e come from RULE_VALIDATORS; a validator file that is absent is SKIPPED with a
 //                      warning, one that exists but cannot be loaded is an ERROR)
 //   6. Coloring art    tools/validate-art.mjs (validateArt) on data/coloring/{animals,accessories,backgrounds}.json,
@@ -275,7 +277,7 @@ const PRECACHED_DIRS = ['css', 'js', 'data', 'art', 'icons', 'audio']; // see to
 /** Home screen capacity: big tiles for ready modules, a small "coming soon" row for locked ones. */
 // big: 8 since Story Movie became the 7th ready module (css/base.css lays 7-8 out as 4 rows of 2 in
 // portrait, 2 rows of 4 in landscape; tools/smoke-test.mjs testHome checks it at 8).
-export const HOME = { big: 8, soon: 4, max: 8 };
+export const HOME = { big: 9, soon: 4, max: 9 };
 
 /** Problem with a path in the registry, or null if it is a clean app-relative path. */
 export function relPathProblem(p) {
@@ -600,6 +602,8 @@ export const CONTENT_PLACES = [
   { path: 'data/stories/', format: STORY_FORMAT, loaded: ['data/stories/stories.json'] },
   // Story Maker (module id "builder"): the say-line menu and the scene openers.
   { path: 'data/maker/', format: 'maker-lines/1', loaded: ['data/maker/lines.json'] },
+  // Loop Band: the four instruments and their ready-made patterns.
+  { path: 'data/music/', format: 'music-band/1', loaded: ['data/music/band.json'] },
 ];
 
 /** Loop School subject files the app loads: every "ready" subject's `file` in data/school/index.json. */
@@ -696,6 +700,13 @@ export const RULE_VALIDATORS = [
     file: 'validate-maker.mjs', fn: 'validateMakerLines', unit: 'say line',
     options: () => undefined,
     details: (res, doc, mod) => (typeof mod.formatMakerReport === 'function' ? mod.formatMakerReport(res) : []),
+  },
+  // Loop Band: the rules are the app's own (js/modules/music/model.js checkBand).
+  {
+    id: 'music-band', title: 'Loop Band instruments', format: 'music-band/1', main: 'data/music/band.json', module: 'music',
+    file: 'validate-music.mjs', fn: 'validateMusicBand', unit: 'instrument',
+    options: () => undefined,
+    details: (res, doc, mod) => (typeof mod.formatMusicReport === 'function' ? mod.formatMusicReport(res) : []),
   },
 ];
 

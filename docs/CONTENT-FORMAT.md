@@ -1336,6 +1336,41 @@ first. No sharing, export or network. Each record:
 `npm run test:maker` (`tools/test-maker.mjs`) checks all of this, including that every document the
 model produces passes the schema and the validator, and that saves survive random corruption.
 
+## 12a. Loop Band (`music-band/1`, saved songs)
+
+**File:** `data/music/band.json` (exactly one). **Schema:** `schemas/music-band.schema.json`.
+**Rules:** `tools/validate-music.mjs` = `checkBand` in `js/modules/music/model.js` (the app uses the
+same rules; a file that fails them is replaced by built-in instruments, so the game still works).
+
+```json
+{
+  "schema": "music-band/1",
+  "instruments": [
+    { "id": "drum",  "name": "Drum",  "color": "#FF6B6B", "presets": [[1,0,0,0,1,0,0,0], [1,0,1,0,1,0,1,0]] },
+    { "id": "clap",  "name": "Clap",  "color": "#FFD166", "presets": [[0,0,1,0,0,0,1,0], [0,1,0,1,0,1,0,1]] },
+    { "id": "bass",  "name": "Bass",  "color": "#4CC9F0", "presets": [[1,0,0,1,0,0,4,0], [5,0,4,0,3,0,1,0]] },
+    { "id": "bells", "name": "Bells", "color": "#B58CF5", "presets": [[3,0,4,0,5,0,4,0], [5,4,3,0,2,0,1,0]] }
+  ]
+}
+```
+
+- `instruments`: exactly **drum, clap, bass, bells, in this order** (each has its own synthesized
+  sound in `synth.js`; a new instrument needs code, not just data).
+- `name` (1-12 characters) is a label for grown-ups; children never need to read it. `color` is
+  `#RRGGBB` (the tile, the dots and the hit pads).
+- `presets` (2-12 per instrument, all different, none silent): the ready-made patterns the dice
+  picks from; a new song starts with one of each. Each is **8 steps**. Drum and clap: `0` = rest,
+  `1` = hit. Bass and bells: `0` = rest, `1`-`5` = the notes C D E G A (a pentatonic scale, so any
+  notes go together). A notes pattern with more than 6 notes is a warning (busy).
+- Good presets: put the drum on beats 1 and 5 (steps 1 and 5), claps between; start the bass on
+  `1` (C) and use `4` (G) as its other main note; keep bells to 3-5 notes with rests between.
+- The spoken lines are in the code (`SAY` in `js/modules/music/music.js`), not in this file.
+
+**Saved songs** (`ctx.store` `music.songs`, per player, newest first, at most 6):
+`{ "v": 1, "id": "s-…", "created": ms, "updated": ms, "tempo": "slow" | "medium" | "fast",
+"layers": { "drum": { "on": true, "steps": [8 values] }, "clap": {…}, "bass": {…}, "bells": {…} } }`.
+Every read repairs a broken save (see "Module spec: Loop Band" in ARCHITECTURE.md).
+
 ## 13. How to add new content safely
 
 1. **Generate or edit.** Start from the schema (`schemas/*.schema.json`: every field has a
@@ -1411,6 +1446,7 @@ model produces passes the schema and the validator, and that saves survive rando
 | `node tools/validate-school.mjs [--root DIR] [--seeds N] [--json]` | Loop School (section 11): index, pictures and every subject file together; per skill the questions each step can ask, the distractor proof over every case, N generated questions per step (default 200). |
 | `node tools/render-coloring.mjs --sheet <animals\|accessories\|combos\|backgrounds\|scene\|print> [--out f.png]` | Renders this app copy's `data/coloring` with the real renderer for visual review (no folder option; see section 13 step 3). Without `--out` it writes `coloring-<sheet>.png` to the temp folder and prints the path; an `--out` path is relative to where you run it, so keep it outside the app folder (everything there gets uploaded). |
 | `node tools/validate-maker.mjs [file]` | Story Maker say lines (section 12.1). |
+| `node tools/validate-music.mjs [file]` | Loop Band instruments and patterns (section 12a). |
 | `node tools/precache.mjs [--check\|--list]` | Updates / checks the service worker's precache list. |
 
 Reusable from other Node scripts (all pure, no side effects on import):

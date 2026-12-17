@@ -835,6 +835,11 @@
   "file": "8116008ed776.mp3"
  },
  {
+  "key": "bass!",
+  "text": "Bass!",
+  "file": "0fb33015a374.mp3"
+ },
+ {
   "key": "bat, owl, horse,",
   "text": "bat, owl, horse,",
   "file": "606c8bc2e538.mp3"
@@ -898,6 +903,11 @@
   "key": "before.",
   "text": "Before.",
   "file": "104f0bc6426f.mp3"
+ },
+ {
+  "key": "bells!",
+  "text": "Bells!",
+  "file": "c0c1134048bc.mp3"
  },
  {
   "key": "below zero comes negative three!",
@@ -1333,6 +1343,11 @@
   "key": "circle, triangle, square, again and again!",
   "text": "Circle, triangle, square, again and again!",
   "file": "3d66ea7b4a9e.mp3"
+ },
+ {
+  "key": "clap!",
+  "text": "Clap!",
+  "file": "eb2fe2026491.mp3"
  },
  {
   "key": "cloud!",
@@ -1788,6 +1803,11 @@
   "key": "drop the arrow into the little box on the repeat card, then press play!",
   "text": "Drop the arrow into the little box on the repeat card, then press play!",
   "file": "25e2e7a4369a.mp3"
+ },
+ {
+  "key": "drum!",
+  "text": "Drum!",
+  "file": "c42ef8c2dce9.mp3"
  },
  {
   "key": "e,",
@@ -3025,6 +3045,11 @@
   "file": "688bcec225bc.mp3"
  },
  {
+  "key": "just right!",
+  "text": "Just right!",
+  "file": "654bc9257274.mp3"
+ },
+ {
   "key": "keep jumping! tap a glowing spot.",
   "text": "Keep jumping! Tap a glowing spot.",
   "file": "d87b7f3bfb68.mp3"
@@ -3390,6 +3415,11 @@
   "file": "6380f9b79737.mp3"
  },
  {
+  "key": "make a new song, or pick one of yours!",
+  "text": "Make a new song, or pick one of yours!",
+  "file": "30cf9fc1ee58.mp3"
+ },
+ {
   "key": "make a sentence about dinosaurs!",
   "text": "Make a sentence about dinosaurs!",
   "file": "f94ae85fce37.mp3"
@@ -3708,6 +3738,11 @@
   "key": "no room for a new movie. ask a grown-up!",
   "text": "No room for a new movie. Ask a grown-up!",
   "file": "ae062c81b29b.mp3"
+ },
+ {
+  "key": "no room for a new song. ask a grown-up!",
+  "text": "No room for a new song. Ask a grown-up!",
+  "file": "d5c7d899833b.mp3"
  },
  {
   "key": "nobody took a piece for a long time.",
@@ -6575,6 +6610,11 @@
   "file": "fb6a78dd4882.mp3"
  },
  {
+  "key": "slow and steady!",
+  "text": "Slow and steady!",
+  "file": "054075166b49.mp3"
+ },
+ {
   "key": "slowly, lovely, bravely,",
   "text": "slowly, lovely, bravely,",
   "file": "05ce056d4948.mp3"
@@ -6770,6 +6810,11 @@
   "file": "ae031c92fd51.mp3"
  },
  {
+  "key": "super fast!",
+  "text": "Super fast!",
+  "file": "9c6a72847781.mp3"
+ },
+ {
   "key": "super grid! six pictures.",
   "text": "Super grid! Six pictures.",
   "file": "eda9f2d372df.mp3"
@@ -6890,6 +6935,21 @@
   "file": "289319664b9d.mp3"
  },
  {
+  "key": "tap a song to throw it away.",
+  "text": "Tap a song to throw it away.",
+  "file": "374951327afc.mp3"
+ },
+ {
+  "key": "tap a sound to turn it on. then press play!",
+  "text": "Tap a sound to turn it on. Then press play!",
+  "file": "4230049422eb.mp3"
+ },
+ {
+  "key": "tap a square. tap again to go higher!",
+  "text": "Tap a square. Tap again to go higher!",
+  "file": "4ad37b0cbc3a.mp3"
+ },
+ {
   "key": "tap a tile next to the empty spot.",
   "text": "Tap a tile next to the empty spot.",
   "file": "89d162fddd39.mp3"
@@ -6913,6 +6973,11 @@
   "key": "tap the glowing card, then the trash!",
   "text": "Tap the glowing card, then the trash!",
   "file": "e47b74be2aea.mp3"
+ },
+ {
+  "key": "tap the glowing drum!",
+  "text": "Tap the glowing drum!",
+  "file": "71ea915e9f07.mp3"
  },
  {
   "key": "tap the glowing one!",
@@ -6958,6 +7023,11 @@
   "key": "tap the printer to print!",
   "text": "Tap the printer to print!",
   "file": "8ec298bbceef.mp3"
+ },
+ {
+  "key": "tap the squares to make your own beat!",
+  "text": "Tap the squares to make your own beat!",
+  "file": "aa60cd02ba91.mp3"
  },
  {
   "key": "tap the trash again to take this part out!",
@@ -7395,6 +7465,11 @@
   "file": "ea814e64771f.mp3"
  },
  {
+  "key": "the whole band is playing!",
+  "text": "The whole band is playing!",
+  "file": "5c47eb7d5492.mp3"
+ },
+ {
   "key": "the word with a capital letter goes first.",
   "text": "The word with a capital letter goes first.",
   "file": "20e2dbd60604.mp3"
@@ -7538,6 +7613,11 @@
   "key": "thirteen, then fourteen. up by one!",
   "text": "Thirteen, then fourteen. Up by one!",
   "file": "30453be1c3a2.mp3"
+ },
+ {
+  "key": "this device cannot play music here.",
+  "text": "This device cannot play music here.",
+  "file": "ce76c9a3e1a5.mp3"
  },
  {
   "key": "this group has fewer!",
@@ -7798,6 +7878,11 @@
   "key": "try this! tap the glowing card.",
   "text": "Try this! Tap the glowing card.",
   "file": "0a80b49edc39.mp3"
+ },
+ {
+  "key": "turn on a sound first!",
+  "text": "Turn on a sound first!",
+  "file": "b6231af7e13b.mp3"
  },
  {
   "key": "twelve!",
@@ -8698,6 +8783,11 @@
   "key": "who is playing? start with that word.",
   "text": "Who is playing? Start with that word.",
   "file": "60a3ec8624d6.mp3"
+ },
+ {
+  "key": "who is playing? tap your animal.",
+  "text": "Who is playing? Tap your animal.",
+  "file": "281cc29894c5.mp3"
  },
  {
   "key": "whoops! let's try a different move.",

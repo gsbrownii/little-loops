@@ -1,0 +1,192 @@
+/* Loop Band (js/modules/music/, screen root .mod-music). Class prefix "lb-". The Play and speed
+   buttons sit in the top bar, so they are not nested under .mod-music. Every target >= 64px; no page
+   scroll at 360x640 and up. */
+
+.mod-music { overflow: hidden; }
+
+/* ================= My songs (picker) ================= */
+
+.mod-music .lb-picker {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2.4vmin, 20px);
+  padding: 4px var(--gutter) calc(var(--gutter) + 8px);
+}
+@media (orientation: landscape) {
+  .mod-music .lb-picker { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+}
+.lb-tile {
+  position: relative;
+  min-width: 64px;
+  min-height: 64px;
+  border-radius: 22px;
+  background: #DCE4FF;
+  box-shadow: 0 6px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 4px var(--ink);
+  padding: 10px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: transform 0.1s ease;
+}
+.lb-tile:active { transform: translateY(4px) scale(0.98); }
+.lb-new { background: #7B9CFF; color: var(--paper); }
+.lb-new[data-full="1"] { background: #DCE4FF; color: rgba(43, 45, 66, 0.4); }
+.lb-new-plus { width: min(60%, 96px); aspect-ratio: 1; display: block; pointer-events: none; }
+.lb-new-plus .icon { width: 100%; height: 100%; }
+.lb-tile-art { width: 100%; height: 100%; min-height: 0; display: grid; place-items: center; pointer-events: none; }
+.lb-tile-art svg { height: 100%; max-width: 100%; aspect-ratio: 1; border-radius: 14px; background: var(--paper); box-shadow: 0 0 0 3px var(--ink); display: block; }
+.lb-tile-del {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--paper);
+  box-shadow: inset 0 0 0 3px var(--ink);
+  display: none;
+  pointer-events: none;
+}
+.lb-picker.is-deleting .lb-tile-del { display: block; }
+.lb-picker.is-deleting .lb-song { animation: lb-jiggle 0.9s ease-in-out infinite; }
+.lb-picker.is-deleting .lb-new { opacity: 0.4; }
+.lb-poof { animation: lb-poof 0.38s ease-out; }
+@keyframes lb-jiggle { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+@keyframes lb-poof { 0% { transform: scale(1); } 100% { transform: scale(0.7); opacity: 0; } }
+
+/* ================= Top bar: Play / Stop and speed ================= */
+
+.btn-round.lb-play { background: var(--green); color: var(--paper); }
+.btn-round.lb-play.is-playing { background: var(--red); }
+.btn-round.lb-tempo .icon { width: 64%; height: 64%; }
+
+/* ================= The band ================= */
+
+.lb-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 4px var(--gutter) calc(var(--gutter) + 6px);
+}
+.lb-band {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2.4vmin, 20px);
+}
+@media (orientation: landscape) {
+  .lb-band { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
+}
+.lb-band[hidden], .lb-editor[hidden] { display: none; }
+.lb-inst {
+  --inst-color: #7B9CFF;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 24px;
+  padding: 8px;
+  background: #EDEAE3;
+  box-shadow: inset 0 0 0 4px var(--ink);
+  transition: background 0.2s ease;
+}
+.lb-inst[data-on="1"] { background: color-mix(in srgb, var(--inst-color) 45%, #FFFFFF); }
+.lb-toggle {
+  flex: 1 1 auto;
+  min-height: var(--tap);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px;
+  background: var(--paper);
+  box-shadow: 0 5px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 3px var(--ink);
+  transition: transform 0.08s ease;
+}
+.lb-toggle:active { transform: translateY(4px); }
+.lb-inst[data-on="0"] .lb-inst-pic { filter: grayscale(1); opacity: 0.45; }
+.lb-inst-pic { flex: 1 1 auto; min-height: 0; width: 100%; display: grid; place-items: center; pointer-events: none; }
+.lb-inst-art { height: 100%; max-height: 120px; width: auto; max-width: 100%; display: block; }
+.lb-name { font-weight: 800; font-size: clamp(14px, 2.4vmin, 20px); line-height: 1; pointer-events: none; }
+.lb-dots { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; width: 100%; max-width: 180px; pointer-events: none; }
+.lb-dot { aspect-ratio: 1; border-radius: 50%; background: rgba(43, 45, 66, 0.15); transform: scale(0.55); }
+.lb-dot:not([data-v="0"]) { background: var(--inst-color); box-shadow: inset 0 0 0 2px var(--ink); transform: scale(1); }
+.lb-inst[data-on="0"] .lb-dot:not([data-v="0"]) { opacity: 0.4; }
+.lb-dot.is-now { outline: 3px solid var(--ink); outline-offset: 1px; }
+.lb-inst-tools { display: flex; justify-content: center; gap: 8px; flex: 0 0 auto; }
+.lb-inst-tools .btn-round { width: var(--tap); height: var(--tap); }
+.lb-edit .icon { width: 62%; height: 62%; color: var(--inst-color); filter: drop-shadow(0 0 0.6px var(--ink)) drop-shadow(0 0 0.6px var(--ink)); }
+.lb-inst.is-hint .lb-toggle { animation: pulse 0.9s ease-in-out infinite; box-shadow: 0 0 0 6px var(--yellow), inset 0 0 0 3px var(--ink); }
+.lb-beat .lb-inst-pic { animation: lb-beat 0.14s ease-out; }
+.lb-shake { animation: wobble 0.42s ease-in-out; }
+@keyframes lb-beat { 0% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+/* Short landscape phones: picture beside the name to keep the tools in view */
+@media (orientation: landscape) and (max-height: 430px) {
+  .lb-inst { gap: 6px; padding: 6px; }
+  .lb-toggle { gap: 2px; padding: 4px; }
+  .lb-name { display: none; }
+}
+
+/* ================= The step pads of one instrument ================= */
+
+.lb-editor {
+  --inst-color: #7B9CFF;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2.4vmin, 20px);
+  border-radius: 24px;
+  padding: 10px;
+  background: color-mix(in srgb, var(--inst-color) 40%, #FFFFFF);
+  box-shadow: inset 0 0 0 4px var(--ink);
+}
+.lb-ed-head { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.lb-ed-pic { width: var(--tap); height: var(--tap); flex: 0 0 auto; margin-right: auto; }
+.lb-ed-art { width: 100%; height: 100%; display: block; }
+.lb-ed-done { min-height: var(--tap); min-width: 88px; padding: 6px 18px; }
+.lb-pads {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(var(--tap), 1fr));
+  gap: clamp(8px, 2vmin, 14px);
+  align-content: center;
+}
+@media (orientation: landscape) {
+  .lb-pads { grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: minmax(var(--tap), 1fr); }
+}
+.lb-pad {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  max-height: 200px;
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 5px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 3px var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  transition: transform 0.08s ease, background 0.1s ease;
+}
+/* beats 1 and 5 (the strong beats) are a touch darker, so the loop's shape shows */
+.lb-pad:nth-child(4n + 1) { background: #F3EFE6; }
+.lb-pad:active { transform: translateY(4px); }
+.lb-pad.is-now { box-shadow: 0 5px 0 rgba(43, 45, 66, 0.22), inset 0 0 0 6px var(--ink); }
+.lb-pad-art { width: 100%; height: 100%; max-width: 96px; max-height: 96px; pointer-events: none; }
+.lb-bump { animation: lb-beat 0.2s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-picker.is-deleting .lb-song, .lb-inst.is-hint .lb-toggle { animation: none; }
+}

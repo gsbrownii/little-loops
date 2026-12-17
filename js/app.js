@@ -1,6 +1,7 @@
 // App shell: splash (unlocks audio), home screen, hash router, module loader.
 //
 // Routes:  #/            home
+//          #/players     "Who is playing?" (core/players.js; only with more than one player)
 //          #/settings    grown-up settings (only after the parent gate)
 //          #/<module>/…  a module from data/app.json, e.g. #/robot/3 -> params ['3']
 //
@@ -28,6 +29,7 @@ import { renderSettings } from './core/settings.js';
 import { registerServiceWorker, applyWaitingUpdate, requestPersistentStorage } from './core/pwa.js';
 import { cancelDrag } from './core/drag.js';
 import { installTapGuard, holdTaps, releaseTaps } from './core/tapguard.js';
+import { renderPlayers, playerButton, hasPlayers } from './core/players.js';
 
 const screenEl = document.getElementById('screen');
 const chrome = createChrome(document.getElementById('topbar'), { go });
@@ -181,6 +183,16 @@ async function route() {
     return;
   }
 
+  if (id === 'players') {
+    state.loadingDone();
+    if (!hasPlayers()) return go('#/', { replace: true });
+    const root = h('div', { class: 'screen-root' });
+    screenEl.append(root);
+    renderPlayers(root, { chrome, go });
+    screenReady(state);
+    return;
+  }
+
   if (id === 'settings') {
     if (!settingsUnlocked) return go('#/', { replace: true });
     settingsUnlocked = false;
@@ -212,6 +224,7 @@ async function route() {
     const mod = code.value && code.value.default;
     if (!mod || typeof mod.mount !== 'function') throw new Error(`Module "${id}" has no mount()`);
     state.module = mod;
+    if (Array.isArray(mod.settings)) storage.share(mod.settings.map((x) => `${id}.${x && x.key}`));
     screenEl.append(root);
     const ctx = makeContext(entry, params, state);
     if (typeof mod.unmount === 'function') state.cleanups.push(() => mod.unmount());
@@ -275,7 +288,7 @@ function showHome() {
       chrome.setInstruction(registry.modules.length ? 'Pick a game! Tap a picture.' : 'Oops! Tap to try again.', { speak: false });
     }
   });
-  chrome.setActions([gear]);
+  chrome.setActions([playerButton(go), gear].filter(Boolean));
 
   if (!registry.modules.length) {
     // data/app.json could not be loaded (first visit on a flaky network): never an empty grid.
@@ -397,7 +410,9 @@ function showSplash() {
     requestPersistentStorage();
     started = true;
     document.body.classList.remove('is-splash');
-    route(); // waits for data/app.json if it is still on its way
+    // More than one player on this device: ask who is playing first (then home).
+    if (hasPlayers() && location.hash !== '#/players') go('#/players', { replace: true });
+    else route(); // waits for data/app.json if it is still on its way
   }, { once: true });
   // A newer version downloaded last time? Swap it in now, before play starts.
   applyWaitingUpdate();

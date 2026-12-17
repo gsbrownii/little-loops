@@ -49,10 +49,24 @@ instruction is spoken aloud, everything is tap or drag, and mistakes just get a 
   say (a menu of recorded lines), wait, repeat. Play it, or Step one card at a time; the running
   card lights up. Up to 3 scenes per movie and 6 saved movies on the device; deleting one needs a
   grown-up. Nothing is shared or sent anywhere.
+- **Loop Band** (ages 4-12, no reading needed): make a music loop. Four instruments (drum, clap,
+  bass, bells), each an 8-step pattern that repeats. Tap an instrument to add it to the band (or
+  take it out), roll the dice for a new ready-made pattern, or open its 8 step pads and make your
+  own (a bell or bass pad goes one note higher with each tap). Play / Stop, three speeds, and a beat
+  light that runs along the steps. It is built so it **always sounds like music**: every note is
+  from one five-note (pentatonic) scale, every sound lands on the beat grid, and the volumes are
+  balanced with a limiter. Up to 6 saved songs; deleting one needs a grown-up. All sounds are
+  made by the app itself (no sound files).
+- **Players** (optional): a grown-up can add up to 4 players in settings, each an animal face.
+  The app then asks "Who is playing?" at the start and keeps each child's progress apart (stars,
+  pictures, movies, songs). Grown-up settings are shared. With one player (the default) nothing
+  changes.
 
 **Privacy:** no accounts, no ads, no analytics, and the app itself makes no network calls. A
 Content-Security-Policy blocks anything off-site. Progress is saved only in the device's
-browser storage. After the first visit the whole app works offline. Spoken instructions use a
+browser storage (one slot per player). A grown-up can **save a backup file** of every player's
+progress and the settings, and restore it on this or another device; the file is made and read
+on the device and never uploaded. After the first visit the whole app works offline. Spoken instructions use a
 recorded voice that ships with the app (see [Voice](#voice)), so they stay on the device too.
 Only if a grown-up picks a device voice marked "needs internet" does the browser send spoken
 words to that voice's provider.
@@ -154,7 +168,13 @@ Tap the **gear** on the home screen, then **press and hold the yellow button for
 - Sound effects on/off.
 - Robot Puzzles: **Unlock all puzzle levels**.
 - Loop Machine: **Read word answers aloud** (for kids who can't read the Big/Super answers yet).
-- Install app, **Reset progress** (keeps these settings), privacy note.
+- **Players**: add a player (up to 4; each an animal), change a player's animal, or remove one
+  (that deletes their progress). With two or more, the app asks "Who is playing?" at the start
+  and the face on the home screen switches player.
+- Install app, **Reset progress** (for the player playing now; keeps these settings), privacy note.
+- **Backup**: **Save file** downloads `little-loops-backup-<date>.json` (every player and these
+  settings); **Choose file** restores one, replacing what is on the device (it asks first). Use it
+  to move to a new tablet or to keep a safe copy.
 
 ## Project layout
 
@@ -162,7 +182,7 @@ Tap the **gear** on the home screen, then **press and hold the yellow button for
 index.html  manifest.webmanifest  sw.js  .nojekyll
 css/base.css                     shared look: buttons, top bar, home, parent gate, print
 js/app.js                        start screen, home, router, module loader
-js/core/                         speech, sound, storage, drag & drop, parent gate, celebration…
+js/core/                         speech, sound, storage (one slot per player), players + backup, drag & drop, parent gate…
 js/modules/robot/                Robot Puzzles   (logic.js = the pure rules)
 js/modules/coloring/             Coloring        (scene.js = the pure SVG renderer)
 js/modules/machine/              Loop Machine    (tokens.js = picture/number/word tokens)
@@ -173,6 +193,8 @@ js/modules/puzzles/              Puzzle Box      (cuts.js, sudoku.js, sliding.js
 data/puzzles/puzzles.json        Puzzle Box sizes and pictures (checked by tools/validate-puzzles.mjs)
 js/modules/school/               Loop School     (generators.js, engine.js, progress.js = the pure question engine)
 data/school/                     Loop School levels, pictures and math skills (checked by tools/validate-school.mjs)
+js/modules/music/                Loop Band       (model.js = the pure song rules and loop clock; synth.js = the instruments)
+data/music/band.json             Loop Band instruments and their ready-made patterns (checked by tools/validate-music.mjs)
 data/app.json                    which games appear on the home screen
 data/robot/levels.json           the 15 robot levels
 data/coloring/*.json             animals, accessories, backgrounds (line art as shape data)
@@ -255,7 +277,7 @@ pack never mixes two voices.)
 | `npm start` | local server on port 8080 |
 | `npm run start:subpath` | same, under `/little-loops/` like GitHub Pages |
 | `npm run validate` | checks all content (including every spoken line), the registry, schemas and the offline cache list |
-| `npm run validate:levels` / `validate:art` / `validate:machine` / `validate:chess` / `validate:puzzles` / `validate:school` | one content type in detail |
+| `npm run validate:levels` / `validate:art` / `validate:machine` / `validate:chess` / `validate:puzzles` / `validate:school` / `validate:music` | one content type in detail |
 | `npm run precache` | regenerate `sw.js`; run after every edit (to see it locally) and before every deploy |
 | `npm run precache:check` | fail if `sw.js` is out of date |
 | `npm run icons` | re-render the PNG icons from `icons/icon.svg` |
@@ -266,6 +288,8 @@ pack never mixes two voices.)
 | `npm run test:puzzles` | Puzzle Box generator tests: 1,000 sudoku grids and 1,000 mazes per size, sliding boards and their hints, jigsaw cuts, look-alike pieces, saves (node, a few seconds) |
 | `npm run test:school` | Loop School tests: every math generator over 2,000 seeds per step, the miss ladder, the marble jar, spoken lines (node, a few seconds) |
 | `npm run test:story` | Story Movie tests: the timeline runner with a fake clock (order, `with`, pause, skip, voice-off timing), props, default colors for every region, the validators, every shipped story played to its end, and that Coloring still renders exactly as before (node, a few seconds) |
+| `npm run test:music` | Loop Band tests: the instrument file and its rules, step taps, the pentatonic scale, the speeds, the loop clock staying on the beat, new songs, repair of broken saves, the 6-song limit (node, under a second) |
+| `npm run test:players` | Players and backups on the real storage code: one player as before, progress kept apart, shared settings and game switches, reset and remove, backup save / check / restore, broken records (node, under a second) |
 | `npm run test:maker` | Story Maker tests: the say-line file, new movies, strip edits and limits, repeats unrolled like Robot Puzzles, "together", the running card mapped back from the real runner, hundreds of random movies that stay valid story/1 through save and load, and repair of broken saves (node, a few seconds) |
 | `npm test` | end-to-end smoke test in headless Chrome (all games incl. Loop School visits and a Story Maker movie made, played and stepped by taps, offline, sub-path, layouts; about 20 minutes) |
 | `node tools/render-coloring.mjs --sheet combos` | preview coloring art (writes `coloring-combos.png` to your temp folder and prints the path; never write previews into this folder, or they get uploaded) |

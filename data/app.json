@@ -64,6 +64,14 @@
       "entry": "js/modules/builder/builder.js",
       "css": "js/modules/maker/maker.css",
       "tile": { "art": "art/tiles/maker.svg", "color": "#06D6A0" }
+    },
+    {
+      "id": "music",
+      "title": "Loop Band",
+      "status": "ready",
+      "entry": "js/modules/music/music.js",
+      "css": "js/modules/music/music.css",
+      "tile": { "art": "art/tiles/music.svg", "color": "#7B9CFF" }
     }
   ]
 }
