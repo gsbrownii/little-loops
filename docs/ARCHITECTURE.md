@@ -45,7 +45,8 @@ always relative paths (`data/x.json`, `./sw.js`) or `assetURL()` from `js/core/d
    `ctx.praise()`.
 6. **Parent gate** (`ctx.parentGate()`, press & hold 3 s) before printing or settings.
 7. **Privacy.** No network calls other than same-origin static files. No analytics, no
-   accounts. Progress in `localStorage` only (via `ctx.store`). CSP in `index.html`
+   accounts (players are animal faces on the device, see "Players"). Progress in `localStorage`
+   only (via `ctx.store`); the backup file is made and read on the device, never uploaded. CSP in `index.html`
    enforces `default-src 'self'`; inline `<script>` is blocked, so never use inline
    handlers or `javascript:` URLs; style *attributes* in markup are allowed.
 8. Works in **portrait and landscape** on phones (≥ 360 px wide) and tablets, with no page
@@ -64,6 +65,8 @@ js/app.js               boot, splash (audio unlock), home, router, module loader
 js/core/                shared services (no module-specific code)
   storage.js  data.js  dom.js  speech.js  sound.js  drag.js  gate.js
   celebrate.js  screen.js  settings.js  pwa.js  tapguard.js
+  players.js            "Who is playing?" (#/players), the home player button, the Players and
+                        Backup sections of settings (the data side is storage.js)
 js/modules/<id>/        one folder per activity: <id>.js (entry), <id>.css, helpers
   robot/logic.js        PURE rules for Robot Puzzles (shared with tools/validate-levels.mjs)
   coloring/scene.js     PURE SVG renderer for Coloring (shared with tools/), plus the posable multi-character
@@ -78,6 +81,10 @@ js/modules/<id>/        one folder per activity: <id>.js (entry), <id>.css, help
                         repair) (all shared with tools/test-maker.mjs); ui.js (spoken lines, card art,
                         thumbnails), wizard.js, editor.js (screens), maker.js (entry), maker.css;
                         js/modules/builder/builder.js is a one-line entry that re-exports maker.js
+  music/                Loop Band: PURE model.js (instruments file rules, steps, songs, saves, the loop
+                        clock; shared with tools/test-music.mjs, tools/validate-music.mjs); synth.js (the
+                        Web Audio instruments), art.js (svg strings), music.js (entry: my songs + band +
+                        step pads), music.css
   machine/tokens.js     PURE token rules for Loop Machine (shared with tools/validate-machine.mjs)
   games/checkers/       PURE checkers rules.js, robot.js, flow.js, tap.js (shared with tools/test-checkers.mjs)
   games/chess/          PURE chess rules.js, robot.js, flow.js, content.js (shared with tools/test-chess.mjs,
@@ -99,6 +106,7 @@ data/school/            Loop School: index.json (jar, bands, subjects), pictures
 data/stories/           Story Movie: stories.json (story/1), colors.json (default colors, story-colors/1),
                         props.json (the story props: coloring-parts/1, kind "prop")
 data/maker/lines.json   Story Maker: the say-line menu, scene openers, movie line (maker-lines/1)
+data/music/band.json    Loop Band: the four instruments and their ready-made patterns (music-band/1)
 schemas/*.schema.json   JSON Schemas for every content file (for AI-generated content)
 art/                    UI art: robot.svg (mascot), tiles/*.svg (home tiles)
 icons/                  app icons (svg + png)
@@ -156,7 +164,7 @@ remounting is cheap.
 | `ctx.navigate('#/robot/4', {replace})` | change route |
 | `ctx.loadJSON('data/robot/levels.json')` | cached fetch relative to index.html |
 | `ctx.asset('art/robot.svg')` | absolute URL for an app-relative path |
-| `ctx.store.get(key, fallback)` / `.set(key, value)` | localStorage scoped to the module (`<id>.<key>`); `set` returns `false` when the browser refused the write (storage full or blocked: memory only from then on, and grown-up settings say "not saving") |
+| `ctx.store.get(key, fallback)` / `.set(key, value)` | localStorage scoped to the module (`<id>.<key>`) and to the player playing now (see "Players"); `set` returns `false` when the browser refused the write (storage full or blocked: memory only from then on, and grown-up settings say "not saving") |
 | `ctx.onCleanup(fn)` | run fn on unmount (timers, listeners, animations) |
 | `ctx.isActive()` | false once unmounted — check after every `await` |
 
@@ -172,6 +180,39 @@ child's colors when the same saved painting (`coloring.picture` when it has colo
 Modules may import core helpers directly, e.g.
 `import { h, icon, flash, wait } from '../../core/dom.js'` and
 `import { draggable, cancelDrag } from '../../core/drag.js'`.
+
+### Players (`core/storage.js`, `core/players.js`)
+
+Up to 4 players per device, each an animal face (the Coloring animals), so a child who cannot read
+finds their own. No names, no accounts, nothing leaves the device. Grown-ups add, change and
+remove players in settings (behind the gate).
+
+| localStorage key | holds |
+|---|---|
+| `littleloops:v1` (`APP.storageKey`) | grown-up settings (`settings.*`), every game's grown-up switches, and player slot `p1`'s progress. It is the blob every earlier version wrote, so existing progress simply is player 1's: no migration |
+| `littleloops:v1:p2` … `:p4` | that player's progress only |
+| `littleloops:v1:players` | `{ v: 1, list: [{ id: 'p1', animal: 'cat' }, …], current: 'p1' }`. Missing or broken = one player (p1, the cat) |
+
+- **Modules see nothing of this.** `ctx.store` (and `storage.get/set` with a module path) reads and
+  writes the current player's blob. Paths under `settings.` always go to the shared blob, and so
+  do a game's grown-up switches (the keys in its `settings` list, e.g. `robot.unlockAll`): the app
+  registers them with `storage.share()` when it loads the game and when settings lists them, so
+  one switch means the same for every child.
+- **Flow.** With one player (the default) nothing changes. With two or more, the Start tap goes to
+  `#/players` ("Who is playing? Tap your animal.", a big face per player; the one playing now has a
+  ring), a tap picks and goes home, and home shows the current face as the first top-bar button,
+  which goes back to `#/players`. `#/players` with one player goes home.
+- **Reset progress** clears the current player only (settings and shared switches stay).
+  **Remove** a player deletes their slot (for `p1`: everything but settings and shared switches);
+  the last player cannot be removed; removing the one playing switches to the first. A new player
+  takes the lowest free slot and starts clean.
+- **Backup** (`storage.exportBackup / checkBackup / restoreBackup`): a JSON file
+  `{ format: 'little-loops-backup/1', app, version, created, list, settings, players: { p1: {…} } }`,
+  downloaded from settings (a `blob:` link, no network) and restored from a file the grown-up picks
+  (after a confirm). `checkBackup` refuses a file of another format, with no valid players, or over
+  about 4.5 MB, and changes nothing; a restore replaces every slot and the players list.
+- Tests: `npm run test:players` (the real storage.js on a fake localStorage) and `npm test`
+  (`testPlayers`, and `#/players` with 4 players in the layout sweep).
 
 ### Screen changes (`core/tapguard.js`)
 
@@ -1081,8 +1122,11 @@ its label and a two-word title may wrap onto two lines, except with 7–8 tiles,
 picture over a one-line label. Story Movie made 7 ready modules (2026-12-12); checked with 7 and 8
 big + the small row at 360×640, 390×844, 640×360, 844×390, 768×1024, 1024×768 and 1366×768: no
 page scroll, labels whole. Story Maker made 8 ready modules and no locked tile (2026-12-13; the
-layout sweep checks the home grid at every size). The limits are `HOME` in `tools/validate.mjs`: **8 big (ready), 4 small
-(locked), 8 in total** (above 8 ready is a warning; above 8 modules an error).
+layout sweep checks the home grid at every size). Loop Band made 9 (2026-12-17): **3 x 3 in
+portrait** (labels may wrap onto two lines) and **rows of 5 and 4 in landscape** (a 10-column grid;
+the second row is centered), with the short-landscape stacking of 7-8. The limits are `HOME` in
+`tools/validate.mjs`: **9 big (ready), 4 small (locked), 9 in total** (above 9 ready is a warning;
+above 9 modules an error).
 
 ## Module spec: Story Movie (`js/modules/story/`)
 
@@ -1291,6 +1335,59 @@ line and hint, two copies of the app, one delete per gate, Back while the wizard
 without the say lines; in the layout sweep my movies, the wizard and a big seeded movie
 (3 animals, 3 scenes, a full 12-card strip) with its card sheet, say menu and scenes; and the three
 maker routes in the offline check).
+
+## Module spec: Loop Band (`js/modules/music/`)
+
+The 9th big home tile. Children make a music loop by layering four instruments. Ages 4-12, no
+reading: every screen speaks, everything is a tap.
+
+| route | screen |
+|---|---|
+| `#/music` | my songs: a New song tile plus up to 6 saved songs (a dot picture each: 4 rows x 8 steps in the instruments' colors). The trash opens the parent gate, then ONE tap deletes ONE song (like Story Maker) |
+| `#/music/<1-6>` | the band for saved song N. Back → `#/music` |
+| anything else | `#/music` (`replace`) |
+
+**The band.** Four instrument tiles (2 x 2 in portrait, 4 in a row in landscape): a big toggle (the
+instrument's picture, its name and 8 dots showing its pattern; a tap turns it on or off, and on says
+its name; all four on: "The whole band is playing!"), the dice (a different ready-made pattern from
+`band.json`; also turns it on) and the pattern button (opens its step pads). The top bar holds Play /
+Stop and the speed (slow / medium / fast = 84 / 100 / 120 beats a minute, one step = an eighth
+note; each tap says its line). While playing, a beat light runs along every tile's dots and each
+instrument's picture bounces on its hits. Play with nothing on says "Turn on a sound first!"; the
+second time in a row the drum glows ("Tap the glowing drum!"). A new song has a ready-made pattern
+on every layer with only the drum on, so Play makes a beat at once and the child builds the band up.
+
+**Step pads.** Over the band (same route, so the music keeps playing): the instrument, the dice, a
+trash (all rests) and the green check; 8 pads (4 x 2 in portrait, 8 in a row in landscape), the
+strong beats 1 and 5 a little darker. Drum and clap pads toggle a hit. Bass and bells pads go one
+note higher on each tap (C D E G A), after the top note back to a rest; the dot sits higher and
+changes color (rainbow) for a higher note, and the note sounds on the tap. Opening the pads turns
+that instrument on.
+
+**Why it always sounds good** (design limits, not a filter; `model.js`): one pentatonic scale for
+every note (no half steps, so any notes go together), every sound on the 8-step grid (the loop
+repeats), three fixed speeds, 4 layers at most, short sounds, pre-balanced levels and a
+`DynamicsCompressor` as a limiter on the band's bus (`synth.js`). All four instruments are
+synthesized (no sound files). The music plays even when "Sound effects" is off in settings (it is
+the activity itself); it stops when the app is hidden or the screen closes.
+
+**Timing.** The loop is scheduled on the audio clock, not on timers: every 25 ms the player asks
+`advance(next, now + 0.12 s, stepSeconds(tempo))` (PURE, tested) for the steps due and schedules
+their sounds at their exact times; a `requestAnimationFrame` loop lights the step that is being
+heard. A speed change applies from the next step.
+
+**Storage** (`ctx.store`, scope `music`, per player): `music.songs`, up to 6 records `{ v, id,
+created, updated, tempo, layers: { drum|clap|bass|bells: { on, steps: [8] } } }`, newest first.
+Repaired on every read (`loadSongs`: bad steps clamped, a missing layer added off, bad id / speed
+replaced, ids unique, junk dropped; a repaired list is written back once). Every change saves
+300 ms later (and when the app is hidden or the screen closes), replacing the song by id in the list
+as saved now. Content: `data/music/band.json` (music-band/1, CONTENT-FORMAT.md section 12a); a file
+that fails `checkBand` is replaced by built-in instruments, so the game always works.
+
+**Tests**: `npm run test:music` and `npm test` (`testMusic`: the tile, New song, layers on and off,
+the Play hint, the beat light, speed, step pads (note cycle, trash, dice), Stop, saving, reload,
+delete behind the gate, 6 songs full, bad routes, a broken save repaired, voice; my songs and a
+song with its step pads in the layout sweep).
 
 ## Future modules
 

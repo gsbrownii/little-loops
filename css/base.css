@@ -188,6 +188,58 @@ body.is-splash #topbar { display: none; }
 .btn-pill:active { transform: translateY(3px); box-shadow: var(--shadow-pressed), inset 0 0 0 3px var(--ink); }
 .btn-danger { color: #B3261E; }
 
+/* ---------- Players (js/core/players.js) ---------- */
+
+.pl-face {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--pl-color, var(--yellow));
+  box-shadow: inset 0 0 0 3px var(--ink);
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+.pl-face svg { width: 100%; height: 100%; display: block; }
+.btn-round.pl-me { padding: 0; overflow: hidden; }
+.btn-round.pl-me .pl-face { width: 100%; height: 100%; box-shadow: none; }
+.players { display: flex; align-items: center; justify-content: center; padding: var(--gutter); }
+.pl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 4vmin, 32px);
+  width: min(100%, 640px);
+}
+@media (orientation: portrait) { .pl-grid > .pl-pick:last-child:nth-child(odd) { grid-column: 1 / -1; width: 50%; } }
+@media (orientation: landscape) {
+  .pl-grid { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); width: min(100%, 900px); }
+}
+.pl-pick {
+  aspect-ratio: 1;
+  max-height: min(38vh, 40vw);
+  min-height: var(--tap);
+  justify-self: center;
+  width: 100%;
+  border-radius: 50%;
+  background: var(--pl-color, var(--yellow));
+  box-shadow: 0 7px 0 rgba(43, 45, 66, 0.25), inset 0 0 0 var(--border) var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  overflow: hidden;
+  transition: transform 0.08s ease;
+}
+@media (orientation: landscape) { .pl-pick { max-height: min(62vh, 30vw); width: auto; height: 100%; } }
+.pl-pick:active { transform: translateY(5px) scale(0.97); }
+.pl-pick.is-current { box-shadow: 0 0 0 6px var(--paper), 0 0 0 10px var(--ink), inset 0 0 0 var(--border) var(--ink); }
+.pl-pick .pl-face-big { width: 100%; height: 100%; background: transparent; box-shadow: none; }
+.set-label.pl-label { flex-direction: row; align-items: center; gap: 12px; }
+.set-label.pl-label > span:last-child { display: flex; flex-direction: column; }
+.pl-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.pl-controls .set-select { max-width: none; }
+.pl-backup-status:empty { display: none; }
+
 /* ---------- Splash ---------- */
 
 .splash {
@@ -225,7 +277,8 @@ body.is-splash #topbar { display: none; }
 }
 /* Big tiles: 2 columns in portrait (an odd last tile spans the row). Landscape: one row for up
    to 4 tiles; 5 or 6 tiles make 2 rows of 3 (a 6-column grid, each tile spans 2; with 5 the
-   second row of 2 is centered); 7 or 8 make 2 rows of 4. Designed for up to 8 big tiles
+   second row of 2 is centered); 7 or 8 make 2 rows of 4; 9 make rows of 5 and 4 (3 x 3 in
+   portrait). Designed for up to 9 big tiles
    (tools/validate.mjs HOME.big). */
 .home-main {
   flex: 1 1 auto;
@@ -251,9 +304,18 @@ body.is-splash #topbar { display: none; }
   .home-main:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"])[data-count="7"],
   .home-main:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"])[data-count="8"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   .home-main:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"])[data-count="7"] > .tile:nth-child(5) { grid-column: 2 / span 2; }
+  /* 9 tiles: rows of 5 and 4 (a 10-column grid); the second row of 4 is centered */
+  .home-main:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"])[data-count="9"] { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .home-main:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"])[data-count="9"] > .tile:nth-child(6) { grid-column: 2 / span 2; }
 }
 /* 7 or 8 big tiles make 4 rows in portrait: let them shrink to fit (never under --tap). */
-.home-main[data-count="7"] > .tile, .home-main[data-count="8"] > .tile { min-height: var(--tap); }
+.home-main[data-count="7"] > .tile, .home-main[data-count="8"] > .tile, .home-main[data-count="9"] > .tile { min-height: var(--tap); }
+/* 9 big tiles: 3 columns x 3 rows in portrait (no odd tile spanning a row) */
+@media (orientation: portrait) {
+  .home-main[data-count="9"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-main[data-count="9"] > .tile:last-child:nth-child(odd) { grid-column: auto; }
+  .home-main[data-count="9"] .tile-label { white-space: normal; text-align: center; line-height: 1.1; font-size: clamp(13px, 3.4vw, 22px); }
+}
 /* Short landscape (phones): 2 rows of big tiles are only ~75-95 px tall, so each tile lays its
    picture beside its label (like the small tiles) instead of above it. */
 @media (orientation: landscape) and (max-height: 600px) {
@@ -267,9 +329,9 @@ body.is-splash #topbar { display: none; }
   .home-main[data-count="1"] .tile-art, .home-main[data-count="2"] .tile-art,
   .home-main[data-count="3"] .tile-art, .home-main[data-count="4"] .tile-art { width: 86%; height: 0; flex: 1 1 auto; aspect-ratio: auto; max-width: none; }
   /* 7 or 8 tiles (2 rows of 4) are too narrow for picture + label side by side: stack them small */
-  .home-main[data-count="7"] .tile, .home-main[data-count="8"] .tile { flex-direction: column; gap: 3px; padding: 7px 8px; }
-  .home-main[data-count="7"] .tile-art, .home-main[data-count="8"] .tile-art { width: 86%; height: 0; flex: 1 1 auto; aspect-ratio: auto; max-width: none; }
-  .home-main[data-count="7"] .tile-label, .home-main[data-count="8"] .tile-label { white-space: nowrap; font-size: clamp(13px, 2.6vmin, 22px); padding: 1px 8px; }
+  .home-main[data-count="7"] .tile, .home-main[data-count="8"] .tile, .home-main[data-count="9"] .tile { flex-direction: column; gap: 3px; padding: 7px 8px; }
+  .home-main[data-count="7"] .tile-art, .home-main[data-count="8"] .tile-art, .home-main[data-count="9"] .tile-art { width: 86%; height: 0; flex: 1 1 auto; aspect-ratio: auto; max-width: none; }
+  .home-main[data-count="7"] .tile-label, .home-main[data-count="8"] .tile-label, .home-main[data-count="9"] .tile-label { white-space: nowrap; font-size: clamp(13px, 2.6vmin, 22px); padding: 1px 8px; }
 }
 /* "Coming soon" row: short, side by side. */
 .home-soon {

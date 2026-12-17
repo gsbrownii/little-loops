@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:little-loops:schema:music-band:1",
+  "title": "Little Loops - Loop Band instruments (music-band/1)",
+  "description": "The four instruments of Loop Band, where children (ages 4-12, no reading needed) make a music loop of 8 steps by turning instruments on and off and tapping steps. The instruments are fixed, in this order: drum, clap (hit layers: each step 0 = rest, 1 = hit), bass, bells (note layers: each step 0 = rest or 1-5 = a note of the C pentatonic scale C D E G A). `presets` are the ready-made patterns the dice picks from (a new song starts with one of each). Location: data/music/band.json (exactly one file). `node tools/validate.mjs` checks this file with this schema and tools/validate-music.mjs (the same rules the app applies at runtime, js/modules/music/model.js checkBand; a file that fails them is replaced by built-in instruments).",
+  "type": "object",
+  "required": ["schema", "instruments"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string", "description": "Optional editor hint. Ignored by the app." },
+    "schema": { "const": "music-band/1", "description": "Format identifier. Must be exactly \"music-band/1\"." },
+    "instruments": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Exactly drum, clap, bass, bells, in this order.",
+      "prefixItems": [
+        { "$ref": "#/$defs/instrument", "properties": { "id": { "const": "drum" }, "presets": { "items": { "$ref": "#/$defs/hits" } } } },
+        { "$ref": "#/$defs/instrument", "properties": { "id": { "const": "clap" }, "presets": { "items": { "$ref": "#/$defs/hits" } } } },
+        { "$ref": "#/$defs/instrument", "properties": { "id": { "const": "bass" }, "presets": { "items": { "$ref": "#/$defs/notes" } } } },
+        { "$ref": "#/$defs/instrument", "properties": { "id": { "const": "bells" }, "presets": { "items": { "$ref": "#/$defs/notes" } } } }
+      ],
+      "items": false
+    }
+  },
+  "$defs": {
+    "instrument": {
+      "type": "object",
+      "required": ["id", "name", "color", "presets"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "description": "The instrument (fixed by position)." },
+        "name": { "type": "string", "minLength": 1, "maxLength": 12, "description": "Shown under the instrument (a label for grown-ups; never needed to play)." },
+        "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "The instrument's color (its tile and its steps)." },
+        "presets": { "type": "array", "minItems": 2, "maxItems": 12, "description": "Ready-made patterns (all different, none silent)." }
+      }
+    },
+    "hits": {
+      "type": "array", "minItems": 8, "maxItems": 8,
+      "items": { "type": "integer", "minimum": 0, "maximum": 1 },
+      "description": "8 steps: 0 = rest, 1 = hit."
+    },
+    "notes": {
+      "type": "array", "minItems": 8, "maxItems": 8,
+      "items": { "type": "integer", "minimum": 0, "maximum": 5 },
+      "description": "8 steps: 0 = rest, 1-5 = C D E G A."
+    }
+  }
+}

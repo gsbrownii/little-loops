@@ -214,6 +214,33 @@ Device text-to-speech (used only for unrecorded lines or when a grown-up picks a
 - 🟡 **Hints:** tap an empty spot or Play with no cards twice: the Play button or the jump card
   glows. No failure screen ever appears.
 
+## 3d. Loop Band (music)
+
+- 🔴 **It sounds like music on the real speaker:** New song, Play (the drum plays), then turn on
+  clap, bass and bells one by one. Listen on the tablet speaker and on headphones: the beat is
+  steady (no stumbles or gaps, also after a minute), nothing distorts with all four on, the bass is
+  audible on a small speaker. Try all three speeds.
+- 🔴 **iPhone / iPad silent switch:** with the ring/silent switch on silent, does the band still
+  play? (The app asks iOS 17+ for "playback" audio; older iOS may stay silent: note the version.)
+- 🔴 **Taps while playing:** turn instruments on and off, roll the dice and tap step pads while the
+  loop plays; each change is heard on the next round, the beat light keeps time, and every pad tap
+  sounds its note at once.
+- 🟡 **Kids' test:** can a 4-year-old turn the band on without help? Does an older child find the
+  step pads and understand "tap again to go higher"? Does anyone make something that sounds bad?
+- 🟡 **Background:** press Home while playing: the music stops; reopen: the song is saved.
+- 🟡 **Spoken lines over music:** an instrument's name and the speed lines are heard over the band.
+- 🟡 **Older devices:** with all four on, does the beat light stay smooth (no stutter in the sound)?
+
+## 3e. Players and backup
+
+- 🔴 **Two children:** in settings add a player. Start: "Who is playing?" shows both faces. Play
+  something as each child (a robot level, a Loop Band song); each one sees only their own.
+- 🟡 **Switch player** with the face on the home screen; the one playing now has a ring.
+- 🔴 **Backup on a real device:** Save file. iPad/iPhone: where does it go (Files, Downloads)?
+  Android: Downloads? Then on another device (or after Reset progress) Choose file and restore it:
+  every player and their progress come back.
+- 🟡 **Remove a player:** asks first; their progress is gone; the others keep theirs.
+
 ## 4. Layout & screens
 
 - 🟡 Rotate the device **during** a game (mid robot run, mid coloring, mid Loop Machine

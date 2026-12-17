@@ -13,6 +13,7 @@ import { speech, RATES } from './speech.js';
 import { sound } from './sound.js';
 import { install } from './pwa.js';
 import { assetURL } from './data.js';
+import { playersSection, backupSection, animalName } from './players.js';
 
 function toggle(label, get, set, hint) {
   const input = h('input', { type: 'checkbox', class: 'switch-input' });
@@ -112,6 +113,7 @@ export function renderSettings(root, { chrome, registry, go }) {
     known.add(m.id);
     if (!mod?.settings?.length) return;
     const scope = storage.scope(m.id);
+    storage.share(mod.settings.map((s) => `${m.id}.${s.key}`)); // the same for every player
     mod.settings.forEach((s) => keepOnReset.push(`${m.id}.${s.key}`));
     if (alive) {
       slots[i].replaceWith(
@@ -136,7 +138,8 @@ export function renderSettings(root, { chrome, registry, go }) {
     type: 'button',
     class: 'btn-pill btn-danger',
     onClick: async () => {
-      if (!window.confirm('Reset all progress? Puzzle stars, saved pictures and Story Maker movies will be cleared.')) return; // not spoken
+      const who = storage.players.list().length > 1 ? ` for the ${animalName(storage.players.current().animal)} player` : '';
+      if (!window.confirm(`Reset all progress${who}? Puzzle stars, saved pictures, Story Maker movies and songs will be cleared.`)) return; // not spoken
       resetBtn.disabled = true;
       // Know every game's settings first, so none of them is wiped (bounded: a stalled download
       // must not leave the button stuck). A game whose code could not be loaded keeps its saved
@@ -149,13 +152,26 @@ export function renderSettings(root, { chrome, registry, go }) {
     },
   }, icon('trash'), 'Reset progress');
 
+  // Which player "Reset progress" and the game settings below are for (they are per player).
+  const progressNote = h('small');
+  const refreshPlayerNotes = () => {
+    const many = storage.players.list().length > 1;
+    const who = many ? `The ${animalName(storage.players.current().animal)} player’s progress. ` : ''; // not spoken
+    progressNote.textContent = who + (storage.isPersistent() ? 'Saved on this device only.' : 'This browser is not saving progress (private mode?).'); // not spoken
+    resetBtn.disabled = false;
+    resetBtn.replaceChildren(icon('trash'), 'Reset progress');
+  };
+  refreshPlayerNotes();
+
   const page = h('div', { class: 'settings scroll' },
     h('h1', null, 'Grown-up settings'),
     section('Sound', ...speechRows,
       toggle('Sound effects', () => storage.get('settings.sound', true), (v) => storage.set('settings.sound', v))),
+    playersSection(section, { onChange: refreshPlayerNotes }),
     ...slots,
     section('App', installRow,
-      h('div', { class: 'set-row' }, h('span', { class: 'set-label' }, 'Progress', h('small', null, storage.isPersistent() ? 'Saved on this device only.' : 'This browser is not saving progress (private mode?).')), resetBtn)), // not spoken
+      h('div', { class: 'set-row' }, h('span', { class: 'set-label' }, 'Progress', progressNote), resetBtn)),
+    backupSection(section, { onRestored: () => go('#/') }),
     section('Privacy',
       h('p', { class: 'set-note' }, `${APP.name} has no accounts, no ads and no tracking, and collects no data itself. Progress is saved only on this device. After the first visit it works offline.`),
       h('p', { class: 'set-note' }, 'Spoken instructions use the recorded Little Loops voice, which is part of the app and plays on this device. If you pick a device voice instead (or a new line has no recording yet), this device’s text-to-speech speaks; with a voice marked “needs internet”, the browser sends the spoken words to that voice provider (for example Google or Microsoft).')),

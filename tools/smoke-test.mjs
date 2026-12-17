@@ -1420,6 +1420,11 @@ async function testLayouts() {
     // Story Maker: my movies (6 saved: the full picker), the cast wizard, and a big movie in the
     // editor (3 animals, 3 scenes, a full strip with repeats) plus its sheet, say menu and scenes.
     ['#/builder', 'builder'], ['#/builder/new', 'builder'], ['#/builder/1', 'builder'],
+    // Loop Band: my songs (6 saved: the full picker) and a song with every instrument on, plus its
+    // step pads (a notes layer: the tallest pads).
+    ['#/music', 'music'], ['#/music/1', 'music'],
+    // Players: "Who is playing?" with the most players (4).
+    ['#/players', 'players'],
   ];
   // Story Maker editor layers, audited on top of #/builder/1: [what, selector to tap, layer shown]
   const makerLayers = [
@@ -1433,6 +1438,8 @@ async function testLayouts() {
     await start(b);
     await unlockAllPuzzles(b);
     await seedMovies(b, makerSeed({ big: true, count: 6 }));
+    await seedSongs(b, 6);
+    await b.eval("import('./js/core/storage.js').then((m) => { for (const a of ['dog', 'bunny', 'dinosaur']) m.storage.players.add(a); return m.storage.players.list().length; })");
     for (const [w, h] of viewports) {
       await b.setViewport(w, h);
       const problems = [];
@@ -1457,6 +1464,16 @@ async function testLayouts() {
         if (a.pageScroll > 1 || a.pageScrollX > 1) problems.push(`${hash}: page scrolls ${a.pageScrollX}x${a.pageScroll}`);
         if (a.small.length) problems.push(`${hash}: small targets ${a.small.join('; ')}`);
         if (!a.caption.trim()) problems.push(`${hash}: no instruction`);
+        if (hash === '#/music/1') {
+          await b.tap('.lb-inst[data-id="bells"] .lb-edit', { wait: 500 });
+          await tapsOk(b);
+          if (!(await b.eval("!!document.querySelector('.lb-editor:not([hidden])')"))) problems.push(`${hash} step pads: did not open`);
+          else {
+            const l = await b.eval(AUDIT);
+            if (l.pageScroll > 1 || l.pageScrollX > 1) problems.push(`${hash} step pads: page scrolls ${l.pageScrollX}x${l.pageScroll}`);
+            if (l.small.length) problems.push(`${hash} step pads: small targets ${l.small.join('; ')}`);
+          }
+        }
         if (hash === '#/builder/1') {
           for (const [what, sel, shown] of makerLayers) {
             await b.tap(sel, { wait: 700 });
@@ -2432,9 +2449,180 @@ async function testMakerMore() {
 }
 
 // ---------------------------------------------------------------------------------------------
+const musicSongs = (b) => b.eval("import('./js/core/storage.js').then((m) => m.storage.get('music.songs', []))");
+/** n saved Loop Band songs (all four layers on, so every dot and pad has something to show). */
+const seedSongs = (b, n) => b.eval(`import('./js/modules/music/model.js').then(async (M) => {
+  const band = M.prepareBand(await fetch('data/music/band.json').then((r) => r.json())).band;
+  const songs = Array.from({ length: ${n} }, (_, i) => { const s = M.newSong(band, { now: 1000 + i, rnd: () => (i * 0.17) % 1 });
+    for (const id of M.LAYER_IDS) s.layers[id].on = true; return s; });
+  const st = await import('./js/core/storage.js'); st.storage.set('music.songs', songs); return songs.length; })`);
+
+async function testMusic() {
+  section('Loop Band: home tile, a new song, layers on and off, Play / Stop with the beat light, speed, the step pads, dice, saving, delete behind the gate, full list, bad routes');
+  const b = await launch({ width: 390, height: 844, touch: true });
+  const caption = () => b.eval("document.querySelector('.topbar-caption').textContent");
+  const on = () => b.eval("[...document.querySelectorAll('.lb-inst')].filter((t) => t.dataset.on === '1').map((t) => t.dataset.id).join()");
+  try {
+    await start(b);
+    await b.tap('.tile[data-id="music"]');
+    await b.waitFor("!!document.querySelector('.lb-picker')", { timeout: 10000 });
+    await tapsOk(b);
+    check(await b.eval("document.querySelectorAll('.lb-new').length === 1 && document.querySelectorAll('.lb-song').length === 0"), 'the Loop Band tile opens my songs: a New song tile, nothing saved yet');
+    check(await caption() === 'Make a new song, or pick one of yours!', 'my songs speaks its instruction');
+
+    await b.tap('.lb-new');
+    await b.waitFor("location.hash === '#/music/1' && !!document.querySelector('.lb-band')", { timeout: 8000 });
+    await tapsOk(b);
+    let songs = await musicSongs(b);
+    check(songs.length === 1 && await on() === 'drum', 'New song saves a song and opens the band: only the drum is on', JSON.stringify(songs).slice(0, 200));
+    check(await caption() === 'Tap a sound to turn it on. Then press play!', 'the band speaks its instruction');
+
+    // nothing on: Play asks for a sound, the second time the drum glows
+    await b.tap('.lb-inst[data-id="drum"] .lb-toggle', { wait: 300 });
+    check(await on() === '', 'a tap turns an instrument off');
+    await b.tap('.lb-play', { wait: 300 });
+    await b.tap('.lb-play', { wait: 300 });
+    check(await b.eval("!document.querySelector('.lb-play').classList.contains('is-playing') && document.querySelector('.lb-inst[data-id=\"drum\"]').classList.contains('is-hint')"), 'Play with nothing on does not start; the second time the drum glows');
+    await b.tap('.lb-inst[data-id="drum"] .lb-toggle', { wait: 300 });
+    await b.tap('.lb-inst[data-id="bells"] .lb-toggle', { wait: 300 });
+    check(await on() === 'drum,bells' && !(await b.eval("document.querySelector('.lb-inst[data-id=\"drum\"]').classList.contains('is-hint')")), 'tapping turns instruments on (the glow goes)');
+
+    // play: the beat light runs round the 8 steps
+    await b.tap('.lb-play', { wait: 200 });
+    const seen = new Set();
+    for (let k = 0; k < 14; k++) {
+      const st = await b.eval("(() => { const d = document.querySelector('.lb-inst[data-id=\"drum\"] .lb-dot.is-now'); return d ? d.dataset.step : null; })()");
+      if (st != null) seen.add(st);
+      await b.sleep(150);
+    }
+    check(await b.eval("document.querySelector('.lb-play').classList.contains('is-playing')") && seen.size >= 5, 'Play loops the song: the beat light moves along the steps', [...seen].join());
+    // the speed button cycles and is saved
+    await b.tap('.lb-tempo', { wait: 500 });
+    check(await b.eval("document.querySelector('.lb-tempo').dataset.tempo") === 'fast' && await caption() === 'Tap a sound to turn it on. Then press play!', 'the speed button goes faster (the instruction stays)');
+
+    // the step pads: a note goes higher with each tap, the music keeps playing
+    await b.tap('.lb-inst[data-id="bells"] .lb-edit', { wait: 400 });
+    await tapsOk(b);
+    check(await b.eval("!document.querySelector('.lb-editor').hidden && document.querySelector('.lb-band').hidden && document.querySelectorAll('.lb-pad').length === 8"), 'the pattern button opens 8 step pads');
+    check(await caption() === 'Tap a square. Tap again to go higher!', 'the bell pads explain going higher');
+    const before = await b.eval("document.querySelector('.lb-pad[data-step=\"7\"]').dataset.v");
+    await b.tap('.lb-pad[data-step="7"]', { wait: 150 });
+    const after = await b.eval("document.querySelector('.lb-pad[data-step=\"7\"]').dataset.v");
+    check(Number(after) === (Number(before) + 1) % 6, 'a tap on a pad makes that note one higher (after the top: a rest)', `${before} -> ${after}`);
+    check(await b.eval("document.querySelector('.lb-play').classList.contains('is-playing')") && await b.eval("document.querySelectorAll('.lb-pad.is-now').length") <= 1, 'the music keeps playing while the pads are open');
+    await b.tap('.lb-ed-clear', { wait: 200 });
+    check(await b.eval("[...document.querySelectorAll('.lb-pad')].every((p) => p.dataset.v === '0')"), 'the trash clears the pattern');
+    await b.tap('.lb-ed-dice', { wait: 300 });
+    check(await b.eval("[...document.querySelectorAll('.lb-pad')].some((p) => p.dataset.v !== '0')"), 'the dice gives a new ready-made pattern');
+    await b.tap('.lb-ed-done', { wait: 300 });
+    check(await b.eval("document.querySelector('.lb-editor').hidden && !document.querySelector('.lb-band').hidden"), 'the green check goes back to the band');
+    await tapsOk(b);
+    await b.tap('.lb-play', { wait: 400 });
+    check(!(await b.eval("document.querySelector('.lb-play').classList.contains('is-playing')")) && await b.eval("document.querySelectorAll('.lb-dot.is-now').length") === 0, 'Stop stops the loop and the beat light');
+
+    // saved (300 ms later), and back after a reload
+    await b.sleep(500);
+    songs = await musicSongs(b);
+    const padSteps = songs[0] && songs[0].layers.bells.steps.join();
+    check(songs.length === 1 && songs[0].tempo === 'fast' && songs[0].layers.drum.on && songs[0].layers.bells.on && !songs[0].layers.clap.on, 'every change is saved', JSON.stringify(songs[0] || null).slice(0, 240));
+    await b.reload();
+    await b.tap('.splash-play');
+    await b.waitFor("location.hash === '#/music/1' && !!document.querySelector('.lb-band')", { timeout: 10000 });
+    await tapsOk(b);
+    check(await on() === 'drum,bells' && await b.eval("[...document.querySelectorAll('.lb-inst[data-id=\"bells\"] .lb-dot')].map((d) => d.dataset.v).join()") === padSteps, 'after a reload the song is back');
+
+    // delete: only behind the parent gate
+    await b.tap('.topbar-back');
+    await b.waitFor("!!document.querySelector('.lb-picker')", { timeout: 8000 });
+    await tapsOk(b);
+    check(await b.eval("document.querySelectorAll('.lb-song svg circle').length") === 32, 'my songs shows the song as a dot picture');
+    await b.tap('.lb-del', { wait: 400 });
+    check(await b.eval("!!document.querySelector('.gate')"), 'the trash button asks for a grown-up (parent gate)');
+    await b.hold('.gate-hold', 3400);
+    await b.sleep(1000);
+    check(await b.eval("document.querySelector('.lb-picker').classList.contains('is-deleting')") && await caption() === 'Tap a song to throw it away.', 'after the gate: tap a song to throw it away');
+    await b.tap('.lb-song', { wait: 500 });
+    check((await musicSongs(b)).length === 0 && await b.eval("document.querySelectorAll('.lb-song').length") === 0, 'the song is deleted');
+
+    // full: 6 songs, New says to ask a grown-up; bad routes go back to my songs
+    await seedSongs(b, 6);
+    await go(b, '#/', 'home');
+    await go(b, '#/music', 'music');
+    check(await b.eval("document.querySelectorAll('.lb-song').length") === 6, 'six saved songs show');
+    await b.tap('.lb-new', { wait: 500 });
+    check(await b.eval('location.hash') === '#/music' && (await musicSongs(b)).length === 6, 'with 6 songs New stays on my songs');
+    const bad = [];
+    for (const hsh of ['#/music/7', '#/music/0', '#/music/abc', '#/music/1/x', '#/music/new']) {
+      await b.eval(`location.hash = ${JSON.stringify(hsh)}`);
+      await b.sleep(900);
+      if (await b.eval('location.hash') !== '#/music') bad.push(hsh);
+    }
+    check(bad.length === 0, 'bad routes redirect to my songs', bad.join(', '));
+    // a broken save never crashes: it is repaired
+    await b.eval("import('./js/core/storage.js').then((m) => { m.storage.set('music.songs', [{ id: 'bad id', tempo: 'warp', layers: { drum: { on: true, steps: [1, 9] } } }, 'junk']); return true; })");
+    await go(b, '#/', 'home');
+    await go(b, '#/music/1', 'music');
+    songs = await musicSongs(b);
+    check(songs.length === 1 && /^s-/.test(songs[0].id) && songs[0].tempo === 'medium' && songs[0].layers.drum.steps.join() === '1,0,0,0,0,0,0,0' && await on() === 'drum', 'a broken save is repaired and opens', JSON.stringify(songs).slice(0, 200));
+    await voiceCheck(b, 'loop band');
+    checkErrors(b, 'loop band');
+  } finally { await b.close(); }
+}
+
+// ---------------------------------------------------------------------------------------------
+async function testPlayers() {
+  section('Players: one player as before; with two, "Who is playing?" at the start, the face on home switches, progress is kept apart, settings shared; the Players and Backup sections');
+  const b = await launch({ width: 390, height: 844, touch: true });
+  const ST = "import('./js/core/storage.js').then((m) => m.storage)";
+  try {
+    await start(b);
+    check(await b.eval("document.body.dataset.screen") === 'home' && !(await b.eval("!!document.querySelector('.pl-me')")), 'one player: Start goes straight home, no player button');
+    await b.eval(`${ST}.then((s) => { s.set('robot.done.r01', true); s.set('settings.rate', 'slow'); s.players.add('dinosaur'); return true; })`);
+    await b.reload();
+    await b.tap('.splash-play');
+    await b.waitFor("document.body.dataset.screen === 'players'", { timeout: 8000 });
+    await tapsOk(b);
+    check(await b.eval("document.querySelectorAll('.pl-pick').length") === 2 && await b.eval("document.querySelector('.topbar-caption').textContent") === 'Who is playing? Tap your animal.', 'two players: Start asks "Who is playing?" with two faces');
+    await b.waitFor("document.querySelectorAll('.pl-pick svg').length === 2", { timeout: 8000 }).catch(() => {});
+    check(await b.eval("document.querySelectorAll('.pl-pick svg').length") === 2, 'each player is an animal face');
+    await b.tap('.pl-pick[data-id="p2"]');
+    await b.waitFor("document.body.dataset.screen === 'home'", { timeout: 8000 });
+    await tapsOk(b);
+    const p2 = await b.eval(`${ST}.then((s) => ({ cur: s.players.current().id, done: s.get('robot.done', null), rate: s.get('settings.rate') }))`);
+    check(p2.cur === 'p2' && p2.done === null && p2.rate === 'slow', 'the dinosaur plays: their own (empty) progress, the shared settings', JSON.stringify(p2));
+    check(await b.eval("!!document.querySelector('.pl-me[aria-label*=\"Dinosaur\"]')"), 'home shows the player’s face');
+    await go(b, '#/robot', 'robot');
+    await b.tap('.topbar-back');
+    await b.waitFor("document.body.dataset.screen === 'home'");
+    await tapsOk(b);
+    await b.tap('.pl-me');
+    await b.waitFor("document.body.dataset.screen === 'players'");
+    await tapsOk(b);
+    check(await b.eval("document.querySelector('.pl-pick.is-current').dataset.id") === 'p2', 'the face switches player: the one playing now is marked');
+    await b.tap('.pl-pick[data-id="p1"]');
+    await b.waitFor("document.body.dataset.screen === 'home'");
+    await tapsOk(b);
+    check(await b.eval(`${ST}.then((s) => s.get('robot.done.r01', false))`) === true, 'back to the cat: their progress is still there');
+    // settings: the Players and Backup sections
+    await b.tap('.btn-gear');
+    await b.hold('.gate-hold', 3400);
+    await b.sleep(500);
+    check(await b.eval("document.querySelectorAll('.pl-row').length") === 2 && await b.eval("!!document.querySelector('.pl-add') && !!document.querySelector('.pl-save') && !!document.querySelector('.pl-restore')"), 'grown-up settings list the players, Add player, Save a backup and Restore');
+    await b.eval("window.confirm = () => true; true");
+    await b.tap('.pl-row[data-id="p2"] .pl-remove', { wait: 300 });
+    check(await b.eval("document.querySelectorAll('.pl-row').length") === 1 && await b.eval(`${ST}.then((s) => s.players.list().length)`) === 1 && !(await b.eval("localStorage.getItem('littleloops:v1:p2')")), 'Remove deletes that player and their progress');
+    await b.eval("location.hash = '#/players'");
+    await b.sleep(700);
+    check(await b.eval("document.body.dataset.screen") === 'home', 'with one player #/players goes home');
+    await voiceCheck(b, 'players');
+    checkErrors(b, 'players');
+  } finally { await b.close(); }
+}
+
+// ---------------------------------------------------------------------------------------------
 const t0 = Date.now();
 console.log('Little Loops smoke test');
-const ALL = [testVoiceStatic, testCore, testHome, testRobot, testColoring, testMachine, testGames, testGameCards, testChess, testChessCards, testPuzzles, testPuzzleKinds, testSchool, testStory, testMaker, testMakerMore, testRobustness, testVoiceEngine, ...(QUICK ? [] : [testLayouts, testOffline])];
+const ALL = [testVoiceStatic, testCore, testHome, testRobot, testColoring, testMachine, testGames, testGameCards, testChess, testChessCards, testPuzzles, testPuzzleKinds, testSchool, testStory, testMaker, testMakerMore, testMusic, testPlayers, testRobustness, testVoiceEngine, ...(QUICK ? [] : [testLayouts, testOffline])];
 for (const t of ONLY != null ? ALL.filter((x) => x.name.toLowerCase().includes(ONLY.toLowerCase())) : ALL) {
   try { await t(); } catch (err) { fail(`${t.name} crashed: ${err.message}`); }
 }
